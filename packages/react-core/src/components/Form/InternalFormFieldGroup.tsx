@@ -1,6 +1,7 @@
 import styles from '@patternfly/react-styles/css/components/Form/form';
 import { css } from '@patternfly/react-styles';
 import { FormFieldGroupToggle } from './FormFieldGroupToggle';
+import type { FormFieldGroupHeaderProps } from './FormFieldGroupHeader';
 import { useSSRSafeId } from '../../helpers';
 import { useHasAnimations } from '../../helpers';
 import { IS_INERT } from '../../helpers/inert';
@@ -10,8 +11,8 @@ export interface InternalFormFieldGroupProps extends Omit<React.HTMLProps<HTMLDi
   children?: React.ReactNode;
   /** Additional classes added to the form field group. */
   className?: string;
-  /** Form field group header */
-  header?: any;
+  /** Form field group header. */
+  header: React.ReactElement<FormFieldGroupHeaderProps>;
   /** Flag indicating if the field group is expandable */
   isExpandable?: boolean;
   /** Flag indicate if the form field group is expanded. Modifies the card to be expandable. */

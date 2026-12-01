@@ -3,6 +3,38 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [7.7.1-prerelease.5](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-docs@7.7.1-prerelease.4...@patternfly/react-docs@7.7.1-prerelease.5) (2026-12-01)
+
+**Note:** Version bump only for package @patternfly/react-docs
+
+## [7.7.1-prerelease.4](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-docs@7.7.1-prerelease.3...@patternfly/react-docs@7.7.1-prerelease.4) (2026-12-01)
+
+**Note:** Version bump only for package @patternfly/react-docs
+
+## [7.7.1-prerelease.3](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-docs@7.7.1-prerelease.2...@patternfly/react-docs@7.7.1-prerelease.3) (2026-12-01)
+
+**Note:** Version bump only for package @patternfly/react-docs
+
+## [7.7.1-prerelease.2](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-docs@7.7.1-prerelease.1...@patternfly/react-docs@7.7.1-prerelease.2) (2026-12-01)
+
+**Note:** Version bump only for package @patternfly/react-docs
+
+## [7.7.1-prerelease.1](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-docs@7.7.1-prerelease.0...@patternfly/react-docs@7.7.1-prerelease.1) (2026-11-19)
+
+**Note:** Version bump only for package @patternfly/react-docs
+
+## [7.7.1-prerelease.0](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-docs@7.7.0...@patternfly/react-docs@7.7.1-prerelease.0) (2026-10-21)
+
+**Note:** Version bump only for package @patternfly/react-docs
+
+# [7.7.0](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-docs@7.7.0-prerelease.8...@patternfly/react-docs@7.7.0) (2026-10-15)
+
+**Note:** Version bump only for package @patternfly/react-docs
+
+# [7.7.0-prerelease.8](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-docs@7.7.0-prerelease.7...@patternfly/react-docs@7.7.0-prerelease.8) (2026-10-12)
+
+**Note:** Version bump only for package @patternfly/react-docs
+
 # [7.7.0-prerelease.7](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-docs@7.7.0-prerelease.6...@patternfly/react-docs@7.7.0-prerelease.7) (2026-10-07)
 
 **Note:** Version bump only for package @patternfly/react-docs
