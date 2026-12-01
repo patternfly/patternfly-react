@@ -57,7 +57,7 @@
   "devDependencies": {
     "@adobe/css-tools": "^4.5.0",
     "@patternfly/patternfly": "6.7.0-prerelease.3",
-    "case-anything": "^3.1.2",
+    "case-anything": "^3.1.7",
     "fs-extra": "^11.4.1"
   },
   "peerDependencies": {
