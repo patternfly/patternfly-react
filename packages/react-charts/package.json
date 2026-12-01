@@ -46,7 +46,7 @@
     "tslib": "^2.8.1"
   },
   "devDependencies": {
-    "@types/lodash": "^4.17.24",
+    "@types/lodash": "^4.17.28",
     "fs-extra": "^11.4.1",
     "jest-canvas-mock": "^2.5.2"
   },
