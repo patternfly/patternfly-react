@@ -5533,7 +5533,7 @@ __metadata:
     "@patternfly/react-icons": "workspace:^"
     "@patternfly/react-styles": "workspace:^"
     "@patternfly/react-tokens": "workspace:^"
-    case-anything: "npm:^3.1.2"
+    case-anything: "npm:^3.1.7"
     file-selector: "npm:^2.1.0"
     focus-trap: "npm:7.6.6"
     fs-extra: "npm:^11.4.1"
@@ -9502,10 +9502,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"case-anything@npm:^3.1.2":
-  version: 3.1.2
-  resolution: "case-anything@npm:3.1.2"
-  checksum: 10c0/9ec1c6a1371795dca8715f66ff83df5dfb9e498dc78b1919a12fc4ac0538156fab4a667690ba7e55a150a385e4e511b3e9bc3bbf5eabb022d716139cc83a9f5b
+"case-anything@npm:^3.1.7":
+  version: 3.1.7
+  resolution: "case-anything@npm:3.1.7"
+  checksum: 10c0/338ff304ae4c5c91a381b97589d725b2ef43c3ad49eaffb24671527998aa8c23313909bac892af65fd49f4193802c468c3209c9cacfea98c47a986e2aa470424
   languageName: node
   linkType: hard
 
