@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.7.1-prerelease.2](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.1...@patternfly/react-core@6.7.1-prerelease.2) (2026-12-01)
+
+### Bug Fixes
+
+- **Tabs:** don't disable accent transition when re-measuring on title/actions change ([#12726](https://github.com/patternfly/patternfly-react/issues/12726)) ([c4dcb44](https://github.com/patternfly/patternfly-react/commit/c4dcb443276898fdfa9c671607904c3669f28368)), closes [#12725](https://github.com/patternfly/patternfly-react/issues/12725)
+
 ## [6.7.1-prerelease.1](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.0...@patternfly/react-core@6.7.1-prerelease.1) (2026-11-19)
 
 ### Bug Fixes
