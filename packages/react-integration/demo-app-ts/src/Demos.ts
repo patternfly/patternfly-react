@@ -249,7 +249,7 @@ export const Demos: DemoInterface[] = [
   },
   {
     id: 'modal-deprecated-demo',
-    name: 'Modal Demo',
+    name: 'Modal Deprecated Demo',
     componentType: Examples.ModalDeprecatedDemo
   },
   {
@@ -361,6 +361,11 @@ export const Demos: DemoInterface[] = [
     id: 'tabs-horizontal-overflow-demo',
     name: 'Tabs Horizontal Overflow Demo',
     componentType: Examples.TabsHorizontalOverflowDemo
+  },
+  {
+    id: 'tabs-router-demo',
+    name: 'Tabs Router Demo',
+    componentType: Examples.TabsRouterDemo
   },
   {
     id: 'table-collapsible-demo',

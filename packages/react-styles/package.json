@@ -1,6 +1,6 @@
 {
   "name": "@patternfly/react-styles",
-  "version": "6.7.0-prerelease.2",
+  "version": "6.7.1-prerelease.1",
   "main": "dist/js/index.js",
   "module": "dist/esm/index.js",
   "types": "dist/esm/index.d.ts",
@@ -10,6 +10,10 @@
   ],
   "description": "CSS-in-JS class maps and utilities for PatternFly.",
   "author": "Red Hat",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/patternfly/patternfly-react.git"
+  },
   "publishConfig": {
     "access": "public",
     "tag": "prerelease"
@@ -19,9 +23,9 @@
     "clean": "rimraf dist css"
   },
   "devDependencies": {
-    "@patternfly/patternfly": "6.7.0-prerelease.1",
+    "@patternfly/patternfly": "6.7.0-prerelease.3",
     "change-case": "^5.4.4",
-    "fs-extra": "^11.3.3"
+    "fs-extra": "^11.4.1"
   },
   "license": "MIT"
 }
