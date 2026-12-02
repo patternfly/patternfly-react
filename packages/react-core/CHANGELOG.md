@@ -3,6 +3,66 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.7.1-prerelease.7](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.6...@patternfly/react-core@6.7.1-prerelease.7) (2026-12-02)
+
+### Bug Fixes
+
+- **helpers:** keep falsy but defined values in fillTemplate ([#12609](https://github.com/patternfly/patternfly-react/issues/12609)) ([81e6756](https://github.com/patternfly/patternfly-react/commit/81e67569c2bced8cd592b3a8abd2b5f014f471a9))
+
+## [6.7.1-prerelease.6](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.5...@patternfly/react-core@6.7.1-prerelease.6) (2026-12-01)
+
+**Note:** Version bump only for package @patternfly/react-core
+
+## [6.7.1-prerelease.5](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.4...@patternfly/react-core@6.7.1-prerelease.5) (2026-12-01)
+
+**Note:** Version bump only for package @patternfly/react-core
+
+## [6.7.1-prerelease.4](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.3...@patternfly/react-core@6.7.1-prerelease.4) (2026-12-01)
+
+**Note:** Version bump only for package @patternfly/react-core
+
+## [6.7.1-prerelease.3](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.2...@patternfly/react-core@6.7.1-prerelease.3) (2026-12-01)
+
+### Bug Fixes
+
+- **FileUpload:** declare file-selector as a dependency ([#12730](https://github.com/patternfly/patternfly-react/issues/12730)) ([0bb5085](https://github.com/patternfly/patternfly-react/commit/0bb5085c4b8cd8d96a354cacf27bd54dda848e04))
+
+## [6.7.1-prerelease.2](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.1...@patternfly/react-core@6.7.1-prerelease.2) (2026-12-01)
+
+### Bug Fixes
+
+- **Tabs:** don't disable accent transition when re-measuring on title/actions change ([#12726](https://github.com/patternfly/patternfly-react/issues/12726)) ([c4dcb44](https://github.com/patternfly/patternfly-react/commit/c4dcb443276898fdfa9c671607904c3669f28368)), closes [#12725](https://github.com/patternfly/patternfly-react/issues/12725)
+
+## [6.7.1-prerelease.1](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.0...@patternfly/react-core@6.7.1-prerelease.1) (2026-11-19)
+
+### Bug Fixes
+
+- **CI:** use America/New_York instead of EST for unit tests and update dependency ([9e3562d](https://github.com/patternfly/patternfly-react/commit/9e3562d0e59b8e762b5ecf6c6e2177d111392a8c))
+
+## [6.7.1-prerelease.0](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.0...@patternfly/react-core@6.7.1-prerelease.0) (2026-10-21)
+
+### Bug Fixes
+
+- **Tabs:** support custom link components ([#12677](https://github.com/patternfly/patternfly-react/issues/12677)) ([6cc6c56](https://github.com/patternfly/patternfly-react/commit/6cc6c561b04fa2d27949f57bc4cf879867eb5cbc))
+
+# [6.7.0](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.0-prerelease.7...@patternfly/react-core@6.7.0) (2026-10-15)
+
+**Note:** Version bump only for package @patternfly/react-core
+
+# [6.7.0-prerelease.7](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.0-prerelease.6...@patternfly/react-core@6.7.0-prerelease.7) (2026-10-12)
+
+**Note:** Version bump only for package @patternfly/react-core
+
+# [6.7.0-prerelease.6](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.0-prerelease.5...@patternfly/react-core@6.7.0-prerelease.6) (2026-10-07)
+
+### Bug Fixes
+
+- **MenuToggle:** allow direct string boolean for aria-haspopup ([#12671](https://github.com/patternfly/patternfly-react/issues/12671)) ([53a0b83](https://github.com/patternfly/patternfly-react/commit/53a0b830c52c75541b29613e3a8d8bfae9a25ae5))
+
+# [6.7.0-prerelease.5](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.0-prerelease.4...@patternfly/react-core@6.7.0-prerelease.5) (2026-10-05)
+
+**Note:** Version bump only for package @patternfly/react-core
+
 # [6.7.0-prerelease.4](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.0-prerelease.3...@patternfly/react-core@6.7.0-prerelease.4) (2026-10-02)
 
 ### Features
