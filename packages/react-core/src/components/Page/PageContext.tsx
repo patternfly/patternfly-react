@@ -11,9 +11,9 @@ export interface PageContextProps {
   isSidebarOpen: boolean;
   /** Flag indicating if the page is being viewed at a mobile viewport */
   isMobile: boolean;
-  /** Width of the page, used to determine the applied horizontal breakpoint modifier */
+  /** Width of the page, used to determine the applied horizontal breakpoint modifier. Defaults to null until the page resize observer has measured the page. */
   width: number;
-  /** Height of the page, used to determine the applied vertical breakpoint modifier */
+  /** Height of the page, used to determine the applied vertical breakpoint modifier. Defaults to null until the page resize observer has measured the page. */
   height: number;
   /** Function used to determine the horizontal breakpoint to apply based on the page width */
   getBreakpoint: (width: number | null) => 'default' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
