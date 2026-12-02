@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.7.1-prerelease.8](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.7...@patternfly/react-core@6.7.1-prerelease.8) (2026-12-02)
+
+### Bug Fixes
+
+- **deps:** update dependency react-dropzone to v14.4.1 ([#11558](https://github.com/patternfly/patternfly-react/issues/11558)) ([3e07299](https://github.com/patternfly/patternfly-react/commit/3e07299d9c05ee2b46afc341fee6ff28cc1e7bd0))
+- **LoginForm:** expose username and password autocomplete ([#12644](https://github.com/patternfly/patternfly-react/issues/12644)) ([23820f8](https://github.com/patternfly/patternfly-react/commit/23820f809d38dd01e8b7887ef7692c705bbdaecf))
+
 ## [6.7.1-prerelease.7](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.6...@patternfly/react-core@6.7.1-prerelease.7) (2026-12-02)
 
 ### Bug Fixes
