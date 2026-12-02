@@ -1,0 +1,756 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+@layer primitive, semantic, scheme, density, mode;
+
+@layer primitive.border {
+  :root {
+    --felt-border-radius-0: 0px;
+    --felt-border-radius-5: 1px;
+    --felt-border-radius-10: 4px;
+    --felt-border-radius-20: 8px;
+    --felt-border-radius-30: 16px;
+    --felt-border-radius-40: 24px;
+    --felt-border-radius-100: 999px;
+    --felt-border-width-10: 1px;
+    --felt-border-width-20: 2px;
+    --felt-border-width-30: 3px;
+    --felt-border-width-40: 4px;
+  }
+}
+
+@layer primitive.color {
+  :root {
+    --felt-color-black: #000000;
+    --felt-color-blue-10: #E0F0FF;
+    --felt-color-blue-20: #B9DAFC;
+    --felt-color-blue-30: #92C5F9;
+    --felt-color-blue-40: #4394E5;
+    --felt-color-blue-50: #0066CC;
+    --felt-color-blue-60: #004D99;
+    --felt-color-blue-70: #003366;
+    --felt-color-blue-80: #032142;
+    --felt-color-gray-10: #F2F2F2;
+    --felt-color-gray-20: #E0E0E0;
+    --felt-color-gray-30: #C7C7C7;
+    --felt-color-gray-40: #A3A3A3;
+    --felt-color-gray-45: #8C8C8C;
+    --felt-color-gray-50: #707070;
+    --felt-color-gray-60: #4D4D4D;
+    --felt-color-gray-70: #383838;
+    --felt-color-gray-80: #292929;
+    --felt-color-gray-90: #1F1F1F;
+    --felt-color-gray-95: #151515;
+    --felt-color-green-10: #E9F7DF;
+    --felt-color-green-20: #D1F1BB;
+    --felt-color-green-30: #AFDC8F;
+    --felt-color-green-40: #87BB62;
+    --felt-color-green-50: #63993D;
+    --felt-color-green-60: #3D7317;
+    --felt-color-green-70: #204D00;
+    --felt-color-green-80: #183301;
+    --felt-color-orange-10: #FFE8CC;
+    --felt-color-orange-20: #FCCB8F;
+    --felt-color-orange-30: #F8AE54;
+    --felt-color-orange-40: #F5921B;
+    --felt-color-orange-50: #CA6C0F;
+    --felt-color-orange-60: #9E4A06;
+    --felt-color-orange-70: #732E00;
+    --felt-color-orange-80: #4D1F00;
+    --felt-color-purple-10: #ECE6FF;
+    --felt-color-purple-20: #D0C5F4;
+    --felt-color-purple-30: #B6A6E9;
+    --felt-color-purple-40: #876FD4;
+    --felt-color-purple-50: #5E40BE;
+    --felt-color-purple-60: #3D2785;
+    --felt-color-purple-70: #21134D;
+    --felt-color-purple-80: #1B0D33;
+    --felt-color-red-5: #FEF0F0;
+    --felt-color-red-10: #FCE3E3;
+    --felt-color-red-20: #FBC5C5;
+    --felt-color-red-30: #F9A8A8;
+    --felt-color-red-40: #F56E6E;
+    --felt-color-red-50: #EE0000;
+    --felt-color-red-60: #A60000;
+    --felt-color-red-70: #5F0000;
+    --felt-color-red-80: #3F0000;
+    --felt-color-red-orange-10: #FFE3D9;
+    --felt-color-red-orange-20: #FBBEA8;
+    --felt-color-red-orange-30: #F89B78;
+    --felt-color-red-orange-40: #F4784A;
+    --felt-color-red-orange-50: #F0561D;
+    --felt-color-red-orange-60: #B1380B;
+    --felt-color-red-orange-70: #731F00;
+    --felt-color-red-orange-80: #4C1405;
+    --felt-color-teal-10: #DAF2F2;
+    --felt-color-teal-20: #B9E5E5;
+    --felt-color-teal-30: #9AD8D8;
+    --felt-color-teal-40: #63BDBD;
+    --felt-color-teal-50: #37A3A3;
+    --felt-color-teal-60: #147878;
+    --felt-color-teal-70: #004D4D;
+    --felt-color-teal-80: #003333;
+    --felt-color-white: #FFFFFF;
+    --felt-color-yellow-10: #FFF4CC;
+    --felt-color-yellow-20: #FFE072;
+    --felt-color-yellow-30: #FFCC17;
+    --felt-color-yellow-40: #DCA614;
+    --felt-color-yellow-50: #B98412;
+    --felt-color-yellow-60: #96640F;
+    --felt-color-yellow-70: #73480B;
+    --felt-color-yellow-80: #54330B;
+  }
+}
+
+@layer primitive.duration {
+  :root {
+    --felt-duration-10: 100ms;
+    --felt-duration-20: 200ms;
+  }
+}
+
+@layer primitive.easing {
+  :root {
+    --felt-easing-10: cubic-bezier(0.4, 0, 0.7, 0.2);
+    --felt-easing-20: cubic-bezier(0.4, 0, 0.2, 1);
+    --felt-easing-30: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+@layer primitive.effect {
+  :root {
+    --felt-effect-blur-10: 4px;
+    --felt-effect-blur-20: 6px;
+    --felt-effect-blur-30: 8px;
+    --felt-effect-blur-40: 16px;
+    --felt-effect-blur-50: 24px;
+    --felt-effect-size-10: -20px;
+    --felt-effect-size-20: -12px;
+    --felt-effect-size-30: -4px;
+    --felt-effect-size-40: -2px;
+    --felt-effect-size-45: -1px;
+    --felt-effect-size-50: 0px;
+    --felt-effect-size-55: 1px;
+    --felt-effect-size-60: 2px;
+    --felt-effect-size-70: 4px;
+    --felt-effect-size-80: 12px;
+    --felt-effect-size-90: 20px;
+  }
+}
+
+@layer primitive.font {
+  :root {
+    --felt-font-family-10: "Red Hat Display", Arial, Helvetica, sans-serif;
+    --felt-font-family-20: "Red Hat Text", Arial, Helvetica, sans-serif;
+    --felt-font-family-30: "Red Hat Mono", "Lucida Console", "Courier New", monospace;
+    --felt-font-family-40: Noto Sans KR;
+    --felt-font-family-50: Noto Sans SC;
+    --felt-font-family-60: Noto Sans JP;
+    --felt-font-line-height-10: 1.100000023841858;
+    --felt-font-line-height-20: 1.2999999523162842;
+    --felt-font-line-height-30: 1.5;
+    --felt-font-weight-10: 400;
+    --felt-font-weight-20: 500;
+    --felt-font-weight-30: 600;
+    --felt-font-weight-40: 700;
+    --felt-font-weight-50: 800;
+  }
+}
+
+@layer primitive.glyph {
+  :root {
+    --felt-glyph-size-5: 8px;
+    --felt-glyph-size-10: 12px;
+    --felt-glyph-size-20: 14px;
+    --felt-glyph-size-30: 16px;
+    --felt-glyph-size-40: 18px;
+    --felt-glyph-size-50: 20px;
+    --felt-glyph-size-60: 24px;
+    --felt-glyph-size-65: 28px;
+    --felt-glyph-size-70: 32px;
+    --felt-glyph-size-75: 36px;
+    --felt-glyph-size-80: 40px;
+    --felt-glyph-size-90: 48px;
+    --felt-glyph-size-100: 64px;
+    --felt-glyph-size-110: 80px;
+    --felt-glyph-size-120: 96px;
+    --felt-glyph-size-130: 128px;
+  }
+}
+
+@layer primitive.layout {
+  :root {
+    --felt-layout-z-index-0: 0;
+    --felt-layout-z-index-10: 100;
+    --felt-layout-z-index-20: 200;
+    --felt-layout-z-index-30: 300;
+    --felt-layout-z-index-40: 400;
+    --felt-layout-z-index-50: 500;
+    --felt-layout-z-index-60: 600;
+  }
+}
+
+@layer primitive.opacity {
+  :root {
+    --felt-opacity-0: 0;
+    --felt-opacity-10: 10;
+    --felt-opacity-15: 15;
+    --felt-opacity-20: 20;
+    --felt-opacity-25: 25;
+    --felt-opacity-30: 30;
+    --felt-opacity-40: 40;
+    --felt-opacity-50: 50;
+    --felt-opacity-60: 60;
+    --felt-opacity-70: 70;
+    --felt-opacity-80: 80;
+    --felt-opacity-90: 90;
+    --felt-opacity-100: 100;
+  }
+}
+
+@layer primitive.space {
+  :root {
+    --felt-space-0: 0px;
+    --felt-space-5: 1px;
+    --felt-space-10: 2px;
+    --felt-space-15: 3px;
+    --felt-space-20: 4px;
+    --felt-space-25: 6px;
+    --felt-space-30: 8px;
+    --felt-space-35: 12px;
+    --felt-space-40: 16px;
+    --felt-space-50: 24px;
+    --felt-space-60: 32px;
+    --felt-space-70: 48px;
+    --felt-space-80: 64px;
+    --felt-space-90: 80px;
+    --felt-space-100: 96px;
+    --felt-space-110: 128px;
+  }
+}
+
+@layer semantic.border-radius {
+  :root {
+    --felt-border-radius-interactive-action: var(--felt-border-radius-100);
+    --felt-border-radius-interactive-control: var(--felt-border-radius-100);
+    --felt-border-radius-interactive-form-element: var(--felt-border-radius-20);
+    --felt-border-radius-lg: var(--felt-border-radius-40);
+    --felt-border-radius-md: var(--felt-border-radius-30);
+    --felt-border-radius-pill: var(--felt-border-radius-100);
+    --felt-border-radius-sharp: var(--felt-border-radius-0);
+    --felt-border-radius-sm: var(--felt-border-radius-20);
+    --felt-border-radius-xs: var(--felt-border-radius-10);
+  }
+}
+
+@layer semantic.border-width {
+  :root {
+    --felt-border-width-interactive-default: var(--felt-border-width-thin);
+    --felt-border-width-interactive-focus-ring: var(--felt-border-width-thicker);
+    --felt-border-width-interactive-hover: var(--felt-border-width-thick);
+    --felt-border-width-interactive-pressed: var(--felt-border-width-thick);
+    --felt-border-width-interactive-selected: var(--felt-border-width-thick);
+    --felt-border-width-thick: var(--felt-border-width-20);
+    --felt-border-width-thicker: var(--felt-border-width-30);
+    --felt-border-width-thickest: var(--felt-border-width-40);
+    --felt-border-width-thin: var(--felt-border-width-10);
+  }
+}
+
+@layer semantic.effect-blur {
+  :root {
+    --felt-effect-blur-glass: var(--felt-effect-blur-40);
+  }
+}
+
+@layer semantic.font-family {
+  :root {
+    --felt-font-family-body: var(--felt-font-family-20);
+    --felt-font-family-code: var(--felt-font-family-30);
+    --felt-font-family-heading: var(--felt-font-family-10);
+  }
+}
+
+@layer semantic.font-line-height {
+  :root {
+    --felt-font-line-height-body: var(--felt-font-line-height-30);
+    --felt-font-line-height-heading: var(--felt-font-line-height-20);
+  }
+}
+
+@layer semantic.font-size {
+  :root {
+    --felt-font-size-body-lg: var(--felt-glyph-size-40);
+    --felt-font-size-body-md: var(--felt-glyph-size-30);
+    --felt-font-size-body-sm: var(--felt-glyph-size-20);
+    --felt-font-size-heading-lg: var(--felt-glyph-size-60);
+    --felt-font-size-heading-md: var(--felt-glyph-size-50);
+    --felt-font-size-heading-sm: var(--felt-glyph-size-40);
+    --felt-font-size-heading-xl: var(--felt-glyph-size-70);
+    --felt-font-size-heading-xs: var(--felt-glyph-size-30);
+  }
+}
+
+@layer semantic.font-weight {
+  :root {
+    --felt-font-weight-body-bold: var(--felt-font-weight-30);
+    --felt-font-weight-body-default: var(--felt-font-weight-10);
+    --felt-font-weight-body-medium: var(--felt-font-weight-20);
+    --felt-font-weight-heading-bold: var(--felt-font-weight-50);
+    --felt-font-weight-heading-default: var(--felt-font-weight-30);
+  }
+}
+
+@layer semantic.icon-size {
+  :root {
+    --felt-icon-size-2xl: var(--felt-glyph-size-60);
+    --felt-icon-size-2xs: var(--felt-glyph-size-5);
+    --felt-icon-size-3xl: var(--felt-glyph-size-70);
+    --felt-icon-size-4xl: var(--felt-glyph-size-80);
+    --felt-icon-size-5xl: var(--felt-glyph-size-90);
+    --felt-icon-size-6xl: var(--felt-glyph-size-100);
+    --felt-icon-size-7xl: var(--felt-glyph-size-110);
+    --felt-icon-size-8xl: var(--felt-glyph-size-120);
+    --felt-icon-size-9xl: var(--felt-glyph-size-130);
+    --felt-icon-size-lg: var(--felt-glyph-size-40);
+    --felt-icon-size-md: var(--felt-glyph-size-30);
+    --felt-icon-size-sm: var(--felt-glyph-size-20);
+    --felt-icon-size-xl: var(--felt-glyph-size-50);
+    --felt-icon-size-xs: var(--felt-glyph-size-10);
+  }
+}
+
+@layer semantic.layout-z-index {
+  :root {
+    --felt-layout-z-index-md: var(--felt-layout-z-index-20);
+    --felt-layout-z-index-sm: var(--felt-layout-z-index-10);
+  }
+}
+
+@layer semantic.space-fixed {
+  :root {
+    --felt-space-fixed-lg: var(--felt-space-50);
+    --felt-space-fixed-md: var(--felt-space-40);
+    --felt-space-fixed-sm: var(--felt-space-30);
+    --felt-space-fixed-xl: var(--felt-space-60);
+    --felt-space-fixed-xs: var(--felt-space-20);
+    --felt-space-fixed-xxl: var(--felt-space-70);
+    --felt-space-fixed-xxs: var(--felt-space-10);
+  }
+}
+
+@layer semantic.space-fluid {
+  :root {
+    --felt-space-fluid-lg: var(--felt-space-50);
+    --felt-space-fluid-md: var(--felt-space-40);
+    --felt-space-fluid-sm: var(--felt-space-30);
+    --felt-space-fluid-xl: var(--felt-space-60);
+    --felt-space-fluid-xs: var(--felt-space-20);
+    --felt-space-fluid-xxl: var(--felt-space-70);
+    --felt-space-fluid-xxs: var(--felt-space-15);
+  }
+}
+
+@layer semantic.space-focus-ring {
+  :root {
+    --felt-space-focus-ring-inset: var(--felt-space-15);
+    --felt-space-focus-ring-offset: var(--felt-space-15);
+  }
+}
+
+@layer semantic.space-gap {
+  :root {
+    --felt-space-gap-interactive-to-interactive: var(--felt-space-40);
+    --felt-space-gap-text-to-element: var(--felt-space-25);
+  }
+}
+
+@layer semantic.space-interactive {
+  :root {
+    --felt-space-interactive-horizontal-action: var(--felt-space-fluid-lg);
+    --felt-space-interactive-horizontal-control: var(--felt-space-fluid-md);
+    --felt-space-interactive-horizontal-subtle: var(--felt-space-fluid-sm);
+    --felt-space-interactive-vertical: var(--felt-space-fluid-sm);
+  }
+}
+
+@layer semantic.text-decoration-link {
+  :root {
+    --felt-text-decoration-link-line: underline;
+    --felt-text-decoration-link-offset: var(--felt-space-fluid-xs);
+    --felt-text-decoration-link-style: dashed;
+  }
+}
+
+@layer semantic.motion {
+  :root {
+    --felt-motion-duration-fade-default: var(--felt-motion-duration-md);
+    --felt-motion-duration-fade-short: var(--felt-motion-duration-sm);
+    --felt-motion-duration-md: var(--felt-duration-20);
+    --felt-motion-duration-sm: var(--felt-duration-10);
+    --felt-motion-easing-accelerate: var(--felt-easing-10);
+    --felt-motion-easing-decelerate: var(--felt-easing-30);
+    --felt-motion-easing-default: var(--felt-easing-20);
+  }
+}
+
+@layer semantic.light {
+  :root {
+    --felt-color-border-brand-on-light: var(--felt-color-brand-primary);
+    --felt-color-border-default-on-light: var(--felt-color-gray-30);
+    --felt-color-border-disabled-on-light: var(--felt-color-fill-disabled);
+    --felt-color-border-focus-ring-on-light: var(--felt-color-blue-50);
+    --felt-color-border-glass-on-light: var(--felt-color-surface-primary);
+    --felt-color-border-interactive-brand-default-on-light: var(--felt-color-brand-secondary);
+    --felt-color-border-interactive-brand-hover-on-light: var(--felt-color-gray-90);
+    --felt-color-border-interactive-brand-pressed-on-light: var(--felt-color-gray-80);
+    --felt-color-border-interactive-brand-selected-on-light: var(--felt-color-brand-secondary);
+    --felt-color-border-interactive-control-default-on-light: var(--felt-color-gray-45);
+    --felt-color-border-interactive-control-hover-on-light: var(--felt-color-border-interactive-subtle-hover);
+    --felt-color-border-interactive-control-pressed-on-light: var(--felt-color-border-interactive-pressed);
+    --felt-color-border-interactive-control-selected-on-light: var(--felt-color-border-interactive-selected);
+    --felt-color-border-interactive-default-on-light: var(--felt-color-interactive-primary);
+    --felt-color-border-interactive-focus-ring-on-light: var(--felt-color-interactive-primary);
+    --felt-color-border-interactive-hover-on-light: var(--felt-color-blue-60);
+    --felt-color-border-interactive-pressed-on-light: var(--felt-color-blue-70);
+    --felt-color-border-interactive-selected-on-light: var(--felt-color-blue-70);
+    --felt-color-border-interactive-subtle-default-on-light: var(--felt-color-border-default);
+    --felt-color-border-interactive-subtle-hover-on-light: var(--felt-color-interactive-secondary);
+    --felt-color-border-interactive-subtle-pressed-on-light: var(--felt-color-interactive-secondary);
+    --felt-color-border-interactive-subtle-selected-on-light: var(--felt-color-interactive-primary);
+    --felt-color-border-status-danger-default-on-light: var(--felt-color-status-danger);
+    --felt-color-border-status-info-default-on-light: var(--felt-color-status-info);
+    --felt-color-border-status-success-default-on-light: var(--felt-color-status-success);
+    --felt-color-border-status-warning-default-on-light: var(--felt-color-status-warning);
+    --felt-color-border-subtle-on-light: var(--felt-color-gray-20);
+    --felt-color-brand-primary-on-light: var(--felt-color-red-50);
+    --felt-color-brand-secondary-on-light: var(--felt-color-gray-95);
+    --felt-color-canvas-primary-on-light: var(--felt-color-white);
+    --felt-color-canvas-secondary-on-light: var(--felt-color-gray-10);
+    --felt-color-fill-disabled-on-light: var(--felt-color-gray-30);
+    --felt-color-fill-interactive-brand-default-on-light: var(--felt-color-brand-primary);
+    --felt-color-fill-interactive-brand-focus-on-light: var(--felt-color-red-60);
+    --felt-color-fill-interactive-brand-hover-on-light: var(--felt-color-red-60);
+    --felt-color-fill-interactive-brand-pressed-on-light: var(--felt-color-red-60);
+    --felt-color-fill-interactive-brand-selected-on-light: var(--felt-color-brand-primary);
+    --felt-color-fill-interactive-control-default-on-light: var(--felt-color-white);
+    --felt-color-fill-interactive-control-read-only-on-light: var(--felt-color-gray-10);
+    --felt-color-fill-interactive-default-on-light: var(--felt-color-interactive-primary);
+    --felt-color-fill-interactive-focus-on-light: var(--felt-color-blue-60);
+    --felt-color-fill-interactive-hover-on-light: var(--felt-color-blue-60);
+    --felt-color-fill-interactive-pressed-on-light: var(--felt-color-blue-70);
+    --felt-color-fill-interactive-selected-on-light: var(--felt-color-blue-70);
+    --felt-color-fill-interactive-subtle-default-on-light: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-0) * 1%), transparent);
+    --felt-color-fill-interactive-subtle-hover-on-light: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-25) * 1%), transparent);
+    --felt-color-fill-interactive-subtle-pressed-on-light: color-mix(in srgb, var(--felt-color-interactive-secondary) calc(var(--felt-opacity-25) * 1%), transparent);
+    --felt-color-fill-interactive-subtle-selected-on-light: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-25) * 1%), transparent);
+    --felt-color-fill-status-danger-default-on-light: var(--felt-color-status-danger);
+    --felt-color-fill-status-info-default-on-light: var(--felt-color-status-info);
+    --felt-color-fill-status-success-default-on-light: var(--felt-color-status-success);
+    --felt-color-fill-status-warning-default-on-light: var(--felt-color-status-warning);
+    --felt-color-icon-brand-on-light: var(--felt-color-brand-primary);
+    --felt-color-icon-disabled-on-light: var(--felt-color-gray-40);
+    --felt-color-icon-interactive-default-on-light: var(--felt-color-interactive-primary);
+    --felt-color-icon-interactive-focus-on-light: var(--felt-color-blue-60);
+    --felt-color-icon-interactive-hover-on-light: var(--felt-color-blue-60);
+    --felt-color-icon-interactive-pressed-on-light: var(--felt-color-blue-70);
+    --felt-color-icon-interactive-selected-on-light: var(--felt-color-blue-70);
+    --felt-color-icon-interactive-subtle-default-on-light: var(--felt-color-icon-secondary);
+    --felt-color-icon-interactive-subtle-focus-on-light: var(--felt-color-icon-primary);
+    --felt-color-icon-interactive-subtle-hover-on-light: var(--felt-color-icon-primary);
+    --felt-color-icon-interactive-subtle-pressed-on-light: var(--felt-color-blue-70);
+    --felt-color-icon-interactive-subtle-selected-on-light: var(--felt-color-icon-primary);
+    --felt-color-icon-inverse-on-light: var(--felt-color-white);
+    --felt-color-icon-on-brand-on-light: var(--felt-color-white);
+    --felt-color-icon-on-disabled-on-light: var(--felt-color-gray-50);
+    --felt-color-icon-on-interactive-on-light: var(--felt-color-icon-inverse);
+    --felt-color-icon-primary-on-light: var(--felt-color-gray-95);
+    --felt-color-icon-secondary-on-light: var(--felt-color-gray-60);
+    --felt-color-icon-status-danger-default-on-light: var(--felt-color-status-danger);
+    --felt-color-icon-status-info-default-on-light: var(--felt-color-status-info);
+    --felt-color-icon-status-success-default-on-light: var(--felt-color-status-success);
+    --felt-color-icon-status-warning-default-on-light: var(--felt-color-status-warning);
+    --felt-color-interactive-primary-on-light: var(--felt-color-blue-50);
+    --felt-color-interactive-secondary-on-light: var(--felt-color-blue-40);
+    --felt-color-shadow-md-on-light: color-mix(in srgb, var(--felt-color-gray-95) calc(var(--felt-opacity-15) * 1%), transparent);
+    --felt-color-status-caution-on-light: var(--felt-color-orange-50);
+    --felt-color-status-danger-on-light: var(--felt-color-red-orange-60);
+    --felt-color-status-info-on-light: var(--felt-color-purple-50);
+    --felt-color-status-success-on-light: var(--felt-color-green-60);
+    --felt-color-status-warning-on-light: var(--felt-color-yellow-40);
+    --felt-color-surface-floating-on-light: var(--felt-color-white);
+    --felt-color-surface-glass-on-light: var(--felt-color-surface-primary);
+    --felt-color-surface-primary-on-light: var(--felt-color-white);
+    --felt-color-surface-secondary-on-light: var(--felt-color-gray-10);
+    --felt-color-text-brand-on-light: var(--felt-color-brand-primary);
+    --felt-color-text-disabled-on-light: var(--felt-color-gray-40);
+    --felt-color-text-interactive-control-placeholder-on-light: var(--felt-color-text-secondary);
+    --felt-color-text-interactive-control-required-on-light: var(--felt-color-red-orange-70);
+    --felt-color-text-interactive-default-on-light: var(--felt-color-interactive-primary);
+    --felt-color-text-interactive-focus-on-light: var(--felt-color-blue-60);
+    --felt-color-text-interactive-hover-on-light: var(--felt-color-blue-60);
+    --felt-color-text-interactive-link-default-on-light: var(--felt-color-blue-50);
+    --felt-color-text-interactive-link-focus-on-light: var(--felt-color-blue-60);
+    --felt-color-text-interactive-link-hover-on-light: var(--felt-color-blue-60);
+    --felt-color-text-interactive-pressed-on-light: var(--felt-color-blue-70);
+    --felt-color-text-interactive-selected-on-light: var(--felt-color-blue-70);
+    --felt-color-text-interactive-subtle-default-on-light: var(--felt-color-text-secondary);
+    --felt-color-text-interactive-subtle-hover-on-light: var(--felt-color-text-primary);
+    --felt-color-text-interactive-subtle-pressed-on-light: var(--felt-color-text-primary);
+    --felt-color-text-interactive-subtle-selected-on-light: var(--felt-color-text-primary);
+    --felt-color-text-inverse-on-light: var(--felt-color-white);
+    --felt-color-text-on-brand-on-light: var(--felt-color-white);
+    --felt-color-text-on-disabled-on-light: var(--felt-color-gray-50);
+    --felt-color-text-on-interactive-on-light: var(--felt-color-text-inverse);
+    --felt-color-text-primary-on-light: var(--felt-color-gray-95);
+    --felt-color-text-secondary-on-light: var(--felt-color-gray-60);
+    --felt-color-text-status-danger-default-on-light: var(--felt-color-status-danger);
+    --felt-color-text-status-danger-hover-on-light: var(--felt-color-red-orange-70);
+    --felt-color-text-status-danger-pressed-on-light: var(--felt-color-red-orange-70);
+    --felt-color-text-status-danger-selected-on-light: var(--felt-color-red-orange-70);
+    --felt-color-text-decoration-default-on-light: var(--felt-color-gray-45);
+    --felt-color-text-decoration-focus-on-light: var(--felt-color-text-interactive-link-hover);
+    --felt-color-text-decoration-hover-on-light: var(--felt-color-text-interactive-link-hover);
+  }
+}
+
+@layer semantic.dark {
+  :root {
+    --felt-color-border-brand-on-dark: var(--felt-color-brand-primary);
+    --felt-color-border-default-on-dark: var(--felt-color-gray-60);
+    --felt-color-border-disabled-on-dark: var(--felt-color-fill-disabled);
+    --felt-color-border-focus-ring-on-dark: var(--felt-color-blue-50);
+    --felt-color-border-glass-on-dark: var(--felt-color-surface-primary);
+    --felt-color-border-interactive-brand-default-on-dark: var(--felt-color-brand-secondary);
+    --felt-color-border-interactive-brand-hover-on-dark: var(--felt-color-gray-20);
+    --felt-color-border-interactive-brand-pressed-on-dark: var(--felt-color-gray-30);
+    --felt-color-border-interactive-brand-selected-on-dark: var(--felt-color-brand-secondary);
+    --felt-color-border-interactive-control-default-on-dark: var(--felt-color-gray-50);
+    --felt-color-border-interactive-control-hover-on-dark: var(--felt-color-border-interactive-subtle-hover);
+    --felt-color-border-interactive-control-pressed-on-dark: var(--felt-color-border-interactive-pressed);
+    --felt-color-border-interactive-control-selected-on-dark: var(--felt-color-border-interactive-selected);
+    --felt-color-border-interactive-default-on-dark: var(--felt-color-interactive-primary);
+    --felt-color-border-interactive-focus-ring-on-dark: var(--felt-color-interactive-primary);
+    --felt-color-border-interactive-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-border-interactive-pressed-on-dark: var(--felt-color-blue-10);
+    --felt-color-border-interactive-selected-on-dark: var(--felt-color-blue-10);
+    --felt-color-border-interactive-subtle-default-on-dark: var(--felt-color-border-default);
+    --felt-color-border-interactive-subtle-hover-on-dark: var(--felt-color-interactive-secondary);
+    --felt-color-border-interactive-subtle-pressed-on-dark: var(--felt-color-interactive-secondary);
+    --felt-color-border-interactive-subtle-selected-on-dark: var(--felt-color-interactive-primary);
+    --felt-color-border-status-danger-default-on-dark: var(--felt-color-status-danger);
+    --felt-color-border-status-info-default-on-dark: var(--felt-color-status-info);
+    --felt-color-border-status-success-default-on-dark: var(--felt-color-status-success);
+    --felt-color-border-status-warning-default-on-dark: var(--felt-color-status-warning);
+    --felt-color-border-subtle-on-dark: var(--felt-color-gray-70);
+    --felt-color-brand-primary-on-dark: var(--felt-color-red-50);
+    --felt-color-brand-secondary-on-dark: var(--felt-color-white);
+    --felt-color-canvas-primary-on-dark: var(--felt-color-gray-90);
+    --felt-color-canvas-secondary-on-dark: var(--felt-color-gray-95);
+    --felt-color-fill-disabled-on-dark: var(--felt-color-gray-40);
+    --felt-color-fill-interactive-brand-default-on-dark: var(--felt-color-brand-primary);
+    --felt-color-fill-interactive-brand-focus-on-dark: var(--felt-color-red-60);
+    --felt-color-fill-interactive-brand-hover-on-dark: var(--felt-color-red-60);
+    --felt-color-fill-interactive-brand-pressed-on-dark: var(--felt-color-red-60);
+    --felt-color-fill-interactive-brand-selected-on-dark: var(--felt-color-brand-primary);
+    --felt-color-fill-interactive-control-default-on-dark: var(--felt-color-gray-70);
+    --felt-color-fill-interactive-control-read-only-on-dark: var(--felt-color-gray-80);
+    --felt-color-fill-interactive-default-on-dark: var(--felt-color-interactive-primary);
+    --felt-color-fill-interactive-focus-on-dark: var(--felt-color-blue-20);
+    --felt-color-fill-interactive-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-fill-interactive-pressed-on-dark: var(--felt-color-blue-10);
+    --felt-color-fill-interactive-selected-on-dark: var(--felt-color-blue-10);
+    --felt-color-fill-interactive-subtle-default-on-dark: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-0) * 1%), transparent);
+    --felt-color-fill-interactive-subtle-hover-on-dark: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-15) * 1%), transparent);
+    --felt-color-fill-interactive-subtle-pressed-on-dark: color-mix(in srgb, var(--felt-color-interactive-secondary) calc(var(--felt-opacity-15) * 1%), transparent);
+    --felt-color-fill-interactive-subtle-selected-on-dark: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-15) * 1%), transparent);
+    --felt-color-fill-status-danger-default-on-dark: var(--felt-color-status-danger);
+    --felt-color-fill-status-info-default-on-dark: var(--felt-color-status-info);
+    --felt-color-fill-status-success-default-on-dark: var(--felt-color-status-success);
+    --felt-color-fill-status-warning-default-on-dark: var(--felt-color-status-warning);
+    --felt-color-icon-brand-on-dark: var(--felt-color-brand-primary);
+    --felt-color-icon-disabled-on-dark: var(--felt-color-gray-50);
+    --felt-color-icon-interactive-default-on-dark: var(--felt-color-interactive-primary);
+    --felt-color-icon-interactive-focus-on-dark: var(--felt-color-blue-20);
+    --felt-color-icon-interactive-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-icon-interactive-pressed-on-dark: var(--felt-color-blue-10);
+    --felt-color-icon-interactive-selected-on-dark: var(--felt-color-blue-10);
+    --felt-color-icon-interactive-subtle-default-on-dark: var(--felt-color-icon-secondary);
+    --felt-color-icon-interactive-subtle-focus-on-dark: var(--felt-color-icon-primary);
+    --felt-color-icon-interactive-subtle-hover-on-dark: var(--felt-color-icon-primary);
+    --felt-color-icon-interactive-subtle-pressed-on-dark: var(--felt-color-blue-10);
+    --felt-color-icon-interactive-subtle-selected-on-dark: var(--felt-color-icon-primary);
+    --felt-color-icon-inverse-on-dark: var(--felt-color-gray-95);
+    --felt-color-icon-on-brand-on-dark: var(--felt-color-white);
+    --felt-color-icon-on-disabled-on-dark: var(--felt-color-gray-70);
+    --felt-color-icon-on-interactive-on-dark: var(--felt-color-icon-inverse);
+    --felt-color-icon-primary-on-dark: var(--felt-color-white);
+    --felt-color-icon-secondary-on-dark: var(--felt-color-gray-30);
+    --felt-color-icon-status-danger-default-on-dark: var(--felt-color-status-danger);
+    --felt-color-icon-status-info-default-on-dark: var(--felt-color-status-info);
+    --felt-color-icon-status-success-default-on-dark: var(--felt-color-status-success);
+    --felt-color-icon-status-warning-default-on-dark: var(--felt-color-status-warning);
+    --felt-color-interactive-primary-on-dark: var(--felt-color-blue-30);
+    --felt-color-interactive-secondary-on-dark: var(--felt-color-blue-40);
+    --felt-color-shadow-md-on-dark: color-mix(in srgb, var(--felt-color-gray-95) calc(var(--felt-opacity-40) * 1%), transparent);
+    --felt-color-status-caution-on-dark: var(--felt-color-orange-40);
+    --felt-color-status-danger-on-dark: var(--felt-color-red-orange-50);
+    --felt-color-status-info-on-dark: var(--felt-color-purple-30);
+    --felt-color-status-success-on-dark: var(--felt-color-green-40);
+    --felt-color-status-warning-on-dark: var(--felt-color-yellow-30);
+    --felt-color-surface-floating-on-dark: var(--felt-color-gray-70);
+    --felt-color-surface-glass-on-dark: var(--felt-color-surface-primary);
+    --felt-color-surface-primary-on-dark: var(--felt-color-gray-90);
+    --felt-color-surface-secondary-on-dark: var(--felt-color-gray-80);
+    --felt-color-text-brand-on-dark: var(--felt-color-brand-primary);
+    --felt-color-text-disabled-on-dark: var(--felt-color-gray-50);
+    --felt-color-text-interactive-control-placeholder-on-dark: var(--felt-color-brand-secondary);
+    --felt-color-text-interactive-control-required-on-dark: var(--felt-color-red-orange-50);
+    --felt-color-text-interactive-default-on-dark: var(--felt-color-interactive-primary);
+    --felt-color-text-interactive-focus-on-dark: var(--felt-color-blue-20);
+    --felt-color-text-interactive-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-text-interactive-link-default-on-dark: var(--felt-color-blue-30);
+    --felt-color-text-interactive-link-focus-on-dark: var(--felt-color-blue-20);
+    --felt-color-text-interactive-link-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-text-interactive-pressed-on-dark: var(--felt-color-blue-10);
+    --felt-color-text-interactive-selected-on-dark: var(--felt-color-blue-10);
+    --felt-color-text-interactive-subtle-default-on-dark: var(--felt-color-text-secondary);
+    --felt-color-text-interactive-subtle-hover-on-dark: var(--felt-color-text-primary);
+    --felt-color-text-interactive-subtle-pressed-on-dark: var(--felt-color-text-primary);
+    --felt-color-text-interactive-subtle-selected-on-dark: var(--felt-color-text-primary);
+    --felt-color-text-inverse-on-dark: var(--felt-color-gray-95);
+    --felt-color-text-on-brand-on-dark: var(--felt-color-white);
+    --felt-color-text-on-disabled-on-dark: var(--felt-color-gray-70);
+    --felt-color-text-on-interactive-on-dark: var(--felt-color-text-inverse);
+    --felt-color-text-primary-on-dark: var(--felt-color-white);
+    --felt-color-text-secondary-on-dark: var(--felt-color-gray-30);
+    --felt-color-text-status-danger-default-on-dark: var(--felt-color-red-orange-40);
+    --felt-color-text-status-danger-hover-on-dark: var(--felt-color-red-orange-30);
+    --felt-color-text-status-danger-pressed-on-dark: var(--felt-color-red-orange-30);
+    --felt-color-text-status-danger-selected-on-dark: var(--felt-color-red-orange-30);
+    --felt-color-text-decoration-default-on-dark: var(--felt-color-gray-40);
+    --felt-color-text-decoration-focus-on-dark: var(--felt-color-text-interactive-link-hover);
+    --felt-color-text-decoration-hover-on-dark: var(--felt-color-text-interactive-link-hover);
+  }
+}
+
+@layer scheme {
+  :root {
+    --felt-color-border-brand: light-dark(var(--felt-color-border-brand-on-light), var(--felt-color-border-brand-on-dark));
+    --felt-color-border-default: light-dark(var(--felt-color-border-default-on-light), var(--felt-color-border-default-on-dark));
+    --felt-color-border-disabled: light-dark(var(--felt-color-border-disabled-on-light), var(--felt-color-border-disabled-on-dark));
+    --felt-color-border-focus-ring: light-dark(var(--felt-color-border-focus-ring-on-light), var(--felt-color-border-focus-ring-on-dark));
+    --felt-color-border-glass: light-dark(var(--felt-color-border-glass-on-light), var(--felt-color-border-glass-on-dark));
+    --felt-color-border-interactive-brand-default: light-dark(var(--felt-color-border-interactive-brand-default-on-light), var(--felt-color-border-interactive-brand-default-on-dark));
+    --felt-color-border-interactive-brand-hover: light-dark(var(--felt-color-border-interactive-brand-hover-on-light), var(--felt-color-border-interactive-brand-hover-on-dark));
+    --felt-color-border-interactive-brand-pressed: light-dark(var(--felt-color-border-interactive-brand-pressed-on-light), var(--felt-color-border-interactive-brand-pressed-on-dark));
+    --felt-color-border-interactive-brand-selected: light-dark(var(--felt-color-border-interactive-brand-selected-on-light), var(--felt-color-border-interactive-brand-selected-on-dark));
+    --felt-color-border-interactive-control-default: light-dark(var(--felt-color-border-interactive-control-default-on-light), var(--felt-color-border-interactive-control-default-on-dark));
+    --felt-color-border-interactive-control-hover: light-dark(var(--felt-color-border-interactive-control-hover-on-light), var(--felt-color-border-interactive-control-hover-on-dark));
+    --felt-color-border-interactive-control-pressed: light-dark(var(--felt-color-border-interactive-control-pressed-on-light), var(--felt-color-border-interactive-control-pressed-on-dark));
+    --felt-color-border-interactive-control-selected: light-dark(var(--felt-color-border-interactive-control-selected-on-light), var(--felt-color-border-interactive-control-selected-on-dark));
+    --felt-color-border-interactive-default: light-dark(var(--felt-color-border-interactive-default-on-light), var(--felt-color-border-interactive-default-on-dark));
+    --felt-color-border-interactive-focus-ring: light-dark(var(--felt-color-border-interactive-focus-ring-on-light), var(--felt-color-border-interactive-focus-ring-on-dark));
+    --felt-color-border-interactive-hover: light-dark(var(--felt-color-border-interactive-hover-on-light), var(--felt-color-border-interactive-hover-on-dark));
+    --felt-color-border-interactive-pressed: light-dark(var(--felt-color-border-interactive-pressed-on-light), var(--felt-color-border-interactive-pressed-on-dark));
+    --felt-color-border-interactive-selected: light-dark(var(--felt-color-border-interactive-selected-on-light), var(--felt-color-border-interactive-selected-on-dark));
+    --felt-color-border-interactive-subtle-default: light-dark(var(--felt-color-border-interactive-subtle-default-on-light), var(--felt-color-border-interactive-subtle-default-on-dark));
+    --felt-color-border-interactive-subtle-hover: light-dark(var(--felt-color-border-interactive-subtle-hover-on-light), var(--felt-color-border-interactive-subtle-hover-on-dark));
+    --felt-color-border-interactive-subtle-pressed: light-dark(var(--felt-color-border-interactive-subtle-pressed-on-light), var(--felt-color-border-interactive-subtle-pressed-on-dark));
+    --felt-color-border-interactive-subtle-selected: light-dark(var(--felt-color-border-interactive-subtle-selected-on-light), var(--felt-color-border-interactive-subtle-selected-on-dark));
+    --felt-color-border-status-danger-default: light-dark(var(--felt-color-border-status-danger-default-on-light), var(--felt-color-border-status-danger-default-on-dark));
+    --felt-color-border-status-info-default: light-dark(var(--felt-color-border-status-info-default-on-light), var(--felt-color-border-status-info-default-on-dark));
+    --felt-color-border-status-success-default: light-dark(var(--felt-color-border-status-success-default-on-light), var(--felt-color-border-status-success-default-on-dark));
+    --felt-color-border-status-warning-default: light-dark(var(--felt-color-border-status-warning-default-on-light), var(--felt-color-border-status-warning-default-on-dark));
+    --felt-color-border-subtle: light-dark(var(--felt-color-border-subtle-on-light), var(--felt-color-border-subtle-on-dark));
+    --felt-color-brand-primary: light-dark(var(--felt-color-brand-primary-on-light), var(--felt-color-brand-primary-on-dark));
+    --felt-color-brand-secondary: light-dark(var(--felt-color-brand-secondary-on-light), var(--felt-color-brand-secondary-on-dark));
+    --felt-color-canvas-primary: light-dark(var(--felt-color-canvas-primary-on-light), var(--felt-color-canvas-primary-on-dark));
+    --felt-color-canvas-secondary: light-dark(var(--felt-color-canvas-secondary-on-light), var(--felt-color-canvas-secondary-on-dark));
+    --felt-color-fill-disabled: light-dark(var(--felt-color-fill-disabled-on-light), var(--felt-color-fill-disabled-on-dark));
+    --felt-color-fill-interactive-brand-default: light-dark(var(--felt-color-fill-interactive-brand-default-on-light), var(--felt-color-fill-interactive-brand-default-on-dark));
+    --felt-color-fill-interactive-brand-focus: light-dark(var(--felt-color-fill-interactive-brand-focus-on-light), var(--felt-color-fill-interactive-brand-focus-on-dark));
+    --felt-color-fill-interactive-brand-hover: light-dark(var(--felt-color-fill-interactive-brand-hover-on-light), var(--felt-color-fill-interactive-brand-hover-on-dark));
+    --felt-color-fill-interactive-brand-pressed: light-dark(var(--felt-color-fill-interactive-brand-pressed-on-light), var(--felt-color-fill-interactive-brand-pressed-on-dark));
+    --felt-color-fill-interactive-brand-selected: light-dark(var(--felt-color-fill-interactive-brand-selected-on-light), var(--felt-color-fill-interactive-brand-selected-on-dark));
+    --felt-color-fill-interactive-control-default: light-dark(var(--felt-color-fill-interactive-control-default-on-light), var(--felt-color-fill-interactive-control-default-on-dark));
+    --felt-color-fill-interactive-control-read-only: light-dark(var(--felt-color-fill-interactive-control-read-only-on-light), var(--felt-color-fill-interactive-control-read-only-on-dark));
+    --felt-color-fill-interactive-default: light-dark(var(--felt-color-fill-interactive-default-on-light), var(--felt-color-fill-interactive-default-on-dark));
+    --felt-color-fill-interactive-focus: light-dark(var(--felt-color-fill-interactive-focus-on-light), var(--felt-color-fill-interactive-focus-on-dark));
+    --felt-color-fill-interactive-hover: light-dark(var(--felt-color-fill-interactive-hover-on-light), var(--felt-color-fill-interactive-hover-on-dark));
+    --felt-color-fill-interactive-pressed: light-dark(var(--felt-color-fill-interactive-pressed-on-light), var(--felt-color-fill-interactive-pressed-on-dark));
+    --felt-color-fill-interactive-selected: light-dark(var(--felt-color-fill-interactive-selected-on-light), var(--felt-color-fill-interactive-selected-on-dark));
+    --felt-color-fill-interactive-subtle-default: light-dark(var(--felt-color-fill-interactive-subtle-default-on-light), var(--felt-color-fill-interactive-subtle-default-on-dark));
+    --felt-color-fill-interactive-subtle-hover: light-dark(var(--felt-color-fill-interactive-subtle-hover-on-light), var(--felt-color-fill-interactive-subtle-hover-on-dark));
+    --felt-color-fill-interactive-subtle-pressed: light-dark(var(--felt-color-fill-interactive-subtle-pressed-on-light), var(--felt-color-fill-interactive-subtle-pressed-on-dark));
+    --felt-color-fill-interactive-subtle-selected: light-dark(var(--felt-color-fill-interactive-subtle-selected-on-light), var(--felt-color-fill-interactive-subtle-selected-on-dark));
+    --felt-color-fill-status-danger-default: light-dark(var(--felt-color-fill-status-danger-default-on-light), var(--felt-color-fill-status-danger-default-on-dark));
+    --felt-color-fill-status-info-default: light-dark(var(--felt-color-fill-status-info-default-on-light), var(--felt-color-fill-status-info-default-on-dark));
+    --felt-color-fill-status-success-default: light-dark(var(--felt-color-fill-status-success-default-on-light), var(--felt-color-fill-status-success-default-on-dark));
+    --felt-color-fill-status-warning-default: light-dark(var(--felt-color-fill-status-warning-default-on-light), var(--felt-color-fill-status-warning-default-on-dark));
+    --felt-color-icon-brand: light-dark(var(--felt-color-icon-brand-on-light), var(--felt-color-icon-brand-on-dark));
+    --felt-color-icon-disabled: light-dark(var(--felt-color-icon-disabled-on-light), var(--felt-color-icon-disabled-on-dark));
+    --felt-color-icon-interactive-default: light-dark(var(--felt-color-icon-interactive-default-on-light), var(--felt-color-icon-interactive-default-on-dark));
+    --felt-color-icon-interactive-focus: light-dark(var(--felt-color-icon-interactive-focus-on-light), var(--felt-color-icon-interactive-focus-on-dark));
+    --felt-color-icon-interactive-hover: light-dark(var(--felt-color-icon-interactive-hover-on-light), var(--felt-color-icon-interactive-hover-on-dark));
+    --felt-color-icon-interactive-pressed: light-dark(var(--felt-color-icon-interactive-pressed-on-light), var(--felt-color-icon-interactive-pressed-on-dark));
+    --felt-color-icon-interactive-selected: light-dark(var(--felt-color-icon-interactive-selected-on-light), var(--felt-color-icon-interactive-selected-on-dark));
+    --felt-color-icon-interactive-subtle-default: light-dark(var(--felt-color-icon-interactive-subtle-default-on-light), var(--felt-color-icon-interactive-subtle-default-on-dark));
+    --felt-color-icon-interactive-subtle-focus: light-dark(var(--felt-color-icon-interactive-subtle-focus-on-light), var(--felt-color-icon-interactive-subtle-focus-on-dark));
+    --felt-color-icon-interactive-subtle-hover: light-dark(var(--felt-color-icon-interactive-subtle-hover-on-light), var(--felt-color-icon-interactive-subtle-hover-on-dark));
+    --felt-color-icon-interactive-subtle-pressed: light-dark(var(--felt-color-icon-interactive-subtle-pressed-on-light), var(--felt-color-icon-interactive-subtle-pressed-on-dark));
+    --felt-color-icon-interactive-subtle-selected: light-dark(var(--felt-color-icon-interactive-subtle-selected-on-light), var(--felt-color-icon-interactive-subtle-selected-on-dark));
+    --felt-color-icon-inverse: light-dark(var(--felt-color-icon-inverse-on-light), var(--felt-color-icon-inverse-on-dark));
+    --felt-color-icon-on-brand: light-dark(var(--felt-color-icon-on-brand-on-light), var(--felt-color-icon-on-brand-on-dark));
+    --felt-color-icon-on-disabled: light-dark(var(--felt-color-icon-on-disabled-on-light), var(--felt-color-icon-on-disabled-on-dark));
+    --felt-color-icon-on-interactive: light-dark(var(--felt-color-icon-on-interactive-on-light), var(--felt-color-icon-on-interactive-on-dark));
+    --felt-color-icon-primary: light-dark(var(--felt-color-icon-primary-on-light), var(--felt-color-icon-primary-on-dark));
+    --felt-color-icon-secondary: light-dark(var(--felt-color-icon-secondary-on-light), var(--felt-color-icon-secondary-on-dark));
+    --felt-color-icon-status-danger-default: light-dark(var(--felt-color-icon-status-danger-default-on-light), var(--felt-color-icon-status-danger-default-on-dark));
+    --felt-color-icon-status-info-default: light-dark(var(--felt-color-icon-status-info-default-on-light), var(--felt-color-icon-status-info-default-on-dark));
+    --felt-color-icon-status-success-default: light-dark(var(--felt-color-icon-status-success-default-on-light), var(--felt-color-icon-status-success-default-on-dark));
+    --felt-color-icon-status-warning-default: light-dark(var(--felt-color-icon-status-warning-default-on-light), var(--felt-color-icon-status-warning-default-on-dark));
+    --felt-color-interactive-primary: light-dark(var(--felt-color-interactive-primary-on-light), var(--felt-color-interactive-primary-on-dark));
+    --felt-color-interactive-secondary: light-dark(var(--felt-color-interactive-secondary-on-light), var(--felt-color-interactive-secondary-on-dark));
+    --felt-color-shadow-md: light-dark(var(--felt-color-shadow-md-on-light), var(--felt-color-shadow-md-on-dark));
+    --felt-color-status-caution: light-dark(var(--felt-color-status-caution-on-light), var(--felt-color-status-caution-on-dark));
+    --felt-color-status-danger: light-dark(var(--felt-color-status-danger-on-light), var(--felt-color-status-danger-on-dark));
+    --felt-color-status-info: light-dark(var(--felt-color-status-info-on-light), var(--felt-color-status-info-on-dark));
+    --felt-color-status-success: light-dark(var(--felt-color-status-success-on-light), var(--felt-color-status-success-on-dark));
+    --felt-color-status-warning: light-dark(var(--felt-color-status-warning-on-light), var(--felt-color-status-warning-on-dark));
+    --felt-color-surface-floating: light-dark(var(--felt-color-surface-floating-on-light), var(--felt-color-surface-floating-on-dark));
+    --felt-color-surface-glass: light-dark(var(--felt-color-surface-glass-on-light), var(--felt-color-surface-glass-on-dark));
+    --felt-color-surface-primary: light-dark(var(--felt-color-surface-primary-on-light), var(--felt-color-surface-primary-on-dark));
+    --felt-color-surface-secondary: light-dark(var(--felt-color-surface-secondary-on-light), var(--felt-color-surface-secondary-on-dark));
+    --felt-color-text-brand: light-dark(var(--felt-color-text-brand-on-light), var(--felt-color-text-brand-on-dark));
+    --felt-color-text-disabled: light-dark(var(--felt-color-text-disabled-on-light), var(--felt-color-text-disabled-on-dark));
+    --felt-color-text-interactive-control-placeholder: light-dark(var(--felt-color-text-interactive-control-placeholder-on-light), var(--felt-color-text-interactive-control-placeholder-on-dark));
+    --felt-color-text-interactive-control-required: light-dark(var(--felt-color-text-interactive-control-required-on-light), var(--felt-color-text-interactive-control-required-on-dark));
+    --felt-color-text-interactive-default: light-dark(var(--felt-color-text-interactive-default-on-light), var(--felt-color-text-interactive-default-on-dark));
+    --felt-color-text-interactive-focus: light-dark(var(--felt-color-text-interactive-focus-on-light), var(--felt-color-text-interactive-focus-on-dark));
+    --felt-color-text-interactive-hover: light-dark(var(--felt-color-text-interactive-hover-on-light), var(--felt-color-text-interactive-hover-on-dark));
+    --felt-color-text-interactive-link-default: light-dark(var(--felt-color-text-interactive-link-default-on-light), var(--felt-color-text-interactive-link-default-on-dark));
+    --felt-color-text-interactive-link-focus: light-dark(var(--felt-color-text-interactive-link-focus-on-light), var(--felt-color-text-interactive-link-focus-on-dark));
+    --felt-color-text-interactive-link-hover: light-dark(var(--felt-color-text-interactive-link-hover-on-light), var(--felt-color-text-interactive-link-hover-on-dark));
+    --felt-color-text-interactive-pressed: light-dark(var(--felt-color-text-interactive-pressed-on-light), var(--felt-color-text-interactive-pressed-on-dark));
+    --felt-color-text-interactive-selected: light-dark(var(--felt-color-text-interactive-selected-on-light), var(--felt-color-text-interactive-selected-on-dark));
+    --felt-color-text-interactive-subtle-default: light-dark(var(--felt-color-text-interactive-subtle-default-on-light), var(--felt-color-text-interactive-subtle-default-on-dark));
+    --felt-color-text-interactive-subtle-hover: light-dark(var(--felt-color-text-interactive-subtle-hover-on-light), var(--felt-color-text-interactive-subtle-hover-on-dark));
+    --felt-color-text-interactive-subtle-pressed: light-dark(var(--felt-color-text-interactive-subtle-pressed-on-light), var(--felt-color-text-interactive-subtle-pressed-on-dark));
+    --felt-color-text-interactive-subtle-selected: light-dark(var(--felt-color-text-interactive-subtle-selected-on-light), var(--felt-color-text-interactive-subtle-selected-on-dark));
+    --felt-color-text-inverse: light-dark(var(--felt-color-text-inverse-on-light), var(--felt-color-text-inverse-on-dark));
+    --felt-color-text-on-brand: light-dark(var(--felt-color-text-on-brand-on-light), var(--felt-color-text-on-brand-on-dark));
+    --felt-color-text-on-disabled: light-dark(var(--felt-color-text-on-disabled-on-light), var(--felt-color-text-on-disabled-on-dark));
+    --felt-color-text-on-interactive: light-dark(var(--felt-color-text-on-interactive-on-light), var(--felt-color-text-on-interactive-on-dark));
+    --felt-color-text-primary: light-dark(var(--felt-color-text-primary-on-light), var(--felt-color-text-primary-on-dark));
+    --felt-color-text-secondary: light-dark(var(--felt-color-text-secondary-on-light), var(--felt-color-text-secondary-on-dark));
+    --felt-color-text-status-danger-default: light-dark(var(--felt-color-text-status-danger-default-on-light), var(--felt-color-text-status-danger-default-on-dark));
+    --felt-color-text-status-danger-hover: light-dark(var(--felt-color-text-status-danger-hover-on-light), var(--felt-color-text-status-danger-hover-on-dark));
+    --felt-color-text-status-danger-pressed: light-dark(var(--felt-color-text-status-danger-pressed-on-light), var(--felt-color-text-status-danger-pressed-on-dark));
+    --felt-color-text-status-danger-selected: light-dark(var(--felt-color-text-status-danger-selected-on-light), var(--felt-color-text-status-danger-selected-on-dark));
+    --felt-color-text-decoration-default: light-dark(var(--felt-color-text-decoration-default-on-light), var(--felt-color-text-decoration-default-on-dark));
+    --felt-color-text-decoration-focus: light-dark(var(--felt-color-text-decoration-focus-on-light), var(--felt-color-text-decoration-focus-on-dark));
+    --felt-color-text-decoration-hover: light-dark(var(--felt-color-text-decoration-hover-on-light), var(--felt-color-text-decoration-hover-on-dark));
+  }
+}
