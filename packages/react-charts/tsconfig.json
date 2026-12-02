@@ -13,5 +13,10 @@
   "include": [
     "./src/*",
     "./src/**/*"
+  ],
+  "references": [
+    {
+      "path": "../react-styles"
+    }
   ]
 }
