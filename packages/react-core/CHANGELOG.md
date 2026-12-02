@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.7.1-prerelease.7](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.6...@patternfly/react-core@6.7.1-prerelease.7) (2026-12-02)
+
+### Bug Fixes
+
+- **helpers:** keep falsy but defined values in fillTemplate ([#12609](https://github.com/patternfly/patternfly-react/issues/12609)) ([81e6756](https://github.com/patternfly/patternfly-react/commit/81e67569c2bced8cd592b3a8abd2b5f014f471a9))
+
 ## [6.7.1-prerelease.6](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.5...@patternfly/react-core@6.7.1-prerelease.6) (2026-12-01)
 
 **Note:** Version bump only for package @patternfly/react-core
