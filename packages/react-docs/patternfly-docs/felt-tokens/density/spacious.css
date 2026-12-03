@@ -1,0 +1,42 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+@layer density {
+  [data-felt-density="spacious"] {
+    --felt-border-radius-md: var(--felt-border-radius-40);
+    --felt-border-radius-sm: var(--felt-border-radius-30);
+    --felt-border-radius-xs: var(--felt-border-radius-20);
+    --felt-font-size-body-lg: var(--felt-glyph-size-50);
+    --felt-font-size-body-md: var(--felt-glyph-size-40);
+    --felt-font-size-body-sm: var(--felt-glyph-size-30);
+    --felt-font-size-heading-lg: var(--felt-glyph-size-70);
+    --felt-font-size-heading-md: var(--felt-glyph-size-60);
+    --felt-font-size-heading-sm: var(--felt-glyph-size-50);
+    --felt-font-size-heading-xl: var(--felt-glyph-size-80);
+    --felt-font-size-heading-xs: var(--felt-glyph-size-40);
+    --felt-icon-size-2xl: var(--felt-glyph-size-70);
+    --felt-icon-size-2xs: var(--felt-glyph-size-10);
+    --felt-icon-size-3xl: var(--felt-glyph-size-80);
+    --felt-icon-size-4xl: var(--felt-glyph-size-90);
+    --felt-icon-size-5xl: var(--felt-glyph-size-100);
+    --felt-icon-size-6xl: var(--felt-glyph-size-110);
+    --felt-icon-size-7xl: var(--felt-glyph-size-120);
+    --felt-icon-size-8xl: var(--felt-glyph-size-130);
+    --felt-icon-size-lg: var(--felt-glyph-size-50);
+    --felt-icon-size-md: var(--felt-glyph-size-40);
+    --felt-icon-size-sm: var(--felt-glyph-size-30);
+    --felt-icon-size-xl: var(--felt-glyph-size-60);
+    --felt-icon-size-xs: var(--felt-glyph-size-20);
+    --felt-space-fluid-lg: var(--felt-space-60);
+    --felt-space-fluid-md: var(--felt-space-50);
+    --felt-space-fluid-sm: var(--felt-space-35);
+    --felt-space-fluid-xl: var(--felt-space-70);
+    --felt-space-fluid-xs: var(--felt-space-30);
+    --felt-space-fluid-xxl: var(--felt-space-80);
+    --felt-space-fluid-xxs: var(--felt-space-20);
+    --felt-space-gap-interactive-to-interactive: var(--felt-space-50);
+    --felt-space-gap-text-to-element: var(--felt-space-30);
+    --felt-text-decoration-link-offset: 0px;
+  }
+}
