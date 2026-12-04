@@ -278,8 +278,11 @@ export const DrawerPanelContent: React.FunctionComponent<DrawerPanelContentProps
 
   // Document listeners must keep a stable identity so they can be removed, but should
   // always run the latest handlers so they see current props (onResize, id, position, etc.).
+  // Update in a commit-phase effect so listeners never see handlers from an abandoned render.
   const latestHandlers = useRef({ handleMouseMove, handleTouchEnd, handleTouchMove, handleMouseup });
-  latestHandlers.current = { handleMouseMove, handleTouchEnd, handleTouchMove, handleMouseup };
+  useEffect(() => {
+    latestHandlers.current = { handleMouseMove, handleTouchEnd, handleTouchMove, handleMouseup };
+  });
 
   const callbackMouseMove = useCallback((e: MouseEvent) => latestHandlers.current.handleMouseMove(e), []);
   const callbackTouchEnd = useCallback((e: TouchEvent) => latestHandlers.current.handleTouchEnd(e), []);
