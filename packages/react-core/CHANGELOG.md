@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.7.1-prerelease.9](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.8...@patternfly/react-core@6.7.1-prerelease.9) (2026-12-04)
+
+### Bug Fixes
+
+- **Menu:** close flyout when hovering disabled items ([#12658](https://github.com/patternfly/patternfly-react/issues/12658)) ([b4c8c66](https://github.com/patternfly/patternfly-react/commit/b4c8c661f6f2ac64557fa92ecb80d7140deb45da))
+
 ## [6.7.1-prerelease.8](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.7...@patternfly/react-core@6.7.1-prerelease.8) (2026-12-02)
 
 ### Bug Fixes
