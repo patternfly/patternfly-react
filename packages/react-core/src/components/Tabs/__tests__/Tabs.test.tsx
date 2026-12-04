@@ -1149,6 +1149,8 @@ describe('container resizing', () => {
     unmount();
     expect(removeEventListener).toHaveBeenCalledWith('resize', handleResize);
   });
+});
+
 test(`Does not render with class ${styles.modifiers.initializingAccent} when a controlled tab is selected`, async () => {
   const user = userEvent.setup();
   const ControlledTabs = () => {
