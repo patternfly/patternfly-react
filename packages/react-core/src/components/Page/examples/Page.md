@@ -11,7 +11,8 @@ propComponents:
     'PageSection',
     'PageGroup',
     'PageBreadcrumb',
-    'PageToggleButton'
+    'PageToggleButton',
+    'PageContextProps'
   ]
 ---
 
