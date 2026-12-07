@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.7.1-prerelease.10](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-templates@6.7.1-prerelease.9...@patternfly/react-templates@6.7.1-prerelease.10) (2026-12-07)
+
+**Note:** Version bump only for package @patternfly/react-templates
+
 ## [6.7.1-prerelease.9](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-templates@6.7.1-prerelease.8...@patternfly/react-templates@6.7.1-prerelease.9) (2026-12-04)
 
 **Note:** Version bump only for package @patternfly/react-templates

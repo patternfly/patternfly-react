@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.7.1-prerelease.10](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.9...@patternfly/react-core@6.7.1-prerelease.10) (2026-12-07)
+
+### Bug Fixes
+
+- **Page:** Added PageContextProps to documentation ([#12740](https://github.com/patternfly/patternfly-react/issues/12740)) ([d8dd5e3](https://github.com/patternfly/patternfly-react/commit/d8dd5e3eef9357a4e2008a8e3c747b8aac57ad99))
+
 ## [6.7.1-prerelease.9](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.8...@patternfly/react-core@6.7.1-prerelease.9) (2026-12-04)
 
 ### Bug Fixes
