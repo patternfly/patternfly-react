@@ -48,11 +48,11 @@ export interface LabelProps extends React.HTMLProps<HTMLSpanElement> {
   status?: 'success' | 'warning' | 'danger' | 'info' | 'custom';
   /** Flag indicating the label is compact. */
   isCompact?: boolean;
-  /** Flag indicating the label is disabled. Works only on clickable labels, so either href or onClick props must be passed in. */
+  /** Flag indicating the label is disabled. Works only on clickable labels, so href, onClick, or isClickable must be passed in. */
   isDisabled?: boolean;
   /** Flag indicating the label is editable. */
   isEditable?: boolean;
-  /** Flag indicating the label is clickable. This flag will automatically be set if a href is passed, or if an onClick handler is passed and the label is not an overflow or add variant. This should be manually set when using the render prop. */
+  /** Flag indicating the label is clickable. This flag will automatically be set if a href is passed, or if an onClick handler is passed and the label is not an overflow or add variant. This should be manually set when using the render prop. Without a render prop or href, it also renders the label content as a button, including when no onClick handler is passed. */
   isClickable?: boolean;
   /** Additional props passed to the editable label text div. Optionally passing onInput and onBlur callbacks will allow finer custom text input control. */
   editableProps?: any;
@@ -250,7 +250,8 @@ export const Label: React.FunctionComponent<LabelProps> = ({
     }
   }, [onLabelClick, href, isEditable]);
 
-  const isClickableDisabled = (href || onLabelClick) && isDisabled;
+  const isNativeButton = !href && !render && isClickable && !isOverflowLabel && !isAddLabel;
+  const isClickableDisabled = (href || onLabelClick || isNativeButton) && isDisabled;
 
   const defaultCloseButton = (
     <Button
@@ -306,7 +307,7 @@ export const Label: React.FunctionComponent<LabelProps> = ({
   let LabelComponentChildElement = 'span';
   if (href) {
     LabelComponentChildElement = 'a';
-  } else if (isEditable || (onLabelClick && !isOverflowLabel && !isAddLabel)) {
+  } else if (isEditable || isNativeButton) {
     LabelComponentChildElement = 'button';
   }
 
