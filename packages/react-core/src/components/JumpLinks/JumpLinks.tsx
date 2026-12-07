@@ -19,8 +19,10 @@ export interface JumpLinksProps extends Omit<React.HTMLProps<HTMLElement>, 'labe
   label?: React.ReactNode;
   /** Flag to always show the label when using `expandable` */
   alwaysShowLabel?: boolean;
-  /** Adds an accessible label to the internal nav element. Defaults to the value of the label prop. */
+  /** Adds an accessible label to the internal nav element and its list. Defaults to the value of the label prop. An empty or whitespace-only value is treated as absent. */
   'aria-label'?: string;
+  /** Adds an accessible label to the internal nav element and its list by referencing the id of an element that labels them. Takes precedence over aria-label and the internal label id. An empty or whitespace-only value is treated as absent. */
+  'aria-labelledby'?: string;
   /** Reference to the scrollable element to spy on. Takes precedence over scrollableSelector. Not passing a scrollableRef or scrollableSelector disables spying. */
   scrollableRef?: HTMLElement | (() => HTMLElement) | React.RefObject<HTMLElement | null>;
   /** Selector for the scrollable element to spy on. Not passing a scrollableSelector or scrollableRef disables spying. */
@@ -87,6 +89,7 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
   children,
   label,
   'aria-label': ariaLabel = typeof label === 'string' ? label : null,
+  'aria-labelledby': ariaLabelledBy,
   scrollableRef,
   scrollableSelector,
   activeIndex: activeIndexProp = 0,
@@ -111,9 +114,13 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
 
   let scrollableElement: HTMLElement;
 
-  if (!label && !ariaLabel) {
+  const consumerLabelledBy = ariaLabelledBy?.trim() || undefined;
+  const normalizedAriaLabel = ariaLabel?.trim() ? ariaLabel : undefined;
+  if (!consumerLabelledBy && !normalizedAriaLabel && !(label && (alwaysShowLabel || expandable))) {
     // eslint-disable-next-line no-console
-    console.warn('JumpLinks: for accessibility reasons, an aria-label should be specified if no label is provided');
+    console.warn(
+      'JumpLinks: for accessibility reasons, an aria-label or aria-labelledby should be specified if no label is provided'
+    );
   }
   if (!label && !toggleAriaLabel && expandable) {
     // eslint-disable-next-line no-console
@@ -257,8 +264,8 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
 
   const id = labelId ?? generatedId;
   const hasAriaLabelledBy = expandable || (label && alwaysShowLabel);
-  const computedAriaLabel = hasAriaLabelledBy ? null : ariaLabel;
-  const computedAriaLabelledBy = hasAriaLabelledBy ? id : null;
+  const computedAriaLabel = consumerLabelledBy || hasAriaLabelledBy ? null : (normalizedAriaLabel ?? null);
+  const computedAriaLabelledBy = consumerLabelledBy ?? (hasAriaLabelledBy ? id : null);
 
   return (
     <nav
