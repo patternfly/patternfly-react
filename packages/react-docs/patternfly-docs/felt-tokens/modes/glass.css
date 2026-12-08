@@ -1,0 +1,26 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+@layer mode.glass {
+  [data-felt-mode="glass"] {
+    --felt-color-surface-glass-on-light: color-mix(in srgb, var(--felt-color-white) calc(var(--felt-opacity-50) * 1%), transparent);
+    --felt-color-surface-glass-on-dark: color-mix(in srgb, var(--felt-color-gray-80) calc(var(--felt-opacity-50) * 1%), transparent);
+    --felt-color-surface-glass: light-dark(var(--felt-color-surface-glass-on-light), var(--felt-color-surface-glass-on-dark));
+    --felt-color-surface-primary-on-light: color-mix(in srgb, var(--felt-color-white) calc(var(--felt-opacity-60) * 1%), transparent);
+    --felt-color-surface-primary-on-dark: color-mix(in srgb, var(--felt-color-gray-90) calc(var(--felt-opacity-50) * 1%), transparent);
+    --felt-color-surface-primary: light-dark(var(--felt-color-surface-primary-on-light), var(--felt-color-surface-primary-on-dark));
+    --felt-color-surface-secondary-on-light: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-30) * 1%), transparent);
+    --felt-color-surface-secondary-on-dark: color-mix(in srgb, var(--felt-color-gray-95) calc(var(--felt-opacity-60) * 1%), transparent);
+    --felt-color-surface-secondary: light-dark(var(--felt-color-surface-secondary-on-light), var(--felt-color-surface-secondary-on-dark));
+    --felt-color-fill-interactive-control-default-on-light: var(--felt-color-white);
+    --felt-color-fill-interactive-control-default-on-dark: var(--felt-color-gray-95);
+    --felt-color-fill-interactive-control-default: light-dark(var(--felt-color-fill-interactive-control-default-on-light), var(--felt-color-fill-interactive-control-default-on-dark));
+    --felt-color-fill-interactive-control-read-only-on-light: var(--felt-color-gray-10);
+    --felt-color-fill-interactive-control-read-only-on-dark: var(--felt-color-gray-95);
+    --felt-color-fill-interactive-control-read-only: light-dark(var(--felt-color-fill-interactive-control-read-only-on-light), var(--felt-color-fill-interactive-control-read-only-on-dark));
+    --felt-color-surface-floating-on-light: var(--felt-color-white);
+    --felt-color-surface-floating-on-dark: var(--felt-color-gray-80);
+    --felt-color-surface-floating: light-dark(var(--felt-color-surface-floating-on-light), var(--felt-color-surface-floating-on-dark));
+  }
+}

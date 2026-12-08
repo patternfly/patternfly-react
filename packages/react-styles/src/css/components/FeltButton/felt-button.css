@@ -1,0 +1,164 @@
+/**
+ * Felt Button
+ *
+ * Scaffold styles for the Felt design system button — every value references a
+ * Felt design token, so light/dark schemes, glass/high-contrast modes, and
+ * density modes are inherited from the token layer
+ *
+ * Load the Felt token stylesheet before these styles (see the component README)
+ *
+ * Component-level custom properties keep the variant rules small and make the
+ * token mapping easy to audit or override
+ */
+
+.pf-v6-c-felt-button {
+  align-items: center;
+  appearance: none;
+  background-color: var(--pf-v6-c-felt-button--BackgroundColor);
+  border-color: var(--pf-v6-c-felt-button--BorderColor);
+  border-radius: var(--felt-border-radius-interactive-action);
+  border-style: solid;
+  border-width: var(--felt-border-width-interactive-default);
+  color: var(--pf-v6-c-felt-button--Color);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--felt-font-family-body);
+  font-size: var(--felt-font-size-body-md);
+  font-weight: var(--felt-font-weight-body-medium);
+  gap: var(--felt-space-gap-text-to-element);
+  justify-content: center;
+  line-height: var(--felt-font-line-height-body);
+  padding-block: var(--felt-space-interactive-vertical);
+  padding-inline: var(--felt-space-interactive-horizontal-action);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--felt-motion-duration-fade-short) var(--felt-motion-easing-default),
+    border-color var(--felt-motion-duration-fade-short) var(--felt-motion-easing-default),
+    color var(--felt-motion-duration-fade-short) var(--felt-motion-easing-default);
+  user-select: none;
+}
+
+/* Primary */
+.pf-v6-c-felt-button.pf-m-primary {
+  --pf-v6-c-felt-button--BackgroundColor: var(--felt-color-fill-interactive-brand-default);
+  /* Filled brand actions do not use a border; keep it transparent so widths stay consistent. */
+  --pf-v6-c-felt-button--BorderColor: transparent;
+  --pf-v6-c-felt-button--Color: var(--felt-color-text-on-brand);
+  --pf-v6-c-felt-button--hover--BackgroundColor: var(--felt-color-fill-interactive-brand-hover);
+  --pf-v6-c-felt-button--hover--BorderColor: transparent;
+  --pf-v6-c-felt-button--hover--Color: var(--felt-color-text-on-brand);
+  --pf-v6-c-felt-button--active--BackgroundColor: var(--felt-color-fill-interactive-brand-pressed);
+  --pf-v6-c-felt-button--active--BorderColor: transparent;
+  --pf-v6-c-felt-button--active--Color: var(--felt-color-text-on-brand);
+}
+
+/* Secondary: primary interaction outlined (not the subtle/ghost family) */
+.pf-v6-c-felt-button.pf-m-secondary {
+  --pf-v6-c-felt-button--BackgroundColor: transparent;
+  --pf-v6-c-felt-button--BorderColor: var(--felt-color-border-interactive-default);
+  --pf-v6-c-felt-button--Color: var(--felt-color-text-interactive-default);
+  --pf-v6-c-felt-button--hover--BackgroundColor: transparent;
+  --pf-v6-c-felt-button--hover--BorderColor: var(--felt-color-border-interactive-hover);
+  --pf-v6-c-felt-button--hover--Color: var(--felt-color-text-interactive-hover);
+  --pf-v6-c-felt-button--active--BackgroundColor: transparent;
+  --pf-v6-c-felt-button--active--BorderColor: var(--felt-color-border-interactive-pressed);
+  --pf-v6-c-felt-button--active--Color: var(--felt-color-text-interactive-pressed);
+}
+
+/* Tertiary: text-only action */
+.pf-v6-c-felt-button.pf-m-tertiary {
+  --pf-v6-c-felt-button--BackgroundColor: transparent;
+  --pf-v6-c-felt-button--BorderColor: transparent;
+  --pf-v6-c-felt-button--Color: var(--felt-color-text-interactive-default);
+  --pf-v6-c-felt-button--hover--BackgroundColor: var(--felt-color-fill-interactive-subtle-hover);
+  --pf-v6-c-felt-button--hover--BorderColor: transparent;
+  --pf-v6-c-felt-button--hover--Color: var(--felt-color-text-interactive-hover);
+  --pf-v6-c-felt-button--active--BackgroundColor: var(--felt-color-fill-interactive-subtle-pressed);
+  --pf-v6-c-felt-button--active--BorderColor: transparent;
+  --pf-v6-c-felt-button--active--Color: var(--felt-color-text-interactive-pressed);
+}
+
+/* Danger: destructive action */
+.pf-v6-c-felt-button.pf-m-danger {
+  --pf-v6-c-felt-button--BackgroundColor: var(--felt-color-fill-status-danger-default);
+  --pf-v6-c-felt-button--BorderColor: var(--felt-color-border-status-danger-default);
+  --pf-v6-c-felt-button--Color: var(--felt-color-text-on-interactive);
+  /* TODO(Felt): add danger fill hover/pressed tokens when they exist */
+  --pf-v6-c-felt-button--hover--BackgroundColor: var(--felt-color-fill-status-danger-default);
+  --pf-v6-c-felt-button--hover--BorderColor: var(--felt-color-border-status-danger-default);
+  --pf-v6-c-felt-button--hover--Color: var(--felt-color-text-on-interactive);
+  --pf-v6-c-felt-button--active--BackgroundColor: var(--felt-color-fill-status-danger-default);
+  --pf-v6-c-felt-button--active--BorderColor: var(--felt-color-border-status-danger-default);
+  --pf-v6-c-felt-button--active--Color: var(--felt-color-text-on-interactive);
+}
+
+.pf-v6-c-felt-button:hover:not(:disabled) {
+  background-color: var(--pf-v6-c-felt-button--hover--BackgroundColor);
+  border-color: var(--pf-v6-c-felt-button--hover--BorderColor);
+  color: var(--pf-v6-c-felt-button--hover--Color);
+}
+
+.pf-v6-c-felt-button:active:not(:disabled) {
+  background-color: var(--pf-v6-c-felt-button--active--BackgroundColor);
+  border-color: var(--pf-v6-c-felt-button--active--BorderColor);
+  color: var(--pf-v6-c-felt-button--active--Color);
+}
+
+.pf-v6-c-felt-button:focus-visible {
+  outline-color: var(--felt-color-border-interactive-focus-ring);
+  outline-offset: var(--felt-space-focus-ring-offset);
+  outline-style: solid;
+  outline-width: var(--felt-border-width-interactive-focus-ring);
+}
+
+/* Sizes
+ * The token set defines a single horizontal action padding; sizes change the
+ * type scale only so padding keeps following density.
+ */
+.pf-v6-c-felt-button.pf-m-sm {
+  font-size: var(--felt-font-size-body-sm);
+}
+
+.pf-v6-c-felt-button.pf-m-md {
+  font-size: var(--felt-font-size-body-md);
+}
+
+.pf-v6-c-felt-button.pf-m-lg {
+  font-size: var(--felt-font-size-body-lg);
+}
+
+/* Block */
+.pf-v6-c-felt-button.pf-m-block {
+  display: flex;
+  inline-size: 100%;
+}
+
+/* Content */
+.pf-v6-c-felt-button__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.pf-v6-c-felt-button__icon > * {
+  block-size: 1em;
+  inline-size: 1em;
+}
+
+.pf-v6-c-felt-button__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Disabled: content sits on fill.disabled, so use the on-disabled pair. */
+.pf-v6-c-felt-button:disabled {
+  background-color: var(--felt-color-fill-disabled);
+  border-color: var(--felt-color-border-disabled);
+  color: var(--felt-color-text-on-disabled);
+  cursor: not-allowed;
+}
+
+.pf-v6-c-felt-button:disabled .pf-v6-c-felt-button__icon {
+  color: var(--felt-color-icon-on-disabled);
+}
