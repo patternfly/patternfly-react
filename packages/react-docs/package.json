@@ -35,7 +35,7 @@
     "victory": "^37.3.6"
   },
   "devDependencies": {
-    "@patternfly/documentation-framework": "^6.40.0",
+    "@patternfly/documentation-framework": "^6.55.0",
     "@patternfly/patternfly-a11y": "5.2.1"
   },
   "keywords": [
