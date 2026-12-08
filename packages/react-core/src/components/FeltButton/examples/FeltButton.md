@@ -14,9 +14,17 @@ Felt Button is the action button for the Felt design system. It is built on the 
 
 ### Variants
 
-Use `variant` to set the visual emphasis of the button. The default variant is `primary`.
+Use `variant` to set the visual emphasis of the button. Available variants are `primary`, `secondary`, `tertiary`, and `plain`; the default is `primary`.
 
 ```ts file="./FeltButtonVariations.tsx"
+
+```
+
+### Status
+
+Use `status` to communicate a danger or warning state. Available statuses are `FeltButtonStatus.danger` and `FeltButtonStatus.warning`. Status colors layer on top of the button's variant, which continues to control spacing and typography.
+
+```ts file="./FeltButtonStatuses.tsx"
 
 ```
 
@@ -33,5 +41,21 @@ Use `size` to change the button typography and horizontal padding. Pass an icon 
 Use `isDisabled` to prevent interaction. Provide visible text or an accessible name for icon-only buttons.
 
 ```ts file="./FeltButtonDisabled.tsx"
+
+```
+
+### Focusable disabled
+
+Use `isAriaDisabled` to disable a button while keeping it focusable, so tooltips and other focus-triggered content remain reachable.
+
+```ts file="./FeltButtonAriaDisabled.tsx"
+
+```
+
+### Block
+
+Use `display={FeltButtonDisplay.block}` to make the button fill the width of its container.
+
+```ts file="./FeltButtonBlock.tsx"
 
 ```

@@ -3,11 +3,22 @@ import styles from '@rh-felt/react-styles/css/components/FeltButton/felt-button'
 import { css } from '@rh-felt/react-styles';
 import { useOUIAProps, OUIAProps } from '../../helpers/OUIA/ouia';
 
-export const feltButtonVariants = ['primary', 'secondary', 'tertiary', 'danger'] as const;
+export const feltButtonVariants = ['primary', 'secondary', 'tertiary', 'plain'] as const;
 export type FeltButtonVariant = (typeof feltButtonVariants)[number];
 
-export const feltButtonSizes = ['sm', 'md', 'lg'] as const;
+export enum FeltButtonStatus {
+  danger = 'danger',
+  warning = 'warning'
+}
+
+export const feltButtonSizes = ['sm', 'md'] as const;
 export type FeltButtonSize = (typeof feltButtonSizes)[number];
+
+export enum FeltButtonDisplay {
+  default = 'default',
+  inline = 'inline',
+  block = 'block'
+}
 
 export interface FeltButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'ref'>, OUIAProps {
   /** Content rendered inside the button */
@@ -16,12 +27,27 @@ export interface FeltButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
   className?: string;
   /** Adds button variant styles */
   variant?: FeltButtonVariant;
+  /** Adds semantic status colors on top of the button variant. */
+  status?: FeltButtonStatus;
   /** Sets the size of the button */
   size?: FeltButtonSize;
-  /** Adds block styling to the button */
+  /**
+   * Sets the button display. `default` uses the standard inline-flex button display,
+   * `inline` flows with surrounding text, and `block` fills the container.
+   */
+  display?: FeltButtonDisplay;
+  /**
+   * Adds block styling to the button.
+   * @deprecated Use `display={FeltButtonDisplay.block}` instead.
+   */
   isBlock?: boolean;
   /** Disables the button */
   isDisabled?: boolean;
+  /**
+   * Adds disabled styling while keeping the button focusable and exposing
+   * `aria-disabled`, so tooltips and other focus-triggered content still work.
+   */
+  isAriaDisabled?: boolean;
   /** Icon rendered inside the button */
   icon?: React.ReactNode;
   /** Sets the position of the icon relative to the button text */
@@ -34,9 +60,12 @@ const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
   children = null,
   className,
   variant = 'primary',
+  status,
   size = 'md',
+  display = FeltButtonDisplay.default,
   isBlock = false,
   isDisabled = false,
+  isAriaDisabled = false,
   icon = null,
   iconPosition = 'start',
   type = 'button',
@@ -52,19 +81,30 @@ const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
     );
   }
 
-  const ouiaProps = useOUIAProps(FeltButton.displayName, ouiaId, ouiaSafe, variant);
+  const ouiaProps = useOUIAProps(FeltButton.displayName, ouiaId, ouiaSafe, status ? `${variant}-${status}` : variant);
+  const isBlockDisplay = isBlock || display === FeltButtonDisplay.block;
   const isIconAtEnd = iconPosition === 'end';
+  const preventedEvents = isAriaDisabled
+    ? {
+        onClick: (event: React.MouseEvent<HTMLButtonElement>) => event.preventDefault(),
+        onKeyPress: (event: React.KeyboardEvent<HTMLButtonElement>) => event.preventDefault()
+      }
+    : {};
   const iconContent = icon ? <span className={styles.feltButtonIcon}>{icon}</span> : null;
 
   return (
     <button
       {...props}
       {...ouiaProps}
+      {...preventedEvents}
+      {...(isAriaDisabled && { 'aria-disabled': true })}
       className={css(
         styles.feltButton,
         styles.modifiers[variant],
+        status && styles.modifiers[status],
         styles.modifiers[size],
-        isBlock && styles.modifiers.block,
+        isBlockDisplay && styles.modifiers.block,
+        isAriaDisabled && styles.modifiers.ariaDisabled,
         className
       )}
       disabled={isDisabled}
@@ -79,7 +119,7 @@ const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
       ) : (
         <>
           {iconContent}
-          {children && <span className={styles.feltButtonText}>{children}</span>}
+          {children && <span className="pf-v6-c-felt-button__text">{children}</span>}
         </>
       )}
     </button>
