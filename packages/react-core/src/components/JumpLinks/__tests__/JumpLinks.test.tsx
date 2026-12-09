@@ -434,3 +434,13 @@ test('whitespace-only aria-label is treated as absent', () => {
   expect(navigation).not.toHaveAttribute('aria-labelledby');
   expect(warnMock).toHaveBeenCalled();
 });
+
+test('whitespace-only label warns when no other accessible name is provided', () => {
+  const warnMock = jest.fn() as any;
+  global.console = { warn: warnMock } as any;
+  render(<JumpLinks label="   ">{jumpLinksItems}</JumpLinks>);
+  const navigation = screen.getByRole('navigation');
+  expect(navigation).not.toHaveAttribute('aria-label');
+  expect(navigation).not.toHaveAttribute('aria-labelledby');
+  expect(warnMock).toHaveBeenCalled();
+});
