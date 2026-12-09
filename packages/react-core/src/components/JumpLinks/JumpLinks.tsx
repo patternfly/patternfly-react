@@ -115,7 +115,10 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
   let scrollableElement: HTMLElement;
 
   const consumerLabelledBy = ariaLabelledBy?.trim() || undefined;
-  const normalizedAriaLabel = ariaLabel?.trim() ? ariaLabel : undefined;
+  let normalizedAriaLabel = ariaLabel?.trim() ? ariaLabel : undefined;
+  if (!normalizedAriaLabel && typeof label === 'string' && label.trim()) {
+    normalizedAriaLabel = label;
+  }
   if (!consumerLabelledBy && !normalizedAriaLabel && !(label && (alwaysShowLabel || expandable))) {
     // eslint-disable-next-line no-console
     console.warn(
@@ -264,7 +267,7 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
 
   const id = labelId ?? generatedId;
   const hasAriaLabelledBy = expandable || (label && alwaysShowLabel);
-  const computedAriaLabel = consumerLabelledBy || hasAriaLabelledBy ? null : (normalizedAriaLabel ?? null);
+  const computedAriaLabel = hasAriaLabelledBy ? null : (normalizedAriaLabel ?? null);
   const computedAriaLabelledBy = consumerLabelledBy ?? (hasAriaLabelledBy ? id : null);
 
   return (
