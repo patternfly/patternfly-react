@@ -360,9 +360,9 @@ test('applies consumer aria-labelledby to both the nav and the list', () => {
   const navigation = screen.getByRole('navigation', { name: /External label/i });
   const list = screen.getByRole('list');
   expect(navigation).toHaveAttribute('aria-labelledby', 'external-label');
-  expect(navigation).not.toHaveAttribute('aria-label');
+  expect(navigation).toHaveAttribute('aria-label', 'Custom aria label');
   expect(list).toHaveAttribute('aria-labelledby', 'external-label');
-  expect(list).not.toHaveAttribute('aria-label');
+  expect(list).toHaveAttribute('aria-label', 'Custom aria label');
 });
 
 test('whitespace-only aria-labelledby falls back to aria-label', () => {
@@ -399,6 +399,30 @@ test('empty aria-label is treated as absent', () => {
   expect(navigation).not.toHaveAttribute('aria-label');
   expect(navigation).not.toHaveAttribute('aria-labelledby');
   expect(warnMock).toHaveBeenCalled();
+});
+
+test('falls back to string label when aria-label is blank', () => {
+  render(
+    <JumpLinks label="Sections" alwaysShowLabel={false} aria-label="">
+      {jumpLinksItems}
+    </JumpLinks>
+  );
+  const navigation = screen.getByRole('navigation');
+  expect(navigation).toHaveAttribute('aria-label', 'Sections');
+});
+
+test('keeps aria-label as fallback alongside consumer aria-labelledby', () => {
+  render(
+    <>
+      <span id="external-label">External label</span>
+      <JumpLinks aria-label="Custom aria label" aria-labelledby="external-label">
+        {jumpLinksItems}
+      </JumpLinks>
+    </>
+  );
+  const navigation = screen.getByRole('navigation', { name: /External label/i });
+  expect(navigation).toHaveAttribute('aria-labelledby', 'external-label');
+  expect(navigation).toHaveAttribute('aria-label', 'Custom aria label');
 });
 
 test('whitespace-only aria-label is treated as absent', () => {
