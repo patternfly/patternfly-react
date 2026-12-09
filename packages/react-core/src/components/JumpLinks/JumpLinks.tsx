@@ -114,18 +114,19 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
 
   let scrollableElement: HTMLElement;
 
+  const hasUsableLabel = Boolean(label) && !(typeof label === 'string' && !label.trim());
   const consumerLabelledBy = ariaLabelledBy?.trim() || undefined;
   let normalizedAriaLabel = ariaLabel?.trim() ? ariaLabel : undefined;
   if (!normalizedAriaLabel && typeof label === 'string' && label.trim()) {
     normalizedAriaLabel = label;
   }
-  if (!consumerLabelledBy && !normalizedAriaLabel && !(label && (alwaysShowLabel || expandable))) {
+  if (!consumerLabelledBy && !normalizedAriaLabel && !(hasUsableLabel && (alwaysShowLabel || expandable))) {
     // eslint-disable-next-line no-console
     console.warn(
       'JumpLinks: for accessibility reasons, an aria-label or aria-labelledby should be specified if no label is provided'
     );
   }
-  if (!label && !toggleAriaLabel && expandable) {
+  if (!hasUsableLabel && !toggleAriaLabel && expandable) {
     // eslint-disable-next-line no-console
     console.warn('JumpLinks: for accessibility reasons, a toggleAriaLabel should be specified if no label is provided');
   }
