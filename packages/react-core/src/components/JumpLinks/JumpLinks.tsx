@@ -115,18 +115,19 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
   let scrollableElement: HTMLElement;
 
   const hasUsableLabel = Boolean(label) && !(typeof label === 'string' && !label.trim());
+  const normalizedToggleAriaLabel = toggleAriaLabel?.trim() ? toggleAriaLabel : undefined;
   const consumerLabelledBy = ariaLabelledBy?.trim() || undefined;
   let normalizedAriaLabel = ariaLabel?.trim() ? ariaLabel : undefined;
   if (!normalizedAriaLabel && typeof label === 'string' && label.trim()) {
     normalizedAriaLabel = label;
   }
-  if (!consumerLabelledBy && !normalizedAriaLabel && !(hasUsableLabel && (alwaysShowLabel || expandable))) {
+  if (!consumerLabelledBy && !normalizedAriaLabel && !(hasUsableLabel && (alwaysShowLabel || expandable)) && !(expandable && normalizedToggleAriaLabel)) {
     // eslint-disable-next-line no-console
     console.warn(
       'JumpLinks: for accessibility reasons, an aria-label or aria-labelledby should be specified if no label is provided'
     );
   }
-  if (!hasUsableLabel && !toggleAriaLabel && expandable) {
+  if (!hasUsableLabel && !normalizedToggleAriaLabel && expandable) {
     // eslint-disable-next-line no-console
     console.warn('JumpLinks: for accessibility reasons, a toggleAriaLabel should be specified if no label is provided');
   }
@@ -267,7 +268,9 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
         });
 
   const id = labelId ?? generatedId;
-  const hasAriaLabelledBy = expandable ? hasUsableLabel || Boolean(toggleAriaLabel?.trim()) : hasUsableLabel && alwaysShowLabel;
+  const hasAriaLabelledBy = expandable
+    ? hasUsableLabel || Boolean(normalizedToggleAriaLabel)
+    : hasUsableLabel && alwaysShowLabel;
   const computedAriaLabel = hasAriaLabelledBy ? null : (normalizedAriaLabel ?? null);
   const computedAriaLabelledBy = consumerLabelledBy ?? (hasAriaLabelledBy ? id : null);
 
@@ -293,7 +296,7 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
               <Button
                 variant="plain"
                 onClick={() => setIsExpanded(!isExpanded)}
-                aria-label={hasUsableLabel ? null : toggleAriaLabel}
+                aria-label={hasUsableLabel ? null : normalizedToggleAriaLabel}
                 aria-expanded={isExpanded}
                 icon={
                   <span className={styles.jumpLinksToggleIcon}>
