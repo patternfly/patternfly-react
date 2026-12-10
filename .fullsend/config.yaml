@@ -11,6 +11,13 @@ tracker:
                 - fullsend-ai/fullsend
                 - fullsend-ai/agents
 runtime: pi
+# Pi-native alias override: the upstream pin maps the `sonnet` alias to
+# claude-sonnet-5-5, which our inference project does not serve — the
+# risk-assessment sub-agent 404s without this override.
+# See fullsend-ai/agents#1032 and agents#2130.
+models:
+    aliases:
+        sonnet: claude-opus-4-6
 roles:
     - review
 agents:
