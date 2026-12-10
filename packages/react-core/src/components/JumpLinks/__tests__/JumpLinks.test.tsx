@@ -442,5 +442,7 @@ test('whitespace-only label warns when no other accessible name is provided', ()
   const navigation = screen.getByRole('navigation');
   expect(navigation).not.toHaveAttribute('aria-label');
   expect(navigation).not.toHaveAttribute('aria-labelledby');
+  const list = screen.getByRole('list');
+  expect(list).not.toHaveAttribute('aria-labelledby');
   expect(warnMock).toHaveBeenCalled();
 });

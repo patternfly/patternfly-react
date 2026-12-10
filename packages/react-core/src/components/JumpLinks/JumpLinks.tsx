@@ -267,7 +267,7 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
         });
 
   const id = labelId ?? generatedId;
-  const hasAriaLabelledBy = expandable || (label && alwaysShowLabel);
+  const hasAriaLabelledBy = expandable ? hasUsableLabel || Boolean(toggleAriaLabel?.trim()) : hasUsableLabel && alwaysShowLabel;
   const computedAriaLabel = hasAriaLabelledBy ? null : (normalizedAriaLabel ?? null);
   const computedAriaLabelledBy = consumerLabelledBy ?? (hasAriaLabelledBy ? id : null);
 
@@ -293,7 +293,7 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
               <Button
                 variant="plain"
                 onClick={() => setIsExpanded(!isExpanded)}
-                aria-label={label ? null : toggleAriaLabel}
+                aria-label={hasUsableLabel ? null : toggleAriaLabel}
                 aria-expanded={isExpanded}
                 icon={
                   <span className={styles.jumpLinksToggleIcon}>
