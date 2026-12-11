@@ -546,6 +546,7 @@ export const Popper: React.FunctionComponent<PopperProps> = ({
     ) : (
       <div
         style={{ display: 'contents' }}
+        data-pf-popper-root=""
         ref={(node) => {
           setPopperElement(node?.firstElementChild as HTMLElement);
         }}
