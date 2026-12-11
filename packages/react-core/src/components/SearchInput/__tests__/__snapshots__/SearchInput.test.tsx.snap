@@ -2,7 +2,9 @@
 
 exports[`SearchInput advanced search 1`] = `
 <DocumentFragment>
-  <div>
+  <div
+    class=""
+  >
     <div
       class="pf-v6-c-input-group"
     >
@@ -143,6 +145,7 @@ exports[`SearchInput advanced search 1`] = `
 exports[`SearchInput advanced search with custom attributes 1`] = `
 <DocumentFragment>
   <div
+    class=""
     data-testid="test-id"
   >
     <div
@@ -279,6 +282,8 @@ exports[`SearchInput advanced search with custom attributes 1`] = `
       </div>
     </div>
     <div
+      class=""
+      data-pf-popper-root=""
       data-popper-escaped="true"
       data-popper-placement="bottom-start"
       data-popper-reference-hidden="true"
@@ -486,7 +491,9 @@ exports[`SearchInput advanced search with custom attributes 1`] = `
 
 exports[`SearchInput renders search input in strict mode 1`] = `
 <DocumentFragment>
-  <div>
+  <div
+    class=""
+  >
     <div
       class="pf-v6-c-input-group"
     >
