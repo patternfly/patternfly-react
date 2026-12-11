@@ -519,8 +519,12 @@ export const Popper: React.FunctionComponent<PopperProps> = ({
     return positionModifiers.top;
   };
 
+  const popperClassName = css(
+    popper.props && popper.props.className,
+    positionModifiers && modifierFromPopperPosition()
+  );
+
   const options = {
-    className: css(popper.props && popper.props.className, positionModifiers && modifierFromPopperPosition()),
     style: {
       ...((popper.props && popper.props.style) || {}),
       ...popperStyles.popper,
@@ -530,7 +534,8 @@ export const Popper: React.FunctionComponent<PopperProps> = ({
     },
     ...attributes.popper,
     // Present on first paint so Modal aria-hidden sweeps can skip portaled menus before Popper's async update (#12751)
-    'data-pf-popper-root': ''
+    'data-pf-popper-root': '',
+    ...(popperClassName ? { className: popperClassName } : {})
   };
 
   const getMenuWithPopper = () => {

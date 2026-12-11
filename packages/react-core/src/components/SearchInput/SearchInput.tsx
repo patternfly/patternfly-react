@@ -541,8 +541,14 @@ const SearchInputBase: React.FunctionComponent<SearchInputProps> = ({
           }
         : {};
 
+      const advancedSearchWrapperClass = css(className);
+
       const AdvancedSearchWithPopper = (
-        <div className={css(className)} ref={searchInputRef} {...props}>
+        <div
+          ref={searchInputRef}
+          {...props}
+          className={props.className !== undefined ? props.className : advancedSearchWrapperClass || undefined}
+        >
           <Popper
             trigger={buildSearchTextInputGroupWithExtraButtons(advancedSearchInputProps)}
             triggerRef={triggerRef}
@@ -557,7 +563,11 @@ const SearchInputBase: React.FunctionComponent<SearchInputProps> = ({
       );
 
       const AdvancedSearchInline = (
-        <div className={css(className)} ref={searchInputRef} {...props}>
+        <div
+          ref={searchInputRef}
+          {...props}
+          className={props.className !== undefined ? props.className : advancedSearchWrapperClass || undefined}
+        >
           {buildSearchTextInputGroupWithExtraButtons(advancedSearchInputProps)}
           {AdvancedSearch}
         </div>
