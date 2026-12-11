@@ -528,7 +528,9 @@ export const Popper: React.FunctionComponent<PopperProps> = ({
       opacity,
       transition: getOpacityTransition(animationDuration)
     },
-    ...attributes.popper
+    ...attributes.popper,
+    // Present on first paint so Modal aria-hidden sweeps can skip portaled menus before Popper's async update (#12751)
+    'data-pf-popper-root': ''
   };
 
   const getMenuWithPopper = () => {
