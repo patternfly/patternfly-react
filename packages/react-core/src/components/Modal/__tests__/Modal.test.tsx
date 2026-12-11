@@ -7,6 +7,8 @@ import { css } from '../../../../../react-styles/dist/js';
 import styles from '@patternfly/react-styles/css/components/Backdrop/backdrop';
 
 import { Modal } from '../Modal';
+import { MenuToggle } from '../../MenuToggle';
+import { Select, SelectList, SelectOption } from '../../Select';
 import { KeyTypes } from '../../../../helpers';
 
 jest.spyOn(document, 'createElement');
@@ -142,6 +144,100 @@ describe('Modal', () => {
       </Modal>
     );
     expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
+  });
+
+  test('modal sibling sweep clears stale aria-hidden on popper portal roots', async () => {
+    const user = userEvent.setup();
+    const appendTarget = document.createElement('div');
+    document.body.appendChild(appendTarget);
+
+    const ModalWithUpdate = () => {
+      const [tick, setTick] = useState(0);
+      return (
+        <>
+          <Modal isOpen appendTo={appendTarget} onClose={() => {}} aria-label="Modal with portaled menu">
+            <button type="button" onClick={() => setTick((value) => value + 1)}>
+              Bump {tick}
+            </button>
+          </Modal>
+        </>
+      );
+    };
+
+    render(<ModalWithUpdate />);
+
+    const menu = document.createElement('div');
+    menu.setAttribute('data-pf-popper-root', '');
+    menu.setAttribute('aria-hidden', 'true');
+    appendTarget.appendChild(menu);
+
+    await user.click(screen.getByRole('button', { name: /Bump/ }));
+
+    expect(menu).not.toHaveAttribute('aria-hidden');
+
+    appendTarget.removeChild(menu);
+    document.body.removeChild(appendTarget);
+  });
+
+  test('modal sibling sweep clears stale aria-hidden when only data-popper-placement is set', async () => {
+    const user = userEvent.setup();
+    const appendTarget = document.createElement('div');
+    document.body.appendChild(appendTarget);
+
+    const ModalWithUpdate = () => {
+      const [tick, setTick] = useState(0);
+      return (
+        <Modal isOpen appendTo={appendTarget} onClose={() => {}} aria-label="Modal with portaled menu">
+          <button type="button" onClick={() => setTick((value) => value + 1)}>
+            Bump {tick}
+          </button>
+        </Modal>
+      );
+    };
+
+    render(<ModalWithUpdate />);
+
+    const menu = document.createElement('div');
+    menu.setAttribute('data-popper-placement', 'bottom-start');
+    menu.setAttribute('aria-hidden', 'true');
+    appendTarget.appendChild(menu);
+
+    await user.click(screen.getByRole('button', { name: /Bump/ }));
+
+    expect(menu).not.toHaveAttribute('aria-hidden');
+
+    appendTarget.removeChild(menu);
+    document.body.removeChild(appendTarget);
+  });
+
+  test('modal does not aria-hidden popper portal roots before data-popper-placement is set', async () => {
+    const user = userEvent.setup();
+    const appendTarget = document.createElement('div');
+    document.body.appendChild(appendTarget);
+
+    const ModalWithUpdate = () => {
+      const [tick, setTick] = useState(0);
+      return (
+        <Modal isOpen appendTo={appendTarget} onClose={() => {}} aria-label="Modal with portaled menu">
+          <button type="button" onClick={() => setTick((value) => value + 1)}>
+            Bump {tick}
+          </button>
+        </Modal>
+      );
+    };
+
+    render(<ModalWithUpdate />);
+
+    const menu = document.createElement('div');
+    menu.setAttribute('data-pf-popper-root', '');
+    appendTarget.appendChild(menu);
+
+    await user.click(screen.getByRole('button', { name: /Bump 0/ }));
+
+    expect(menu).not.toHaveAttribute('aria-hidden');
+
+    appendTarget.removeChild(menu);
+    document.body.removeChild(appendTarget);
   });
 
   test('modal adds aria-hidden attribute to its siblings when open', () => {
@@ -329,6 +425,52 @@ describe('Modal', () => {
 
     document.body.removeChild(targetA);
     document.body.removeChild(targetB);
+  });
+
+  test('portaled select menu in an open modal is not aria-hidden when the modal re-renders on menu open (#12751)', async () => {
+    const user = userEvent.setup();
+
+    const ModalWithSelect = () => {
+      const [modalOpen] = useState(true);
+      const [menuOpen, setMenuOpen] = useState(false);
+
+      return (
+        <Modal isOpen={modalOpen} onClose={() => {}} aria-labelledby="credential-modal-title">
+          <h2 id="credential-modal-title">Create credential</h2>
+          <Select
+            isOpen={menuOpen}
+            onOpenChange={setMenuOpen}
+            toggle={(toggleRef) => (
+              <MenuToggle
+                ref={toggleRef}
+                isExpanded={menuOpen}
+                onClick={() => setMenuOpen((isOpen) => !isOpen)}
+                aria-label="Credential type"
+              >
+                Credential type
+              </MenuToggle>
+            )}
+          >
+            <SelectList aria-label="Credential type options">
+              <SelectOption value="HTTP Bearer Token">HTTP Bearer Token</SelectOption>
+            </SelectList>
+          </Select>
+        </Modal>
+      );
+    };
+
+    render(<ModalWithSelect />);
+
+    await user.click(screen.getByRole('button', { name: 'Credential type' }));
+
+    expect(screen.getByRole('listbox', { name: 'Credential type options' })).toBeVisible();
+
+    const portaledMenu = Array.from(document.body.children).find((child) =>
+      child.className?.toString().includes('pf-v6-c-menu')
+    );
+    expect(portaledMenu).toBeDefined();
+    expect(portaledMenu).toHaveAttribute('data-pf-popper-root');
+    expect(portaledMenu).not.toHaveAttribute('aria-hidden');
   });
 
   test('unmounting a never-opened modal with a custom target does not leak a stack entry', () => {
