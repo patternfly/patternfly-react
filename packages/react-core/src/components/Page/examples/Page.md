@@ -8,6 +8,7 @@ propComponents:
     'PageHeader',
     'PageSidebar',
     'PageSidebarBody',
+    'PageSidebarHeader',
     'PageSection',
     'PageGroup',
     'PageBreadcrumb',
@@ -55,6 +56,14 @@ You can have multiple `<PageSidebarBody>` components inside the `<PageSidebar>` 
 By default, the last `<PageSidebarBody>` will grow to fill the available vertical space. This can be changed by passing `isFilled={false}` as demonstrated in the following example.
 
 ```ts file="./PageMultipleSidebarBody.tsx"
+
+```
+
+### Sidebar header
+
+Use `<PageSidebarHeader>` to add a title within the sidebar. It should be the first element passed to the `<PageSidebar>` children.
+
+```ts file="./PageWithSidebarHeader.tsx"
 
 ```
 
