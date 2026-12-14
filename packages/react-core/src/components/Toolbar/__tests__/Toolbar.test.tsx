@@ -1,5 +1,5 @@
 import { createElement, Fragment } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 
 import { ToolbarToggleGroup } from '../ToolbarToggleGroup';
@@ -10,6 +10,7 @@ import { ToolbarFilter } from '../ToolbarFilter';
 import { ToolbarGroup } from '../ToolbarGroup';
 import { Button } from '../../Button/Button';
 import styles from '@patternfly/react-styles/css/components/Toolbar/toolbar';
+import extensionStyles from '@patternfly/react-styles/css/components/Toolbar/toolbar-extension';
 
 jest.mock('../../../helpers/GenerateId/GenerateId');
 
@@ -336,5 +337,116 @@ describe('Toolbar', () => {
     );
 
     expect(screen.getByTestId('toolbar-toggle-group')).toHaveClass('pf-m-show-on-xl');
+  });
+
+  describe('Clear all filters', () => {
+    it('does not render the button when clearAllFilters is not provided', () => {
+      render(
+        <Toolbar>
+          <ToolbarContent>
+            <ToolbarFilter labels={['New']} deleteLabel={() => {}} categoryName="Status">
+              Content
+            </ToolbarFilter>
+          </ToolbarContent>
+        </Toolbar>
+      );
+
+      expect(screen.queryByRole('button', { name: 'Clear all filters' })).toBeNull();
+    });
+
+    it('does not render the button when no filters are applied by default', () => {
+      render(
+        <Toolbar clearAllFilters={() => {}}>
+          <ToolbarContent>
+            <ToolbarItem>Content</ToolbarItem>
+          </ToolbarContent>
+        </Toolbar>
+      );
+
+      expect(screen.queryByRole('button', { name: 'Clear all filters' })).toBeNull();
+    });
+
+    it('renders the button when no labels are applied and showClearFiltersButton is set', () => {
+      render(
+        <Toolbar clearAllFilters={() => {}} showClearFiltersButton>
+          <ToolbarContent>
+            <ToolbarItem>Content</ToolbarItem>
+          </ToolbarContent>
+        </Toolbar>
+      );
+
+      expect(screen.getByRole('button', { name: 'Clear all filters' })).toBeInTheDocument();
+    });
+
+    it('calls clearAllFilters when the button is clicked', () => {
+      const clearAllFilters = jest.fn();
+      render(
+        <Toolbar clearAllFilters={clearAllFilters} showClearFiltersButton>
+          <ToolbarContent>
+            <ToolbarItem>Content</ToolbarItem>
+          </ToolbarContent>
+        </Toolbar>
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Clear all filters' }));
+
+      expect(clearAllFilters).toHaveBeenCalledTimes(1);
+    });
+
+    it('renders the expanded clear button from a child-level clearAllFilters handler', () => {
+      const renderToolbar = (isExpanded: boolean) => (
+        <Toolbar isExpanded={isExpanded} toggleIsExpanded={() => {}}>
+          <ToolbarContent>
+            <ToolbarToggleGroup toggleIcon={<span />} breakpoint="xl" clearAllFilters={() => {}}>
+              <ToolbarFilter labels={['New']} deleteLabel={() => {}} categoryName="Status">
+                Content
+              </ToolbarFilter>
+            </ToolbarToggleGroup>
+          </ToolbarContent>
+        </Toolbar>
+      );
+      const { rerender } = render(renderToolbar(false));
+
+      rerender(renderToolbar(true));
+
+      expect(screen.getByRole('button', { name: 'Clear all filters' })).toBeInTheDocument();
+    });
+
+    it('does not render the expanded clear button when it is enabled without a handler', () => {
+      const renderToolbar = (isExpanded: boolean) => (
+        <Toolbar isExpanded={isExpanded} toggleIsExpanded={() => {}}>
+          <ToolbarContent>
+            <ToolbarToggleGroup toggleIcon={<span />} breakpoint="xl" showClearFiltersButton>
+              <ToolbarFilter labels={['New']} deleteLabel={() => {}} categoryName="Status">
+                Content
+              </ToolbarFilter>
+            </ToolbarToggleGroup>
+          </ToolbarContent>
+        </Toolbar>
+      );
+      const { rerender } = render(renderToolbar(false));
+
+      rerender(renderToolbar(true));
+
+      expect(screen.queryByRole('button', { name: 'Clear all filters' })).toBeNull();
+    });
+
+    it('renders the labels and the button in the same row when isLabelGroupInline is set', () => {
+      render(
+        <Toolbar clearAllFilters={() => {}} showClearFiltersButton isLabelGroupInline>
+          <ToolbarContent>
+            <ToolbarFilter labels={['New']} deleteLabel={() => {}} categoryName="Status">
+              Content
+            </ToolbarFilter>
+          </ToolbarContent>
+        </Toolbar>
+      );
+
+      const clearButton = screen.getByRole('button', { name: 'Clear all filters' });
+
+      expect(
+        clearButton.closest(`.pf-v6-c-toolbar__content.${extensionStyles.modifiers.labelGroupInline}`)
+      ).toBeInTheDocument();
+    });
   });
 });

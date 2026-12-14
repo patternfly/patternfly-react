@@ -49,8 +49,15 @@ class ToolbarExpandableContent extends Component<ToolbarExpandableContentProps> 
     const { numberOfFilters, customLabelGroupContent } = this.context;
 
     const clearLabelGroups = () => {
-      clearAllFilters();
+      clearAllFilters?.();
     };
+
+    // The resolved callback can come from the toolbar or from a child
+    // ToolbarContent/ToolbarToggleGroup, so use it to decide whether the button
+    // has anything to do.
+    const showDefaultClearFilter =
+      !!clearAllFilters && (numberOfFilters > 0 || !!showClearFiltersButton) && !customLabelGroupContent;
+    const showLabelGroupContent = numberOfFilters > 0 || showDefaultClearFilter || !!customLabelGroupContent;
 
     return (
       <div
@@ -59,10 +66,10 @@ class ToolbarExpandableContent extends Component<ToolbarExpandableContentProps> 
         {...props}
       >
         <ToolbarGroup>{children}</ToolbarGroup>
-        {numberOfFilters > 0 && (
+        {showLabelGroupContent && (
           <ToolbarGroup>
             <ToolbarGroup ref={labelContainerRef} />
-            {showClearFiltersButton && !customLabelGroupContent && (
+            {showDefaultClearFilter && (
               <ToolbarItem>
                 <Button variant="link" onClick={clearLabelGroups} isInline>
                   {clearFiltersButtonText}

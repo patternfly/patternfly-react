@@ -1,6 +1,7 @@
 // React-specific CSS
 import '@patternfly/react-styles/src/css/components/Table/inline-edit.css'; // inline-edit extension styles
 import '@patternfly/react-styles/src/css/layouts/Toolbar/toolbar.css';
+import '@patternfly/react-styles/src/css/components/Toolbar/toolbar-extension.css';
 import '@patternfly/react-styles/src/css/components/Popper/Popper.css';
 
 // Global theme CSS

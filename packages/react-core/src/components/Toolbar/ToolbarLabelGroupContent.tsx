@@ -1,5 +1,6 @@
 import { Component, RefObject } from 'react';
 import styles from '@patternfly/react-styles/css/components/Toolbar/toolbar';
+import extensionStyles from '@patternfly/react-styles/css/components/Toolbar/toolbar-extension';
 import { css } from '@patternfly/react-styles';
 
 import { ToolbarItem } from './ToolbarItem';
@@ -25,6 +26,8 @@ export interface ToolbarLabelGroupContentProps extends React.HTMLProps<HTMLDivEl
   numberOfFilters: number;
   /** Text to display in the total number of applied filters ToolbarFilter */
   numberOfFiltersText?: (numberOfFilters: number) => string;
+  /** Flag indicating the filter labels and the clear all filters button should be rendered on the same line */
+  isLabelGroupInline?: boolean;
   /** The breakpoint at which the listed filters in label groups are collapsed down to a summary */
   collapseListedFiltersBreakpoint?: 'all' | 'md' | 'lg' | 'xl' | '2xl';
   /** Custom additional content appended to the generated labels. To maintain spacing and styling, each node should be a ToolbarItem or ToolbarGroup. This property will remove the built in "Clear all filters" button. */
@@ -67,12 +70,13 @@ class ToolbarLabelGroupContent extends Component<ToolbarLabelGroupContentProps, 
       collapseListedFiltersBreakpoint,
       numberOfFilters,
       numberOfFiltersText,
+      isLabelGroupInline,
       customLabelGroupContent,
       ...props
     } = this.props;
 
     const clearLabelGroups = () => {
-      clearAllFilters();
+      clearAllFilters?.();
     };
 
     let collapseListedFilters = false;
@@ -82,35 +86,50 @@ class ToolbarLabelGroupContent extends Component<ToolbarLabelGroupContentProps, 
       collapseListedFilters = this.state.viewportWidth < globalBreakpoints[collapseListedFiltersBreakpoint];
     }
 
-    const isHidden = numberOfFilters === 0 || isExpanded;
+    // Keep the label group row visible when the clear button is shown on its own,
+    // such as when a search input is the only active filter.
+    const hasLabelGroupContent = numberOfFilters > 0 || showClearFiltersButton;
+    const isHidden = !hasLabelGroupContent || isExpanded;
     const showNumberOfFilters = collapseListedFilters && numberOfFilters > 0 && !isExpanded;
     const showDefaultClearFilter = showClearFiltersButton && !isExpanded && !customLabelGroupContent;
 
+    const labelGroup = (
+      <ToolbarGroup
+        className={css(collapseListedFilters && styles.modifiers.hidden)}
+        {...(collapseListedFilters && { hidden: true })}
+        {...(collapseListedFilters && { 'aria-hidden': true })}
+      />
+    );
+
+    const actionGroup =
+      showNumberOfFilters || showDefaultClearFilter || customLabelGroupContent ? (
+        <ToolbarGroup variant="action-group-inline">
+          {showNumberOfFilters && <ToolbarItem>{numberOfFiltersText(numberOfFilters)}</ToolbarItem>}
+          {showDefaultClearFilter && (
+            <ToolbarItem>
+              <Button variant="link" onClick={clearLabelGroups} isInline>
+                {clearFiltersButtonText}
+              </Button>
+            </ToolbarItem>
+          )}
+          {customLabelGroupContent && customLabelGroupContent}
+        </ToolbarGroup>
+      ) : null;
+
     return (
       <div
-        className={css(styles.toolbarContent, isHidden && styles.modifiers.hidden, className)}
-        {...((numberOfFilters === 0 || isExpanded) && { hidden: true })}
+        className={css(
+          styles.toolbarContent,
+          isHidden && styles.modifiers.hidden,
+          isLabelGroupInline && extensionStyles.modifiers.labelGroupInline,
+          className
+        )}
+        {...(isHidden && { hidden: true })}
         ref={labelGroupContentRef}
         {...props}
       >
-        <ToolbarGroup
-          className={css(collapseListedFilters && styles.modifiers.hidden)}
-          {...(collapseListedFilters && { hidden: true })}
-          {...(collapseListedFilters && { 'aria-hidden': true })}
-        />
-        {(showNumberOfFilters || showDefaultClearFilter || customLabelGroupContent) && (
-          <ToolbarGroup variant="action-group-inline">
-            {showNumberOfFilters && <ToolbarItem>{numberOfFiltersText(numberOfFilters)}</ToolbarItem>}
-            {showDefaultClearFilter && (
-              <ToolbarItem>
-                <Button variant="link" onClick={clearLabelGroups} isInline>
-                  {clearFiltersButtonText}
-                </Button>
-              </ToolbarItem>
-            )}
-            {customLabelGroupContent && customLabelGroupContent}
-          </ToolbarGroup>
-        )}
+        {labelGroup}
+        {actionGroup}
       </div>
     );
   }
