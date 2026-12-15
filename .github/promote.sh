@@ -27,7 +27,7 @@ case "${1:-prepare}" in
     ;;
   next-prerelease)
     # Immediately after successful promotion (or when stable publishing is disabled).
-    yarn run lerna version preminor --force-publish --conventional-commits --no-private --yes --preid prerelease
+    node .github/next-prerelease.mjs
     ;;
   *)
     echo "Expected prepare or next-prerelease" >&2

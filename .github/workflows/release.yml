@@ -1,11 +1,22 @@
 name: Release
 on:
+  workflow_dispatch:
+    inputs:
+      release-type:
+        description: Increment existing prereleases, or start the next minor for the nine React packages.
+        type: choice
+        required: true
+        default: prerelease
+        options:
+          - prerelease
+          - next-minor
   push:
     branches:
       - main
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # Never interrupt versioning or a partially completed npm publication.
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -48,6 +59,7 @@ jobs:
         run: .github/release.sh
         env:
           RELEASE_DIR: ${{ runner.temp }}/release
+          RELEASE_TYPE: ${{ inputs.release-type || 'prerelease' }}
 
       - name: Upload release archives
         if: steps.prepare.outputs.has-packages == 'true'

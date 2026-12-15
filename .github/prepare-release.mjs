@@ -10,6 +10,7 @@ import {
   writeFileSync
 } from 'node:fs';
 import { resolve } from 'node:path';
+import { prepareNextPrerelease } from './next-prerelease.mjs';
 
 const run = (command, args, options = {}) => execFileSync(command, args, { encoding: 'utf8', ...options });
 const directory = resolve(process.env.RELEASE_DIR);
@@ -24,12 +25,21 @@ const before = listPackages();
 const subject = run('git', ['log', '-1', '--format=%s']);
 const pr = subject.match(/#(\d+)/)?.[1];
 
-// Lerna still owns package selection, independent versions, changelogs, commits,
-// and tags. As with lerna publish, these Git updates precede npm publication.
-// Private demo packages share names across branches and must not create release tags.
-run('yarn', ['run', 'lerna', 'version', 'prerelease', '--preid=prerelease', '--no-private', '--yes'], {
-  stdio: 'inherit'
-});
+// Normal prereleases use Lerna for selection, versioning, changelogs, and Git refs.
+// The explicit next-minor path only versions its React package allowlist.
+// In both paths, Git updates precede npm publication and private packages are excluded.
+const releaseType = process.env.RELEASE_TYPE || 'prerelease';
+if (releaseType === 'next-minor') {
+  // Lerna's force-publish is not a filter: it can include changed dependents.
+  // Use the explicit React package allowlist for the cycle boundary instead.
+  prepareNextPrerelease(before, run);
+} else if (releaseType === 'prerelease') {
+  run('yarn', ['run', 'lerna', 'version', 'prerelease', '--preid=prerelease', '--no-private', '--yes'], {
+    stdio: 'inherit'
+  });
+} else {
+  throw new Error(`Unknown release type: ${releaseType}`);
+}
 const previousVersions = new Map(before.map((pkg) => [pkg.name, pkg.version]));
 const gitHead = run('git', ['rev-parse', 'HEAD']).trim();
 let count = 0;

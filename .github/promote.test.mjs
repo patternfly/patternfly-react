@@ -17,7 +17,7 @@ const fixture = () => {
 };
 const executable = (directory, name, body) => {
   const file = resolve(directory, 'bin', name);
-  writeFileSync(file, `#!/usr/bin/env node\n${body}`);
+  writeFileSync(file, `#!${process.execPath}\n${body}`);
   chmodSync(file, 0o755);
 };
 const run = (command, args, directory) =>
@@ -107,8 +107,8 @@ for (const failure of [false, true]) {
     executable(directory, 'git', '');
     executable(
       directory,
-      'yarn',
-      `require('node:assert/strict').deepEqual(process.argv.slice(2), ['run', 'lerna', 'version', 'preminor', '--force-publish', '--conventional-commits', '--no-private', '--yes', '--preid', 'prerelease']); process.exit(${failure ? 42 : 0});`
+      'node',
+      `require('node:assert/strict').deepEqual(process.argv.slice(2), ['.github/next-prerelease.mjs']); process.exit(${failure ? 42 : 0});`
     );
     const result = run('bash', [resolve(import.meta.dirname, 'promote.sh'), 'next-prerelease'], directory);
     assert.equal(result.status, failure ? 42 : 0, result.stderr);
@@ -176,7 +176,10 @@ test('automation suites run in PR CI, not production release or promotion jobs',
   assert.equal(job.if, "github.event_name == 'pull_request'");
   assert.deepEqual(job.permissions, { contents: 'read' });
   assert.equal(job.steps[1].with['skip-build'], true);
-  assert.equal(job.steps.at(-1).run, 'node --test .github/release.test.mjs .github/promote.test.mjs');
+  assert.equal(
+    job.steps.at(-1).run,
+    'node --test .github/release.test.mjs .github/promote.test.mjs .github/next-prerelease.test.mjs'
+  );
   for (const production of [release, workflow]) {
     for (const job of Object.values(production.jobs)) {
       for (const step of job.steps || []) {
