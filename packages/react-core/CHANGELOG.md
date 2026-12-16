@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.8.0-prerelease.1](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.8.0-prerelease.0...@patternfly/react-core@6.8.0-prerelease.1) (2026-12-16)
+
+### Bug Fixes
+
+- **Modal:** prevent portaled Popper menus from latched aria-hidden ([#12751](https://github.com/patternfly/patternfly-react/issues/12751)) ([#12752](https://github.com/patternfly/patternfly-react/issues/12752)) ([26171b9](https://github.com/patternfly/patternfly-react/commit/26171b9d49b27e5579c19f7b5e1ea35541add717))
+
 # [6.8.0-prerelease.0](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.7.1-prerelease.10...@patternfly/react-core@6.8.0-prerelease.0) (2026-12-16)
 
 **Note:** Version bump only for package @patternfly/react-core
