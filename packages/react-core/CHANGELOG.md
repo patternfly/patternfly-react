@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.8.0-prerelease.2](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.8.0-prerelease.1...@patternfly/react-core@6.8.0-prerelease.2) (2026-12-16)
+
+### Bug Fixes
+
+- **List:** align block content with list markers in Firefox ([#12672](https://github.com/patternfly/patternfly-react/issues/12672)) ([4aef6e4](https://github.com/patternfly/patternfly-react/commit/4aef6e43a686a85d79d42c5fa36be514c0b55157))
+- **TimePicker:** close time options when disabled ([#12719](https://github.com/patternfly/patternfly-react/issues/12719)) ([b043ba7](https://github.com/patternfly/patternfly-react/commit/b043ba7ae019f81f36b2f48ab876d7c178088c6b))
+
 # [6.8.0-prerelease.1](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.8.0-prerelease.0...@patternfly/react-core@6.8.0-prerelease.1) (2026-12-16)
 
 ### Bug Fixes
