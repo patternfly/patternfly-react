@@ -68,6 +68,9 @@ interface ModalState {
   mounted: boolean;
 }
 
+/** Synchronous marker on portaled Popper content; see Popper.tsx */
+const POPPER_ROOT_ATTR = 'data-pf-popper-root';
+
 class Modal extends Component<ModalProps, ModalState> {
   static displayName = 'Modal';
   static currentId = 0;
@@ -117,6 +120,10 @@ class Modal extends Component<ModalProps, ModalState> {
     return Modal.openModalStacks.get(target)!;
   }
 
+  isPopperPortalRoot(element: Element): boolean {
+    return element.hasAttribute('data-popper-placement') || element.hasAttribute(POPPER_ROOT_ATTR);
+  }
+
   toggleSiblingsFromScreenReaders = (hide: boolean) => {
     const { appendTo } = this.props;
     const target: HTMLElement = this.getElement(appendTo);
@@ -144,7 +151,8 @@ class Modal extends Component<ModalProps, ModalState> {
     const activeBackdropId = stack?.length ? stack[stack.length - 1] : null;
 
     for (const child of Array.from(target.children)) {
-      if (child.hasAttribute('data-popper-placement')) {
+      if (this.isPopperPortalRoot(child)) {
+        child.removeAttribute('aria-hidden');
         continue;
       }
       const shouldHide = activeBackdropId && child.id !== activeBackdropId;

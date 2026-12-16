@@ -279,6 +279,7 @@ exports[`SearchInput advanced search with custom attributes 1`] = `
       </div>
     </div>
     <div
+      data-pf-popper-root=""
       data-popper-escaped="true"
       data-popper-placement="bottom-start"
       data-popper-reference-hidden="true"
