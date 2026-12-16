@@ -10,7 +10,6 @@ import { ToolbarFilter } from '../ToolbarFilter';
 import { ToolbarGroup } from '../ToolbarGroup';
 import { Button } from '../../Button/Button';
 import styles from '@patternfly/react-styles/css/components/Toolbar/toolbar';
-import extensionStyles from '@patternfly/react-styles/css/components/Toolbar/toolbar-extension';
 
 jest.mock('../../../helpers/GenerateId/GenerateId');
 
@@ -444,9 +443,7 @@ describe('Toolbar', () => {
 
       const clearButton = screen.getByRole('button', { name: 'Clear all filters' });
 
-      expect(
-        clearButton.closest(`.pf-v6-c-toolbar__content.${extensionStyles.modifiers.labelGroupInline}`)
-      ).toBeInTheDocument();
+      expect(clearButton.closest(`.pf-v6-c-toolbar__content.${styles.modifiers.labelGroupInline}`)).toBeInTheDocument();
     });
   });
 });

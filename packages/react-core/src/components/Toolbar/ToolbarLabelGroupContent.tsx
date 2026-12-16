@@ -1,6 +1,5 @@
 import { Component, RefObject } from 'react';
 import styles from '@patternfly/react-styles/css/components/Toolbar/toolbar';
-import extensionStyles from '@patternfly/react-styles/css/components/Toolbar/toolbar-extension';
 import { css } from '@patternfly/react-styles';
 
 import { ToolbarItem } from './ToolbarItem';
@@ -121,7 +120,7 @@ class ToolbarLabelGroupContent extends Component<ToolbarLabelGroupContentProps, 
         className={css(
           styles.toolbarContent,
           isHidden && styles.modifiers.hidden,
-          isLabelGroupInline && extensionStyles.modifiers.labelGroupInline,
+          isLabelGroupInline && styles.modifiers.labelGroupInline,
           className
         )}
         {...(isHidden && { hidden: true })}
