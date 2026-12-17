@@ -1,13 +1,18 @@
 import { cloneElement } from 'react';
 import defaults from 'lodash/defaults';
 import { Helpers, TextSize } from 'victory-core';
-import { ElementPadding } from 'victory-core/src/victory-util/helpers';
 import { VictoryLegend } from 'victory-legend';
 import { ChartLegendProps } from '../ChartLegend/ChartLegend';
 import { ChartCommonStyles } from '../ChartTheme/ChartStyles';
 import { ChartThemeDefinition } from '../ChartTheme/ChartTheme';
 import { getLabelTextSize } from '../ChartUtils/chart-label';
 import { getPieOrigin } from './chart-origin';
+
+// victory-core v38 no longer exposes `Helpers` as a type-level namespace, so `Helpers.ElementPadding`
+// can't be referenced in type position. `Helpers.getPadding` still works as a value and returns
+// `ElementPadding`, so recover the exact type from its return type.
+type ElementPadding = ReturnType<typeof Helpers.getPadding>;
+
 interface ChartLegendInterface {
   allowWrap?: boolean; // Allow legend items to wrap to the next line
   chartType?: string; // The type of chart (e.g., pie) to lookup for props

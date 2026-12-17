@@ -80,7 +80,6 @@ A 0 0 0 0 1, 399.99999999976666, 74.8
 L 399.99999999976666, 104.8 
 A 0 0 0 0 1, 399.99999999976666, 104.8 
  z"
-          index="0"
           role="presentation"
           shape-rendering="auto"
           style="fill: var(--pf-v6-chart-bullet--qualitative-range--ColorScale--300, #c7c7c7); stroke: var(--pf-v6-chart-bar--data--stroke, #ffffff); padding: 8px; stroke-width: var(--pf-v6-chart-bar--data-stroke--Width, 0px);"
@@ -99,7 +98,6 @@ A 0 0 0 0 1, 399.9999999995882, 74.8
 L 399.9999999995882, 104.8 
 A 0 0 0 0 1, 399.9999999995882, 104.8 
  z"
-          index="0"
           role="presentation"
           shape-rendering="auto"
           style="fill: var(--pf-v6-chart-bullet--qualitative-range--ColorScale--200, #e0e0e0); stroke: var(--pf-v6-chart-bar--data--stroke, #ffffff); padding: 8px; stroke-width: var(--pf-v6-chart-bar--data-stroke--Width, 0px);"
@@ -118,7 +116,6 @@ A 0 0 0 0 1, 399.9999999993, 74.8
 L 399.9999999993, 104.8 
 A 0 0 0 0 1, 399.9999999993, 104.8 
  z"
-          index="0"
           role="presentation"
           shape-rendering="auto"
           style="fill: var(--pf-v6-chart-bullet--qualitative-range--ColorScale--100, #f2f2f2); stroke: var(--pf-v6-chart-bar--data--stroke, #ffffff); padding: 8px; stroke-width: var(--pf-v6-chart-bar--data-stroke--Width, 0px);"
