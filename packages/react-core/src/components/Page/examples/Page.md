@@ -8,7 +8,6 @@ propComponents:
     'PageHeader',
     'PageSidebar',
     'PageSidebarBody',
-    'PageSidebarHeader',
     'PageSection',
     'PageGroup',
     'PageBreadcrumb',

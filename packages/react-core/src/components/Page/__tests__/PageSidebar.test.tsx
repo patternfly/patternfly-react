@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { PageSidebar } from '../PageSidebar';
 import { PageSidebarBody } from '../PageSidebarBody';
-import { PageSidebarHeader } from '../PageSidebarHeader';
 import styles from '@patternfly/react-styles/css/components/Page/page';
 
 test(`Renders with ${styles.pageSidebarMain} wrapper`, () => {

@@ -6,7 +6,6 @@ export * from './PageGroup';
 export * from './PageHeader';
 export * from './PageSidebar';
 export * from './PageSidebarBody';
-export * from './PageSidebarHeader';
 export * from './PageSection';
 export * from './PageToggleButton';
 export * from './PageContext';
