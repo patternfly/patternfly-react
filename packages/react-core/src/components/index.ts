@@ -28,6 +28,7 @@ export * from './Dropdown';
 export * from './DualListSelector';
 export * from './EmptyState';
 export * from './ExpandableSection';
+export * from './FeltButton';
 export * from './FileUpload';
 export * from './Form';
 export * from './FormSelect';
