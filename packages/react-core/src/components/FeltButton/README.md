@@ -1,8 +1,11 @@
-# Felt Button scaffold
+# Felt Button
 
-This folder is a scaffold for the Felt design system button. It is intentionally
-small: variant, status, size, display, icon, disabled, and accessibility basics. Extend it
-as the Felt component API is defined.
+The React Felt button. Its styles are a 1:1 port of the PatternFly core Felt
+button (the `felt-v1` branch, [patternfly/patternfly#8734]): the CSS is compiled
+from core's `Button/button.scss` rather than hand-authored here, so the React and
+core implementations stay in lockstep.
+
+[patternfly/patternfly#8734]: https://github.com/patternfly/patternfly/pull/8734
 
 ## Files
 
@@ -15,89 +18,89 @@ as the Felt component API is defined.
 | `examples/*.tsx` | Live documentation examples |
 
 Styles live in `packages/react-styles/src/css/components/FeltButton/felt-button.css`
-so the existing `react-styles` class-map generator can ship them with the package.
+so the `react-styles` class-map generator ships them with the package. That file is a
+compiled artifact — re-port it from core rather than hand-editing it.
+
+## Class names
+
+The CSS uses core's unversioned felt prefix:
+
+- Block: `felt-c-button`
+- Variants: `felt-c-button--primary`, `--secondary`, `--tertiary`, `--danger`,
+  `--warning`, `--ghost`, `--control`, plus the composite feature classes
+  (`--stateful`, `--attention`, `--favorite`, `--progress`, `--settings`,
+  `--hamburger`, `--docked`, `--no-padding`, `--small`, `--large`, `--inline`,
+  `--block`)
+- Elements: `felt-c-button__icon`, `__text`, `__progress`, `__count`
+- State modifiers: `felt-m-clicked`, `felt-m-aria-disabled`, `felt-m-disabled`,
+  `felt-m-in-progress`, `felt-m-read`, `felt-m-unread`, `felt-m-favorited`,
+  `felt-m-start`, `felt-m-end`
+
+`packages/react-styles/scripts/generateClassMaps.mjs` was extended to strip the
+`felt-` prefix (alongside `pf-`/`pf-v6-`) and to treat `felt-m-*` as modifiers. So
+variant classes map to top-level keys (`styles.buttonPrimary`,
+`styles.buttonSmall`, …) and state classes map under `styles.modifiers`
+(`styles.modifiers.clicked`, `styles.modifiers.ariaDisabled`, …).
 
 ## Token contract
 
-The stylesheet references Felt tokens as CSS custom properties. The tokens must be
-loaded before the component styles:
+Every value resolves from `--felt-*` design tokens through the private
+`--_felt-c-button-*` custom properties, with density-aware `var()` fallback chains
+(`--felt-density-*` → `--felt-*`). The felt token stylesheet must load before the
+component styles. The committed token snapshot (synced from core's
+`src/patternfly/base/tokens/`) lives in
+`packages/react-docs/patternfly-docs/felt-tokens/`:
 
-```css
-@import '@project-felt/design-tokens/dist/css/global.css';
+```js
+import './felt-tokens/global.css'; // primitive, semantic, scheme, density, mode layers
+import './felt-tokens/modes/glass.css';
+import './felt-tokens/modes/high-contrast.css';
+import './felt-tokens/density/compact.css';
+import './felt-tokens/density/spacious.css';
 ```
 
-`global.css` establishes the cascade layers and the light/dark scheme. Optional mode
-and density files compose on top of it:
+Modes and densities compose on top of the global tokens via attributes:
 
 ```html
-<html data-felt-mode="glass" data-felt-density="compact">
+<html data-felt-scheme="dark" data-felt-mode="glass" data-felt-density="compact">
 ```
 
-Token values come from `https://github.com/project-felt/design-tokens`. That package
-is not a JavaScript dependency of this repo; the component only consumes the
-generated CSS custom properties.
+## Component API
 
-| Component concern | Token |
-| --- | --- |
-| Radius | `--felt-border-radius-interactive-action` |
-| Border width | `--felt-border-width-interactive-default`, `--felt-border-width-interactive-focus-ring` |
-| Primary colors | `--felt-color-fill-interactive-brand-*`, `--felt-color-border-interactive-brand-*`, `--felt-color-text-on-interactive` |
-| Secondary colors | `--felt-color-fill-interactive-subtle-*`, `--felt-color-border-interactive-subtle-*`, `--felt-color-text-interactive-subtle-*` |
-| Danger status colors | `--felt-color-fill-status-danger-default`, `--felt-color-border-status-danger-default` |
-| Warning status colors | `--felt-color-fill-status-warning-default`, `--felt-color-border-status-warning-default`, `--felt-color-gray-95` |
-| Plain colors (text or icon-only) | `--felt-color-fill-interactive-subtle-*`, `--felt-color-text-interactive-*` |
-| Disabled colors | `--felt-color-fill-disabled`, `--felt-color-border-disabled`, `--felt-color-text-disabled` |
-| Spacing | `--felt-space-interactive-vertical`, `--felt-space-interactive-horizontal-*`, `--felt-space-gap-text-to-element` |
-| Typography | `--felt-font-family-body`, `--felt-font-size-body-*`, `--felt-font-weight-body-medium`, `--felt-font-line-height-body` |
-| Icon size | `--felt-icon-size-sm`, `--felt-icon-size-md` |
-| Motion | `--felt-motion-duration-fade-short`, `--felt-motion-easing-default` |
+The component wires core's standalone button API:
+
+- `variant`: `primary` (default) | `secondary` | `tertiary` | `danger` | `warning`
+  | `ghost` | `control`. `danger` and `warning` are variants, not a status layered
+  onto another variant. Icon-only buttons render as a circle by default.
+- `size`: `default` (medium) | `small` | `large`
+- `display`: `default` | `inline` | `block` (`isBlock` is a deprecated alias for block)
+- `isNoPadding`, `isClicked`
+- `isDisabled` sets the native `disabled` attribute; `isAriaDisabled` keeps the
+  button focusable, applies `felt-m-aria-disabled`, exposes `aria-disabled`, and
+  prevents activation events so tooltips still work.
+- `icon` + `iconPosition` (`start` | `end`); a non-icon-only icon gets
+  `felt-m-start`/`felt-m-end`.
 
 ## Building styles
 
-The class map is generated from the CSS source. Run:
+The class map is generated from the CSS source:
 
 ```sh
 yarn workspace @rh-felt/react-styles generate
 ```
 
 The component imports `@rh-felt/react-styles/css/components/FeltButton/felt-button`,
-so class-map generation is required before type-checking or testing this scaffold.
-
-## Naming
-
-The scaffold uses the `pf-v6-c-felt-button` class prefix so the existing class-map
-generator groups modifiers under `styles.modifiers` (for example
-`styles.modifiers.primary`). If the Felt design system adopts a different prefix,
-rename the classes in the stylesheet and the import path together.
-
-## Status
-
-`status={FeltButtonStatus.danger | FeltButtonStatus.warning}` adds semantic status colors
-on top of a variant. Status modifiers currently override the variant's color properties;
-the variant still controls padding and typography. The `status`/`FeltButtonStatus` names
-are tentative.
-
-## Disabled
-
-`isDisabled` sets the native `disabled` attribute. `isAriaDisabled` applies the same visuals
-but keeps the button focusable and exposes `aria-disabled`, so tooltips and other
-focus-triggered content still work. Activation events are prevented.
-
-## Display
-
-`display={FeltButtonDisplay.block}` makes the button fill its container; `inline` is the
-default. `isBlock` is kept as a deprecated alias for the block display.
+so class-map generation is required before type-checking or testing.
 
 ## Known gaps
 
-- The design-tokens repo exposes no danger hover/pressed **fill**, **border**, or **icon**
-  tokens yet, so the danger status keeps its default fill and border on hover and press.
-  (`--felt-color-text-status-danger-hover` and `-pressed` do exist, but they are documented
-  for destructive text buttons, not for labels sitting on a danger fill.)
-- The design-tokens repo exposes no warning hover/pressed fill or border tokens and no
-  semantic on-warning text token yet. The warning status keeps its default fill and uses
-  the `--felt-color-gray-95` primitive for its label, which stays legible on the light
-  warning fills used in both schemes.
-- `href`/link and CTA behavior are deliberately out of scope; this is an action button.
-- Loading, OUIA id generation beyond the shared helper, and router links can be added
-  once the Felt API settles.
+- **CSS ahead of the React API.** The stylesheet carries core's full feature set
+  (`--stateful`, `--attention`, `--favorite`, `--progress`, `--settings`,
+  `--hamburger`, `--docked`, read/unread/favorited/in-progress states). These need
+  dedicated composition (spinner, badge count, hamburger SVG, favorite dual-icon)
+  and are not yet exposed as React props.
+- Core's own open items carry over: high-contrast border on stateful buttons falls
+  back to the legacy `--pf-t--global--border--color--high-contrast` token; text
+  `::selection` and progress sizing have no felt tokens yet; the hamburger RTL
+  selector still references `pf-v6-m-dir-rtl`; and Button's dark/high-contrast/glass
+  rendering hasn't had a design review. See the PR description for details.

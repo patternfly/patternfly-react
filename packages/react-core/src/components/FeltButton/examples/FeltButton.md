@@ -1,7 +1,7 @@
 ---
 id: FeltButton
 section: components
-cssPrefix: pf-v6-c-felt-button
+cssPrefix: felt-c-button
 propComponents: ['FeltButton']
 ouia: true
 ---
@@ -14,15 +14,15 @@ Felt Button is the action button for the Felt design system. It is built on the 
 
 ### Variants
 
-Use `variant` to set the visual emphasis of the button. Available variants are `primary`, `secondary`, `tertiary`, and `plain`; the default is `primary`.
+Use `variant` to set the visual emphasis of the button. Available variants are `primary`, `secondary`, `tertiary`, `ghost`, and `control`; the default is `primary`. An icon-only button renders as a circle by default.
 
 ```ts file="./FeltButtonVariations.tsx"
 
 ```
 
-### Status
+### Danger and warning
 
-Use `status` to communicate a danger or warning state. Available statuses are `FeltButtonStatus.danger` and `FeltButtonStatus.warning`. Status colors layer on top of the button's variant, which continues to control spacing and typography.
+Use the `danger` and `warning` variants to communicate a destructive or cautionary action. These are variants of their own rather than a status layered onto another variant.
 
 ```ts file="./FeltButtonStatuses.tsx"
 
@@ -30,7 +30,7 @@ Use `status` to communicate a danger or warning state. Available statuses are `F
 
 ### Sizes and icons
 
-Use `size` to change the button typography and horizontal padding. Pass an icon through `icon` and position it with `iconPosition`.
+Use `size` to change the button spacing and typography. Available sizes are `small`, `default` (medium), and `large`. Pass an icon through `icon` and position it with `iconPosition`.
 
 ```ts file="./FeltButtonSizesAndIcons.tsx"
 

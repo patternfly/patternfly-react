@@ -3,15 +3,18 @@ import styles from '@rh-felt/react-styles/css/components/FeltButton/felt-button'
 import { css } from '@rh-felt/react-styles';
 import { useOUIAProps, OUIAProps } from '../../helpers/OUIA/ouia';
 
-export const feltButtonVariants = ['primary', 'secondary', 'tertiary', 'plain'] as const;
+export const feltButtonVariants = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'danger',
+  'warning',
+  'ghost',
+  'control'
+] as const;
 export type FeltButtonVariant = (typeof feltButtonVariants)[number];
 
-export enum FeltButtonStatus {
-  danger = 'danger',
-  warning = 'warning'
-}
-
-export const feltButtonSizes = ['sm', 'md'] as const;
+export const feltButtonSizes = ['default', 'small', 'large'] as const;
 export type FeltButtonSize = (typeof feltButtonSizes)[number];
 
 export enum FeltButtonDisplay {
@@ -20,16 +23,35 @@ export enum FeltButtonDisplay {
   block = 'block'
 }
 
+/** Maps each variant to its felt-c-button--* class. */
+const variantClasses: Record<FeltButtonVariant, string> = {
+  primary: styles.buttonPrimary,
+  secondary: styles.buttonSecondary,
+  tertiary: styles.buttonTertiary,
+  danger: styles.buttonDanger,
+  warning: styles.buttonWarning,
+  ghost: styles.buttonGhost,
+  control: styles.buttonControl
+};
+
+/** Maps each non-default size to its felt-c-button--* class. */
+const sizeClasses: Record<FeltButtonSize, string | null> = {
+  default: null,
+  small: styles.buttonSmall,
+  large: styles.buttonLarge
+};
+
 export interface FeltButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'ref'>, OUIAProps {
   /** Content rendered inside the button */
   children?: React.ReactNode;
   /** Additional classes added to the button */
   className?: string;
-  /** Adds button variant styles */
+  /**
+   * Adds button variant styles. `danger` and `warning` are variants of their own,
+   * not a status layered onto another variant.
+   */
   variant?: FeltButtonVariant;
-  /** Adds semantic status colors on top of the button variant. */
-  status?: FeltButtonStatus;
-  /** Sets the size of the button */
+  /** Sets the size of the button. `default` is the medium size. */
   size?: FeltButtonSize;
   /**
    * Sets the button display. `default` uses the standard inline-flex button display,
@@ -41,6 +63,8 @@ export interface FeltButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
    * @deprecated Use `display={FeltButtonDisplay.block}` instead.
    */
   isBlock?: boolean;
+  /** Removes the button padding. */
+  isNoPadding?: boolean;
   /** Disables the button */
   isDisabled?: boolean;
   /**
@@ -48,6 +72,8 @@ export interface FeltButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
    * `aria-disabled`, so tooltips and other focus-triggered content still work.
    */
   isAriaDisabled?: boolean;
+  /** Forces the pressed (clicked) styling. */
+  isClicked?: boolean;
   /** Icon rendered inside the button */
   icon?: React.ReactNode;
   /** Sets the position of the icon relative to the button text */
@@ -60,12 +86,13 @@ const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
   children = null,
   className,
   variant = 'primary',
-  status,
-  size = 'md',
+  size = 'default',
   display = FeltButtonDisplay.default,
   isBlock = false,
+  isNoPadding = false,
   isDisabled = false,
   isAriaDisabled = false,
+  isClicked = false,
   icon = null,
   iconPosition = 'start',
   type = 'button',
@@ -81,16 +108,24 @@ const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
     );
   }
 
-  const ouiaProps = useOUIAProps(FeltButton.displayName, ouiaId, ouiaSafe, status ? `${variant}-${status}` : variant);
+  const ouiaProps = useOUIAProps(FeltButton.displayName, ouiaId, ouiaSafe, variant);
   const isBlockDisplay = isBlock || display === FeltButtonDisplay.block;
+  const isInlineDisplay = display === FeltButtonDisplay.inline;
   const isIconAtEnd = iconPosition === 'end';
+  const isIconOnly = Boolean(icon) && !children;
   const preventedEvents = isAriaDisabled
     ? {
         onClick: (event: React.MouseEvent<HTMLButtonElement>) => event.preventDefault(),
         onKeyPress: (event: React.KeyboardEvent<HTMLButtonElement>) => event.preventDefault()
       }
     : {};
-  const iconContent = icon ? <span className={styles.feltButtonIcon}>{icon}</span> : null;
+  const iconContent = icon ? (
+    <span
+      className={css(styles.buttonIcon, !isIconOnly && (isIconAtEnd ? styles.modifiers.end : styles.modifiers.start))}
+    >
+      {icon}
+    </span>
+  ) : null;
 
   return (
     <button
@@ -99,11 +134,13 @@ const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
       {...preventedEvents}
       {...(isAriaDisabled && { 'aria-disabled': true })}
       className={css(
-        styles.feltButton,
-        styles.modifiers[variant],
-        status && styles.modifiers[status],
-        styles.modifiers[size],
-        isBlockDisplay && styles.modifiers.block,
+        styles.button,
+        variantClasses[variant],
+        sizeClasses[size],
+        isInlineDisplay && styles.buttonInline,
+        isBlockDisplay && styles.buttonBlock,
+        isNoPadding && styles.buttonNoPadding,
+        isClicked && styles.modifiers.clicked,
         isAriaDisabled && styles.modifiers.ariaDisabled,
         className
       )}
@@ -113,13 +150,13 @@ const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
     >
       {isIconAtEnd ? (
         <>
-          {children && <span className={styles.feltButtonText}>{children}</span>}
+          {children && <span className={styles.buttonText}>{children}</span>}
           {iconContent}
         </>
       ) : (
         <>
           {iconContent}
-          {children && <span className="pf-v6-c-felt-button__text">{children}</span>}
+          {children && <span className={styles.buttonText}>{children}</span>}
         </>
       )}
     </button>

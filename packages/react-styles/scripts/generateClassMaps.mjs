@@ -8,21 +8,29 @@ import url from 'node:url';
  * @param {string} cssString - CSS string
  */
 function getCSSClasses(cssString) {
-  return cssString.match(/(\.)(?!\d)([^\s.,{[>+~#:)]*)(?![^{]*})/g);
+  const sanitized = cssString
+    // Drop /* ... */ comments so prose (e.g. "instead." or "button.scss") is not scanned.
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    // Drop @layer preludes (e.g. `@layer button.base {` or `@layer a, b.c;`) so dotted
+    // cascade-layer names are not mistaken for class selectors.
+    .replace(/@layer[^{;]*[{;]/g, '');
+  return sanitized.match(/(\.)(?!\d)([^\s.,{[>+~#:)]*)(?![^{]*})/g);
 }
 
 /**
  * @param {string} className - Class name
  */
 function formatClassName(className) {
-  return camelCase(className.replace(/pf-(v6-)?((c|l|m|u|is|has)-)?/g, ''));
+  return camelCase(className.replace(/(pf-(v6-)?|felt-)((c|l|m|u|is|has)-)?/g, ''));
 }
 
 /**
  * @param {string} className - Class name
  */
 function isModifier(className) {
-  return Boolean(className && className.startsWith) && className.startsWith('.pf-m-');
+  return (
+    Boolean(className && className.startsWith) && (className.startsWith('.pf-m-') || className.startsWith('.felt-m-'))
+  );
 }
 
 /**

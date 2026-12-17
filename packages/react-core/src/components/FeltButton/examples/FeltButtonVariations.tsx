@@ -6,7 +6,8 @@ export const FeltButtonVariations: React.FunctionComponent = () => (
     <FeltButton variant="primary">Primary</FeltButton>
     <FeltButton variant="secondary">Secondary</FeltButton>
     <FeltButton variant="tertiary">Tertiary</FeltButton>
-    <FeltButton variant="plain">Plain</FeltButton>
-    <FeltButton variant="plain" aria-label="Add" icon={<RhUiAddCircleFillIcon />} />
+    <FeltButton variant="ghost">Ghost</FeltButton>
+    <FeltButton variant="control">Control</FeltButton>
+    <FeltButton variant="ghost" aria-label="Add" icon={<RhUiAddCircleFillIcon />} />
   </Flex>
 );

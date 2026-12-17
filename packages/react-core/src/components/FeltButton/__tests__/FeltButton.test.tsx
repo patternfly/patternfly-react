@@ -1,15 +1,24 @@
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import styles from '@rh-felt/react-styles/css/components/FeltButton/felt-button';
-import { FeltButton, feltButtonSizes, feltButtonVariants } from '../FeltButton';
+import { FeltButton, FeltButtonDisplay, feltButtonVariants } from '../FeltButton';
+
+const variantClasses: Record<(typeof feltButtonVariants)[number], string> = {
+  primary: styles.buttonPrimary,
+  secondary: styles.buttonSecondary,
+  tertiary: styles.buttonTertiary,
+  danger: styles.buttonDanger,
+  warning: styles.buttonWarning,
+  ghost: styles.buttonGhost,
+  control: styles.buttonControl
+};
 
 test('renders a primary button by default', () => {
   render(<FeltButton>Save</FeltButton>);
 
   const button = screen.getByRole('button', { name: 'Save' });
-  expect(button).toHaveClass(styles.feltButton);
-  expect(button).toHaveClass(styles.modifiers.primary);
-  expect(button).toHaveClass(styles.modifiers.md);
+  expect(button).toHaveClass(styles.button);
+  expect(button).toHaveClass(styles.buttonPrimary);
   expect(button).toHaveAttribute('type', 'button');
 });
 
@@ -17,16 +26,28 @@ feltButtonVariants.forEach((variant) => {
   test(`renders the ${variant} variant class`, () => {
     render(<FeltButton variant={variant}>{variant} button</FeltButton>);
 
-    expect(screen.getByRole('button')).toHaveClass(styles.modifiers[variant]);
+    expect(screen.getByRole('button')).toHaveClass(variantClasses[variant]);
   });
 });
 
-feltButtonSizes.forEach((size) => {
-  test(`renders the ${size} size class`, () => {
-    render(<FeltButton size={size}>Sized button</FeltButton>);
+test('renders the small size class', () => {
+  render(<FeltButton size="small">Sized button</FeltButton>);
 
-    expect(screen.getByRole('button')).toHaveClass(styles.modifiers[size]);
-  });
+  expect(screen.getByRole('button')).toHaveClass(styles.buttonSmall);
+});
+
+test('renders the large size class', () => {
+  render(<FeltButton size="large">Sized button</FeltButton>);
+
+  expect(screen.getByRole('button')).toHaveClass(styles.buttonLarge);
+});
+
+test('renders no size class for the default size', () => {
+  render(<FeltButton>Default button</FeltButton>);
+
+  const button = screen.getByRole('button');
+  expect(button).not.toHaveClass(styles.buttonSmall);
+  expect(button).not.toHaveClass(styles.buttonLarge);
 });
 
 test('renders a custom class', () => {
@@ -35,20 +56,47 @@ test('renders a custom class', () => {
   expect(screen.getByRole('button')).toHaveClass('custom-class');
 });
 
-test('renders block styling', () => {
+test('renders block styling via isBlock', () => {
   render(<FeltButton isBlock>Button</FeltButton>);
 
-  expect(screen.getByRole('button')).toHaveClass(styles.modifiers.block);
+  expect(screen.getByRole('button')).toHaveClass(styles.buttonBlock);
 });
 
-test('renders an icon before the label by default', () => {
+test('renders block styling via display', () => {
+  render(<FeltButton display={FeltButtonDisplay.block}>Button</FeltButton>);
+
+  expect(screen.getByRole('button')).toHaveClass(styles.buttonBlock);
+});
+
+test('renders inline styling via display', () => {
+  render(<FeltButton display={FeltButtonDisplay.inline}>Button</FeltButton>);
+
+  expect(screen.getByRole('button')).toHaveClass(styles.buttonInline);
+});
+
+test('renders no-padding styling', () => {
+  render(<FeltButton isNoPadding>Button</FeltButton>);
+
+  expect(screen.getByRole('button')).toHaveClass(styles.buttonNoPadding);
+});
+
+test('renders clicked styling', () => {
+  render(<FeltButton isClicked>Button</FeltButton>);
+
+  expect(screen.getByRole('button')).toHaveClass(styles.modifiers.clicked);
+});
+
+test('renders an icon before the label by default with the start modifier', () => {
   render(<FeltButton icon={<span data-testid="icon" />}>Button</FeltButton>);
 
   const button = screen.getByRole('button');
-  expect(screen.getByTestId('icon').parentElement).toBe(button.firstElementChild);
+  const iconWrapper = screen.getByTestId('icon').parentElement;
+  expect(iconWrapper).toBe(button.firstElementChild);
+  expect(iconWrapper).toHaveClass(styles.buttonIcon);
+  expect(iconWrapper).toHaveClass(styles.modifiers.start);
 });
 
-test('renders an icon after the label when iconPosition is end', () => {
+test('renders an icon after the label when iconPosition is end with the end modifier', () => {
   render(
     <FeltButton icon={<span data-testid="icon" />} iconPosition="end">
       Button
@@ -56,13 +104,33 @@ test('renders an icon after the label when iconPosition is end', () => {
   );
 
   const button = screen.getByRole('button');
-  expect(screen.getByTestId('icon').parentElement).toBe(button.lastElementChild);
+  const iconWrapper = screen.getByTestId('icon').parentElement;
+  expect(iconWrapper).toBe(button.lastElementChild);
+  expect(iconWrapper).toHaveClass(styles.modifiers.end);
+});
+
+test('renders an icon-only button without a start or end modifier', () => {
+  render(<FeltButton aria-label="Add" icon={<span data-testid="icon" />} />);
+
+  const iconWrapper = screen.getByTestId('icon').parentElement;
+  expect(iconWrapper).toHaveClass(styles.buttonIcon);
+  expect(iconWrapper).not.toHaveClass(styles.modifiers.start);
+  expect(iconWrapper).not.toHaveClass(styles.modifiers.end);
 });
 
 test('renders a disabled button', () => {
   render(<FeltButton isDisabled>Button</FeltButton>);
 
   expect(screen.getByRole('button')).toBeDisabled();
+});
+
+test('renders a focusable disabled button', () => {
+  render(<FeltButton isAriaDisabled>Button</FeltButton>);
+
+  const button = screen.getByRole('button');
+  expect(button).toHaveClass(styles.modifiers.ariaDisabled);
+  expect(button).toHaveAttribute('aria-disabled', 'true');
+  expect(button).not.toBeDisabled();
 });
 
 test('renders an accessible name via aria-label', () => {

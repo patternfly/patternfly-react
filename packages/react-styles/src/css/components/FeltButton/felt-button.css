@@ -1,164 +1,679 @@
 /**
  * Felt Button
  *
- * Scaffold styles for the Felt design system button — every value references a
- * Felt design token, so light/dark schemes, glass/high-contrast modes, and
- * density modes are inherited from the token layer
+ * Ported 1:1 from PatternFly core (felt-v1) — compiled from the Button
+ * component SCSS on branch feat/felt-button (patternfly/patternfly#8734).
+ * Do not hand-edit; re-port from core instead.
  *
- * Load the Felt token stylesheet before these styles (see the component README)
+ * Classes use the unversioned felt prefix (felt-c-button, felt-c-button--*,
+ * felt-m-*). Every value resolves from --felt-* design tokens via the private
+ * --_felt-c-button-* custom properties, so light/dark schemes, glass/high-
+ * contrast modes, and density modes are inherited from the token layer.
  *
- * Component-level custom properties keep the variant rules small and make the
- * token mapping easy to audit or override
+ * Load the Felt token stylesheet before these styles (see the component README).
  */
-
-.pf-v6-c-felt-button {
-  align-items: center;
-  appearance: none;
-  background-color: var(--pf-v6-c-felt-button--BackgroundColor);
-  border-color: var(--pf-v6-c-felt-button--BorderColor);
-  border-radius: var(--felt-border-radius-interactive-action);
-  border-style: solid;
-  border-width: var(--felt-border-width-interactive-default);
-  color: var(--pf-v6-c-felt-button--Color);
-  cursor: pointer;
-  display: inline-flex;
-  font-family: var(--felt-font-family-body);
-  font-size: var(--felt-font-size-body-md);
-  font-weight: var(--felt-font-weight-body-medium);
-  gap: var(--felt-space-gap-text-to-element);
-  justify-content: center;
-  line-height: var(--felt-font-line-height-body);
-  padding-block: var(--felt-space-interactive-vertical);
-  padding-inline: var(--felt-space-interactive-horizontal-action);
+@layer button, button.base, button.variant, button.sizing, button.context, button.disabled;
+@layer button.base {
+  .felt-c-button {
+    --_felt-c-button-FontSize: var(--felt-density-font-size-body-sm, var(--felt-font-size-body-sm));
+    --_felt-c-button-FontWeight: var(--felt-font-weight-body-default);
+    --_felt-c-button-MinWidth: calc(1lh + var(--_felt-c-button-PaddingBlockStart, var(--felt-density-space-interactive-vertical, var(--felt-space-interactive-vertical))) + var(--_felt-c-button-PaddingBlockEnd, var(--felt-density-space-interactive-vertical, var(--felt-space-interactive-vertical))));
+    --_felt-c-button-ClickBackground: radial-gradient(circle, transparent 1%, color-mix(in srgb, currentcolor 15%, transparent) 2%) center/15000% 15000%;
+    --_felt-c-button-BorderRadius: var(--felt-border-radius-pill);
+    --_felt-c-button-Display: inline-flex;
+    --_felt-c-button-TransitionProperty: color, background, border-color;
+    --_felt-c-button_hamburger-arrow-collapse-Path: path("M3,7 L1,5 L3,3");
+    --_felt-c-button_hamburger-arrow-Path: path("M1,5 L1,5 L1,5");
+    --_felt-c-button_hamburger-bottom-collapse-Path: path("M9,9 L5,9");
+    --_felt-c-button_hamburger-bottom-Path: path("M9,9 L1,9");
+    --_felt-c-button_hamburger-middle-Path: path("M1,5 L9,5");
+    --_felt-c-button_hamburger-top-collapse-Path: path("M5,1 L9,1");
+    --_felt-c-button_hamburger-top-Path: path("M1,1 L9,1");
+    --_felt-c-button_hamburger-TransitionDuration: var(--felt-motion-duration-md);
+    --_felt-c-button_progress-Color: var(--_felt-c-button_icon-Color);
+    --_felt-c-button_progress-Width: calc(var(--felt-density-icon-size-lg, var(--felt-icon-size-lg)) + var(--felt-density-space-sm, var(--felt-space-sm)));
+    --_felt-c-button-BackgroundColor: transparent;
+    --_felt-c-button-BorderColor: transparent;
+    --_felt-c-button-BorderWidth: var(--felt-border-width-interactive-default);
+    --_felt-c-button-Color: var(--felt-color-text-primary);
+    --_felt-c-button-ScaleX: 1;
+    --_felt-c-button-ScaleY: 1;
+    --_felt-c-button-TextDecorationColor: currentcolor;
+    --_felt-c-button-TextDecorationLine: none;
+    --_felt-c-button-TextDecorationStyle: none;
+    --_felt-c-button-TextUnderlineOffset: auto;
+    --_felt-c-button_icon-Color: var(--felt-color-icon-primary);
+    --_felt-c-button_icon-Rotate: 0deg;
+    --_felt-c-button_icon-ScaleX: 1;
+    --_felt-c-button_icon-ScaleY: 1;
+    --_felt-c-button_icon-TransitionDuration: 0s;
+    --_felt-c-button_icon-TransitionProperty: none;
+    --_felt-c-button_icon-TransitionTimingFunction: auto;
+  }
+  .felt-c-button:is(:hover, :focus-visible) {
+    --_felt-c-button-BorderWidth: var(--felt-border-width-interactive-hover);
+    --_felt-c-button_icon-TransitionDuration: var(--_felt-c-button_icon-hover-TransitionDuration, 0s);
+    --_felt-c-button_icon-TransitionProperty: var(--_felt-c-button_icon-hover-TransitionProperty, none);
+    --_felt-c-button_icon-TransitionTimingFunction: var(--_felt-c-button_icon-hover-TransitionTimingFunction, auto);
+    --_felt-c-button-hover-TextUnderlineOffset: var(--felt-density-text-decoration-link-offset, var(--felt-text-decoration-link-offset));
+  }
+  .felt-c-button:is(:active, .felt-m-clicked) {
+    --_felt-c-button-BorderWidth: var(--felt-border-width-interactive-pressed);
+    --_felt-c-button-clicked-TextUnderlineOffset: var(--felt-density-text-decoration-link-offset, var(--felt-text-decoration-link-offset));
+  }
+  .felt-c-button__icon.felt-m-start {
+    --_felt-c-button_icon-MarginInlineEnd: var(--_felt-c-button_icon-start-MarginInlineEnd, 0);
+  }
+  .felt-c-button__icon.felt-m-end {
+    --_felt-c-button_icon-MarginInlineStart: var(--_felt-c-button_icon-end-MarginInlineStart, 0);
+  }
+}
+@layer button.variant {
+  .felt-c-button--primary {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-primary-BackgroundColor, var(--felt-color-fill-interactive-default));
+    --_felt-c-button-Color: var(--_felt-c-button-primary-Color, var(--felt-color-text-on-interactive));
+    --_felt-c-button_icon-Color: var(--_felt-c-button_icon-primary-Color, var(--felt-color-icon-on-interactive));
+  }
+  .felt-c-button--primary:is(:hover, :focus-visible) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-primary-hover-BackgroundColor, var(--felt-color-fill-interactive-hover));
+    --_felt-c-button-Color: var(--_felt-c-button-primary-hover-Color, var(--felt-color-text-on-interactive));
+    --_felt-c-button_icon-hover-Color: var(--_felt-c-button_icon-primary-hover-Color, var(--felt-color-icon-on-interactive));
+  }
+  .felt-c-button--primary:is(:active, .felt-m-clicked) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-primary-clicked-BackgroundColor, var(--felt-color-fill-interactive-pressed));
+    --_felt-c-button-Color: var(--_felt-c-button-primary-clicked-Color, var(--felt-color-text-on-interactive));
+    --_felt-c-button_icon-clicked-Color: var(--_felt-c-button_icon-primary-clicked-Color, var(--felt-color-icon-on-interactive));
+  }
+  .felt-c-button--primary :where(.pf-v6-c-badge.pf-m-unread) {
+    --pf-v6-c-badge--BorderColor: var(--_felt-c-button_badge-primary-BorderColor, var(--felt-color-border-subtle));
+  }
+  .felt-c-button--secondary {
+    --_felt-c-button-TransitionDuration: var(--_felt-c-button-secondary-TransitionDuration, var(--felt-motion-duration-fade-short));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-secondary-BorderColor, var(--felt-color-border-interactive-default));
+    --_felt-c-button-Color: var(--_felt-c-button-secondary-Color, var(--felt-color-text-interactive-default));
+    --_felt-c-button_icon-Color: var(--_felt-c-button_icon-secondary-Color, var(--felt-color-icon-interactive-default));
+    --_felt-c-button-danger-BackgroundColor: var(--_felt-c-button-secondary-danger-BackgroundColor, transparent);
+    --_felt-c-button-danger-BorderColor: var(--_felt-c-button-secondary-danger-BorderColor, var(--felt-color-border-status-danger-default));
+    --_felt-c-button-danger-Color: var(--_felt-c-button-secondary-danger-Color, var(--felt-color-text-status-danger-default));
+    --_felt-c-button_icon-danger-Color: var(--_felt-c-button_icon-secondary-danger-Color, var(--felt-color-icon-status-danger-default));
+    --_felt-c-button-danger-hover-BackgroundColor: transparent;
+    --_felt-c-button-danger-hover-BorderColor: var(--_felt-c-button-secondary-danger-hover-BorderColor, var(--felt-color-border-status-danger-hover));
+    --_felt-c-button-danger-hover-Color: var(--_felt-c-button-secondary-danger-hover-Color, var(--felt-color-text-status-danger-hover));
+    --_felt-c-button_icon-danger-hover-Color: var(--_felt-c-button_icon-secondary-danger-hover-Color, var(--felt-color-text-status-danger-hover));
+    --_felt-c-button-danger-clicked-BackgroundColor: transparent;
+    --_felt-c-button-danger-clicked-BorderColor: var(--_felt-c-button-secondary-danger-clicked-BorderColor, var(--felt-color-border-status-danger-pressed));
+    --_felt-c-button-danger-clicked-Color: var(--_felt-c-button-secondary-danger-clicked-Color, var(--felt-color-text-status-danger-pressed));
+    --_felt-c-button_icon-danger-clicked-Color: var(--_felt-c-button_icon-secondary-danger-clicked-Color, var(--felt-color-text-status-danger-pressed));
+  }
+  .felt-c-button--secondary:is(:hover, :focus-visible) {
+    --_felt-c-button-BorderColor: var(--_felt-c-button-secondary-hover-BorderColor, var(--felt-color-border-interactive-hover));
+    --_felt-c-button-Color: var(--_felt-c-button-secondary-hover-Color, var(--felt-color-text-interactive-hover));
+    --_felt-c-button_icon-hover-Color: var(--_felt-c-button_icon-secondary-hover-Color, var(--felt-color-icon-interactive-hover));
+  }
+  .felt-c-button--secondary:is(:active, .felt-m-clicked) {
+    --_felt-c-button-BorderColor: var(--_felt-c-button-secondary-clicked-BorderColor, var(--felt-color-border-interactive-pressed));
+    --_felt-c-button-Color: var(--_felt-c-button-secondary-clicked-Color, var(--felt-color-text-interactive-pressed));
+    --_felt-c-button_icon-clicked-Color: var(--_felt-c-button_icon-secondary-clicked-Color, var(--felt-color-icon-interactive-pressed));
+  }
+  .felt-c-button--tertiary {
+    --_felt-c-button-TransitionDuration: var(--_felt-c-button-tertiary-TransitionDuration, var(--felt-motion-duration-fade-short));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-tertiary-BorderColor, var(--felt-color-border-interactive-subtle-default));
+    --_felt-c-button-Color: var(--_felt-c-button-tertiary-Color, var(--felt-color-text-interactive-default));
+    --_felt-c-button_icon-Color: var(--_felt-c-button_icon-tertiary-Color, var(--felt-color-icon-interactive-default));
+  }
+  .felt-c-button--tertiary:is(:hover, :focus-visible) {
+    --_felt-c-button-BorderColor: var(--_felt-c-button-tertiary-hover-BorderColor, var(--felt-color-border-interactive-subtle-hover));
+    --_felt-c-button-Color: var(--_felt-c-button-tertiary-hover-Color, var(--felt-color-text-interactive-hover));
+    --_felt-c-button_icon-hover-Color: var(--_felt-c-button_icon-tertiary-hover-Color, var(--felt-color-icon-interactive-hover));
+  }
+  .felt-c-button--tertiary:is(:active, .felt-m-clicked) {
+    --_felt-c-button-BorderColor: var(--_felt-c-button-tertiary-clicked-BorderColor, var(--felt-color-border-interactive-subtle-pressed));
+    --_felt-c-button-Color: var(--_felt-c-button-tertiary-clicked-Color, var(--felt-color-text-interactive-pressed));
+    --_felt-c-button_icon-clicked-Color: var(--_felt-c-button_icon-tertiary-clicked-Color, var(--felt-color-icon-interactive-pressed));
+  }
+  .felt-c-button--control {
+    --_felt-c-button-BorderRadius: var(--_felt-c-button-control-BorderRadius, var(--felt-density-border-radius-interactive-form-element, var(--felt-border-radius-interactive-form-element)));
+    --_felt-c-button-PaddingInlineEnd: var(--_felt-c-button-control-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
+    --_felt-c-button-PaddingInlineStart: var(--_felt-c-button-control-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-control-BackgroundColor, var(--felt-color-fill-interactive-control-default));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-control-BorderColor, var(--felt-color-border-interactive-control-default));
+    --_felt-c-button-BorderWidth: var(--_felt-c-button-control-BorderWidth, var(--felt-border-width-interactive-default));
+    --_felt-c-button-Color: var(--_felt-c-button-control-Color, var(--felt-color-text-primary));
+    --_felt-c-button_icon-Color: var(--_felt-c-button_icon-control-Color, var(--felt-color-icon-primary));
+    --_felt-c-button-small-PaddingInlineEnd: var(--_felt-c-button-control-small-PaddingInlineEnd, var(--felt-space-sm));
+    --_felt-c-button-small-PaddingInlineStart: var(--_felt-c-button-control-small-PaddingInlineStart, var(--felt-space-sm));
+  }
+  .felt-c-button--control:is(:hover, :focus-visible) {
+    --_felt-c-button-BorderColor: var(--_felt-c-button-control-hover-BorderColor, var(--felt-color-border-interactive-subtle-hover));
+    --_felt-c-button-BorderWidth: var(--_felt-c-button-control-hover-BorderWidth, var(--felt-border-width-interactive-hover));
+    --_felt-c-button_icon-hover-Color: var(--_felt-c-button_icon-control-hover-Color, var(--felt-color-icon-primary));
+  }
+  .felt-c-button--control:is(:active, .felt-m-clicked) {
+    --_felt-c-button-BorderColor: var(--_felt-c-button-control-clicked-BorderColor, var(--felt-color-border-interactive-subtle-pressed));
+    --_felt-c-button-BorderWidth: var(--_felt-c-button-control-clicked-BorderWidth, var(--felt-border-width-interactive-pressed));
+    --_felt-c-button-Color: var(--_felt-c-button-control-clicked-Color, var(--felt-color-text-primary));
+    --_felt-c-button_icon-clicked-Color: var(--_felt-c-button_icon-control-clicked-Color, var(--felt-color-icon-primary));
+  }
+  .felt-c-button--ghost {
+    --_felt-c-button-BorderRadius: var(--_felt-c-button-ghost-BorderRadius, var(--felt-border-radius-interactive-action));
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-ghost-BackgroundColor, var(--felt-color-fill-interactive-subtle-default));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-ghost-BorderColor, transparent);
+    --_felt-c-button-BorderWidth: var(--_felt-c-button-ghost-BorderWidth, var(--felt-border-width-interactive-default));
+    --_felt-c-button-Color: var(--_felt-c-button-ghost-Color, var(--felt-color-text-primary));
+    --_felt-c-button_icon-Color: var(--_felt-c-button_icon-ghost-Color, var(--felt-color-icon-primary));
+    --_felt-c-button_progress-Color: var(--_felt-c-button-ghost-in-progress-Color, var(--felt-color-icon-interactive-default));
+    --_felt-c-button-stateful-PaddingInlineEnd: var(--_felt-c-button-ghost-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-action, var(--felt-space-interactive-horizontal-action)));
+    --_felt-c-button-stateful-PaddingInlineStart: var(--_felt-c-button-ghost-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-action, var(--felt-space-interactive-horizontal-action)));
+    --_felt-c-button-read-BackgroundColor: var(--_felt-c-button-ghost-BackgroundColor, var(--felt-color-fill-interactive-subtle-default));
+    --_felt-c-button-read-BorderColor: var(--_felt-c-button-ghost-BorderColor, transparent);
+    --_felt-c-button-read-hover-BackgroundColor: var(--_felt-c-button-ghost-hover-BackgroundColor, var(--felt-color-fill-interactive-subtle-hover));
+    --_felt-c-button-read-hover-BorderColor: var(--_felt-c-button-ghost-hover-BorderColor, var(--pf-t--global--border--color--high-contrast));
+    --_felt-c-button-read-clicked-BackgroundColor: var(--_felt-c-button-ghost-clicked-BackgroundColor, var(--felt-color-fill-interactive-subtle-pressed));
+    --_felt-c-button-read-clicked-BorderColor: var(--_felt-c-button-ghost-clicked-BorderColor, var(--pf-t--global--border--color--high-contrast));
+    --_felt-c-button_child-in-progress-Opacity: 0;
+    --_felt-c-button-in-progress-PaddingInlineEnd: var(--_felt-c-button-ghost-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-action, var(--felt-space-interactive-horizontal-action)));
+    --_felt-c-button-in-progress-PaddingInlineStart: var(--_felt-c-button-ghost-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-action, var(--felt-space-interactive-horizontal-action)));
+    --_felt-c-button_progress-InsetInlineStart: 50%;
+    --_felt-c-button_progress-TranslateX: -50%;
+  }
+  .felt-c-button--ghost:is(:hover, :focus-visible) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-ghost-hover-BackgroundColor, var(--felt-color-fill-interactive-subtle-hover));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-ghost-hover-BorderColor, var(--pf-t--global--border--color--high-contrast));
+    --_felt-c-button-BorderWidth: var(--_felt-c-button-ghost-hover-BorderWidth, var(--felt-border-width-interactive-hover));
+  }
+  .felt-c-button--ghost:is(:active, .felt-m-clicked) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-ghost-clicked-BackgroundColor, var(--felt-color-fill-interactive-subtle-pressed));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-ghost-clicked-BorderColor, var(--pf-t--global--border--color--high-contrast));
+    --_felt-c-button-BorderWidth: var(--_felt-c-button-ghost-clicked-BorderWidth, var(--felt-border-width-interactive-pressed));
+    --_felt-c-button-Color: var(--_felt-c-button-ghost-clicked-Color, var(--felt-color-text-primary));
+  }
+  .felt-c-button--stateful {
+    --_felt-c-button-BorderRadius: var(--_felt-c-button-stateful-BorderRadius, var(--felt-border-radius-interactive-action));
+    --_felt-c-button-PaddingInlineEnd: var(--_felt-c-button-stateful-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
+    --_felt-c-button-PaddingInlineStart: var(--_felt-c-button-stateful-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
+    --_felt-c-button-small-PaddingInlineEnd: var(--_felt-c-button-stateful-small-PaddingInlineEnd, var(--felt-space-interactive-horizontal-subtle));
+    --_felt-c-button-small-PaddingInlineStart: var(--_felt-c-button-stateful-small-PaddingInlineStart, var(--felt-space-interactive-horizontal-subtle));
+  }
+  .felt-c-button--attention {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-attention-BackgroundColor, var(--felt-color-fill-status-danger-default));
+    --_felt-c-button-Color: var(--_felt-c-button-attention-Color, var(--felt-color-text-status-on-danger));
+    --_felt-c-button_icon-Color: var(--_felt-c-button_icon-attention-Color, var(--felt-color-icon-status-on-danger));
+  }
+  .felt-c-button--attention:is(:hover, :focus-visible) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-attention-hover-BackgroundColor, var(--felt-color-fill-status-danger-hover));
+    --_felt-c-button-Color: var(--_felt-c-button-attention-hover-Color, var(--felt-color-text-status-on-danger));
+    --_felt-c-button_icon-hover-Color: var(--_felt-c-button_icon-attention-hover-Color, var(--felt-color-icon-status-on-danger));
+  }
+  .felt-c-button--attention:is(:active, .felt-m-clicked) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-attention-clicked-BackgroundColor, var(--felt-color-fill-status-danger-pressed));
+    --_felt-c-button-Color: var(--_felt-c-button-attention-clicked-Color, var(--felt-color-text-status-on-danger));
+    --_felt-c-button_icon-clicked-Color: var(--_felt-c-button_icon-attention-clicked-Color, var(--felt-color-icon-status-on-danger));
+  }
+  .felt-c-button--warning {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-warning-BackgroundColor, var(--felt-color-fill-status-warning-default));
+    --_felt-c-button-Color: var(--_felt-c-button-warning-Color, var(--felt-color-text-status-on-warning));
+    --_felt-c-button_icon-Color: var(--_felt-c-button_icon-warning-Color, var(--felt-color-icon-status-on-warning));
+  }
+  .felt-c-button--warning:is(:hover, :focus-visible) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-warning-hover-BackgroundColor, var(--felt-color-fill-status-warning-hover));
+    --_felt-c-button-Color: var(--_felt-c-button-warning-hover-Color, var(--felt-color-text-status-on-warning));
+    --_felt-c-button_icon-hover-Color: var(--_felt-c-button_icon-warning-hover-Color, var(--felt-color-icon-status-on-warning));
+  }
+  .felt-c-button--warning:is(:active, .felt-m-clicked) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-warning-clicked-BackgroundColor, var(--felt-color-fill-status-warning-pressed));
+    --_felt-c-button-Color: var(--_felt-c-button-warning-clicked-Color, var(--felt-color-text-status-on-warning));
+    --_felt-c-button_icon-clicked-Color: var(--_felt-c-button_icon-warning-clicked-Color, var(--felt-color-icon-status-on-warning));
+  }
+  .felt-c-button--danger {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-danger-BackgroundColor, var(--felt-color-fill-status-danger-default));
+    --_felt-c-button-Color: var(--_felt-c-button-danger-Color, var(--felt-color-text-status-on-danger));
+    --_felt-c-button_icon-Color: var(--_felt-c-button_icon-danger-Color, var(--felt-color-icon-status-on-danger));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-danger-BorderColor, transparent);
+  }
+  .felt-c-button--danger:is(:hover, :focus-visible) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-danger-hover-BackgroundColor, var(--felt-color-fill-status-danger-hover));
+    --_felt-c-button-Color: var(--_felt-c-button-danger-hover-Color, var(--felt-color-text-status-on-danger));
+    --_felt-c-button_icon-hover-Color: var(--_felt-c-button_icon-danger-hover-Color, var(--felt-color-icon-status-on-danger));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-danger-hover-BorderColor, var(--felt-color-border-status-danger-hover));
+  }
+  .felt-c-button--danger:is(:active, .felt-m-clicked) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-danger-clicked-BackgroundColor, var(--felt-color-fill-status-danger-pressed));
+    --_felt-c-button-Color: var(--_felt-c-button-danger-clicked-Color, var(--felt-color-text-status-on-danger));
+    --_felt-c-button_icon-clicked-Color: var(--_felt-c-button_icon-danger-clicked-Color, var(--felt-color-icon-status-on-danger));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-danger-clicked-BorderColor, transparent);
+  }
+  .felt-m-read {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-read-BackgroundColor, var(--felt-color-fill-interactive-control-default));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-read-BorderColor, var(--felt-color-border-interactive-control-default));
+  }
+  .felt-m-read:is(:hover, :focus-visible) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-read-hover-BackgroundColor, var(--felt-color-fill-interactive-control-default));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-read-hover-BorderColor, var(--felt-color-border-interactive-subtle-hover));
+  }
+  .felt-m-read:is(:active, .felt-m-clicked) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-read-clicked-BackgroundColor, var(--felt-color-fill-interactive-control-default));
+    --_felt-c-button-BorderColor: var(--_felt-c-button-read-clicked-BorderColor, var(--felt-color-border-interactive-subtle-pressed));
+  }
+  .felt-m-unread {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-unread-BackgroundColor, var(--felt-color-fill-interactive-default));
+    --_felt-c-button-Color: var(--_felt-c-button-unread-Color, var(--felt-color-text-on-interactive));
+    --_felt-c-button_icon-Color: var(--_felt-c-button_icon-unread-Color, var(--felt-color-icon-on-interactive));
+  }
+  .felt-m-unread:is(:hover, :focus-visible) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-unread-hover-BackgroundColor, var(--felt-color-fill-interactive-hover));
+    --_felt-c-button-Color: var(--_felt-c-button-unread-hover-Color, var(--felt-color-text-on-interactive));
+    --_felt-c-button_icon-hover-Color: var(--_felt-c-button_icon-unread-hover-Color, var(--felt-color-icon-on-interactive));
+  }
+  .felt-m-unread:is(:active, .felt-m-clicked) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-unread-clicked-BackgroundColor, var(--felt-color-fill-interactive-pressed));
+    --_felt-c-button-Color: var(--_felt-c-button-unread-clicked-Color, var(--felt-color-text-on-interactive));
+    --_felt-c-button_icon-clicked-Color: var(--_felt-c-button_icon-unread-clicked-Color, var(--felt-color-icon-on-interactive));
+  }
+}
+@layer button.sizing {
+  .felt-c-button--no-padding {
+    --_felt-c-button-ClickBackground: none;
+    --_felt-c-button-PaddingBlockEnd: var(--_felt-c-button-no-padding-PaddingBlockEnd, 0);
+    --_felt-c-button-PaddingBlockStart: var(--_felt-c-button-no-padding-PaddingBlockStart, 0);
+    --_felt-c-button-PaddingInlineEnd: var(--_felt-c-button-no-padding-PaddingInlineEnd, 0);
+    --_felt-c-button-PaddingInlineStart: var(--_felt-c-button-no-padding-PaddingInlineStart, 0);
+    --_felt-c-button-after-BorderOffset: calc(0.125rem * -1);
+    --_felt-c-button-small-PaddingInlineEnd: var(--_felt-c-button-no-padding-small-PaddingInlineEnd, var(--felt-space-xs));
+    --_felt-c-button-small-PaddingInlineStart: var(--_felt-c-button-no-padding-small-PaddingInlineStart, var(--felt-space-xs));
+    --_felt-c-button-BackgroundColor: transparent;
+    --_felt-c-button_icon-Color: var(--felt-color-icon-interactive-subtle-default);
+  }
+  .felt-c-button--no-padding:is(:hover, :focus-visible) {
+    --_felt-c-button_icon-hover-Color: var(--felt-color-icon-primary);
+  }
+  .felt-c-button--small {
+    --_felt-c-button-PaddingBlockEnd: var(--_felt-c-button-small-PaddingBlockEnd, var(--felt-space-xs));
+    --_felt-c-button-PaddingBlockStart: var(--_felt-c-button-small-PaddingBlockStart, var(--felt-space-xs));
+    --_felt-c-button-PaddingInlineEnd: var(--_felt-c-button-small-PaddingInlineEnd, var(--felt-space-md));
+    --_felt-c-button-PaddingInlineStart: var(--_felt-c-button-small-PaddingInlineStart, var(--felt-space-md));
+  }
+  .felt-c-button--large {
+    --_felt-c-button-PaddingBlockEnd: var(--_felt-c-button-large-PaddingBlockEnd, var(--felt-space-md));
+    --_felt-c-button-PaddingBlockStart: var(--_felt-c-button-large-PaddingBlockStart, var(--felt-space-md));
+    --_felt-c-button-PaddingInlineEnd: var(--_felt-c-button-large-PaddingInlineEnd, var(--felt-space-xl));
+    --_felt-c-button-PaddingInlineStart: var(--_felt-c-button-large-PaddingInlineStart, var(--felt-space-xl));
+  }
+  .felt-c-button--inline {
+    --_felt-c-button-ClickBackground: none;
+    --_felt-c-button-Display: var(--_felt-c-button-inline-Display, inline-flex);
+    --_felt-c-button-FontSize: var(--_felt-c-button-inline-FontSize, initial);
+    --_felt-c-button-FontWeight: var(--_felt-c-button-inline-FontWeight, initial);
+    --_felt-c-button-JustifyContent: var(--_felt-c-button-inline-JustifyContent, flex-start);
+    --_felt-c-button-LineHeight: var(--_felt-c-button-inline-LineHeight, initial);
+    --_felt-c-button-TransitionDuration: var(--felt-motion-duration-fade-default);
+    --_felt-c-button-TransitionProperty: color, text-underline-offset;
+    --_felt-c-button-TransitionTimingFunction: var(--felt-motion-easing-accelerate), var(--felt-motion-easing-default);
+    --_felt-c-button_progress-InsetInlineStart: var(--_felt-c-button_progress-inline-InsetInlineStart, var(--felt-density-space-xs, var(--felt-space-xs)));
+    --_felt-c-button-PaddingBlockEnd: 0;
+    --_felt-c-button-PaddingBlockStart: 0;
+    --_felt-c-button-PaddingInlineEnd: 0;
+    --_felt-c-button-PaddingInlineStart: 0;
+    --_felt-c-button-inline-progress-PaddingInlineEnd: 0;
+    --_felt-c-button-inline-progress-PaddingInlineStart: 0;
+    --_felt-c-button-in-progress-PaddingInlineStart: var(--_felt-c-button-inline-in-progress-PaddingInlineStart, calc(var(--_felt-c-button_progress-inline-InsetInlineStart, var(--felt-density-space-xs, var(--felt-space-xs))) + 1rem + var(--felt-density-space-sm, var(--felt-space-sm))));
+    --_felt-c-button-BackgroundColor: transparent;
+    --_felt-c-button-BorderWidth: 0;
+    --_felt-c-button-Color: var(--felt-color-text-interactive-default);
+    --_felt-c-button-TextDecorationColor: var(--felt-color-text-decoration-default);
+    --_felt-c-button-TextDecorationLine: var(--_felt-c-button-inline-TextDecorationLine, var(--felt-text-decoration-link-line));
+    --_felt-c-button-TextDecorationStyle: var(--_felt-c-button-inline-TextDecorationStyle, var(--felt-text-decoration-link-style));
+    --_felt-c-button-TextUnderlineOffset: var(--felt-density-text-decoration-link-offset, var(--felt-text-decoration-link-offset));
+    --_felt-c-button-hover-TextUnderlineOffset: var(--_felt-c-button-inline-hover-TextUnderlineOffset, calc(var(--felt-density-space-xs, var(--felt-space-xs)) + 1px));
+    --_felt-c-button-clicked-TextUnderlineOffset: var(--_felt-c-button-inline-clicked-TextUnderlineOffset, var(--_felt-c-button-hover-TextUnderlineOffset));
+    --_felt-c-button_icon-Color: var(--felt-color-icon-interactive-default);
+  }
+  span.felt-c-button.felt-c-button--inline {
+    --_felt-c-button-inline-Display: inline;
+    --_felt-c-button_icon-end-MarginInlineStart: var(--felt-density-space-gap-text-to-element, var(--felt-space-gap-text-to-element));
+    --_felt-c-button_icon-start-MarginInlineEnd: var(--felt-density-space-gap-text-to-element, var(--felt-space-gap-text-to-element));
+  }
+  .felt-c-button--inline:is(:hover, :focus-visible) {
+    --_felt-c-button-Color: var(--_felt-c-button-inline-hover-Color, var(--felt-color-text-interactive-hover));
+    --_felt-c-button-TextDecorationColor: var(--_felt-c-button-inline-hover-TextDecorationColor, var(--felt-color-text-decoration-hover));
+    --_felt-c-button-TextDecorationLine: var(--_felt-c-button-inline-hover-TextDecorationLine, var(--felt-text-decoration-link-line));
+    --_felt-c-button-TextDecorationStyle: var(--_felt-c-button-inline-hover-TextDecorationStyle, var(--felt-text-decoration-link-style));
+    --_felt-c-button_icon-hover-Color: var(--_felt-c-button_icon-inline-hover-Color, var(--felt-color-icon-interactive-hover));
+  }
+  .felt-c-button--inline:is(:active, .felt-m-clicked) {
+    --_felt-c-button-Color: var(--_felt-c-button-inline-clicked-Color, var(--felt-color-text-interactive-pressed));
+    --_felt-c-button-TextDecorationColor: var(--_felt-c-button-inline-clicked-TextDecorationColor, var(--felt-color-text-interactive-pressed));
+    --_felt-c-button-TextDecorationLine: var(--_felt-c-button-inline-clicked-TextDecorationLine, var(--felt-text-decoration-link-line));
+    --_felt-c-button-TextDecorationStyle: var(--_felt-c-button-inline-clicked-TextDecorationStyle, var(--felt-text-decoration-link-style));
+    --_felt-c-button_icon-clicked-Color: var(--_felt-c-button_icon-inline-clicked-Color, var(--felt-color-icon-interactive-pressed));
+  }
+  .felt-c-button--block {
+    --_felt-c-button-Display: var(--_felt-c-button-block-Display, flex);
+    --_felt-c-button_progress-InsetBlockStart: 0;
+    --_felt-c-button_progress-InsetInlineStart: 0;
+    --_felt-c-button_progress-Position: relative;
+    --_felt-c-button_progress-TranslateY: 0;
+  }
+}
+@layer button.context {
+  .felt-c-button--progress {
+    --_felt-c-button-PaddingInlineEnd: var(--_felt-c-button-inline-progress-PaddingInlineEnd, calc(var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)) + var(--_felt-c-button_progress-Width) / 2));
+    --_felt-c-button-PaddingInlineStart: var(--_felt-c-button-inline-progress-PaddingInlineStart, calc(var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)) + var(--_felt-c-button_progress-Width) / 2));
+  }
+  .felt-c-button--settings {
+    --_felt-c-button_icon-TransitionDuration: var(--_felt-c-button_icon-settings-TransitionDuration, var(--felt-motion-duration-md));
+    --_felt-c-button_icon-TransitionProperty: rotate;
+    --_felt-c-button_icon-TransitionTimingFunction: var(--_felt-c-button_icon-settings-TransitionTimingFunction, var(--felt-motion-easing-accelerate));
+  }
+  .felt-c-button--settings:is(:hover, :focus-visible) {
+    --_felt-c-button_icon-Rotate: var(--_felt-c-button_icon-settings-hover-Rotate, 60deg);
+    --_felt-c-button_icon-TransitionDuration: var(--_felt-c-button_icon-settings-hover-TransitionDuration, var(--felt-motion-duration-md));
+    --_felt-c-button_icon-TransitionTimingFunction: var(--_felt-c-button_icon-settings-hover-TransitionTimingFunction, var(--felt-motion-easing-decelerate));
+  }
+  .felt-c-button--hamburger {
+    --_felt-c-button_icon-TransitionDelay: var(--_felt-c-button_hamburger-TransitionDuration);
+    --_felt-c-button_icon-TransitionDuration: 0s;
+    --_felt-c-button_icon-TransitionProperty: scale;
+  }
+  :where(.pf-v6-m-dir-rtl, [dir=rtl]) .felt-c-button--hamburger {
+    --_felt-c-button_icon-hamburger-collapse-ScaleX: -1;
+    --_felt-c-button_icon-hamburger-expand-ScaleX: 1;
+  }
+  .felt-c-button:has(.felt-c-button__icon:only-child) {
+    --_felt-c-button-PaddingInlineEnd: 0;
+    --_felt-c-button-PaddingInlineStart: 0;
+  }
+  .felt-m-in-progress {
+    --_felt-c-button-PaddingInlineEnd: var(--_felt-c-button-in-progress-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
+    --_felt-c-button-PaddingInlineStart: var(--_felt-c-button-in-progress-PaddingInlineStart, calc(var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)) + var(--_felt-c-button_progress-Width)));
+  }
+  .felt-m-in-progress:not(:has(.felt-c-button__text)) {
+    --_felt-c-button-PaddingInlineEnd: 0;
+    --_felt-c-button-PaddingInlineStart: 0;
+  }
+  .felt-m-favorited {
+    --_felt-c-button_icon-favorite-Opacity: 0;
+    --_felt-c-button_icon-favorited-Opacity: 1;
+    --_felt-c-button_icon-Color: var(--_felt-c-button_icon-favorited-Color, var(--felt-color-icon-favorite-default));
+  }
+  .felt-m-favorited:is(:hover, :focus-visible) {
+    --_felt-c-button_icon-hover-Color: var(--_felt-c-button_icon-favorited-hover-Color, var(--felt-color-icon-favorite-hover));
+  }
+  .felt-m-expand {
+    --_felt-c-button_hamburger-arrow-Path: var(--_felt-c-button_hamburger-arrow-collapse-Path);
+    --_felt-c-button_hamburger-bottom-Path: var(--_felt-c-button_hamburger-bottom-collapse-Path);
+    --_felt-c-button_hamburger-top-Path: var(--_felt-c-button_hamburger-top-collapse-Path);
+    --_felt-c-button_icon-TransitionDelay: var(--felt-motion-delay-none);
+    --_felt-c-button_icon-ScaleX: var(--_felt-c-button_icon-hamburger-expand-ScaleX, -1);
+  }
+  .felt-m-collapse {
+    --_felt-c-button_hamburger-arrow-Path: var(--_felt-c-button_hamburger-arrow-collapse-Path);
+    --_felt-c-button_hamburger-bottom-Path: var(--_felt-c-button_hamburger-bottom-collapse-Path);
+    --_felt-c-button_hamburger-top-Path: var(--_felt-c-button_hamburger-top-collapse-Path);
+    --_felt-c-button_icon-TransitionDelay: var(--felt-motion-delay-none);
+    --_felt-c-button_icon-ScaleX: var(--_felt-c-button_icon-hamburger-collapse-ScaleX, 1);
+  }
+}
+@layer button.disabled {
+  .felt-c-button:is(:disabled, .felt-m-disabled, .felt-m-aria-disabled) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-disabled-BackgroundColor, var(--felt-color-fill-disabled));
+    --_felt-c-button-BorderColor: transparent;
+    --_felt-c-button-Color: var(--_felt-c-button-disabled-Color, var(--felt-color-text-on-disabled));
+    --_felt-c-button-TextDecorationColor: currentcolor;
+    --_felt-c-button_icon-disabled-Color: var(--felt-color-icon-on-disabled);
+  }
+  .felt-c-button--ghost:is(:disabled, .felt-m-disabled, .felt-m-aria-disabled) {
+    --_felt-c-button-BackgroundColor: var(--_felt-c-button-ghost-disabled-BackgroundColor, transparent);
+    --_felt-c-button-Color: var(--_felt-c-button-ghost-disabled-Color, var(--felt-color-text-disabled));
+    --_felt-c-button_icon-disabled-Color: var(--_felt-c-button_icon-ghost-disabled-Color, var(--felt-color-icon-disabled));
+  }
+  .felt-c-button--inline:is(:disabled, .felt-m-disabled, .felt-m-aria-disabled) {
+    --_felt-c-button-BackgroundColor: transparent;
+    --_felt-c-button-Color: var(--_felt-c-button-inline-disabled-Color, var(--felt-color-text-disabled));
+    --_felt-c-button_icon-disabled-Color: var(--_felt-c-button_icon-inline-disabled-Color, var(--felt-color-icon-disabled));
+  }
+  .felt-m-aria-disabled {
+    --_felt-c-button-inline-hover-TextDecorationLine: var(--_felt-c-button-inline-TextDecorationLine, var(--felt-text-decoration-link-line));
+    --_felt-c-button-inline-hover-TextDecorationStyle: var(--_felt-c-button-inline-TextDecorationStyle, var(--felt-text-decoration-link-style));
+  }
+}
+.felt-c-button {
+  position: relative;
+  display: var(--_felt-c-button-Display);
+  gap: var(--_felt-c-button-Gap, var(--felt-density-space-gap-text-to-element, var(--felt-space-gap-text-to-element)));
+  align-items: var(--_felt-c-button-AlignItems, baseline);
+  justify-content: var(--_felt-c-button-JustifyContent, center);
+  min-width: var(--_felt-c-button-MinWidth, revert);
+  padding-block-start: var(--_felt-c-button-PaddingBlockStart, var(--felt-density-space-interactive-vertical, var(--felt-space-interactive-vertical)));
+  padding-block-end: var(--_felt-c-button-PaddingBlockEnd, var(--felt-density-space-interactive-vertical, var(--felt-space-interactive-vertical)));
+  padding-inline-start: var(--_felt-c-button-PaddingInlineStart, var(--felt-density-space-interactive-horizontal-action, var(--felt-space-interactive-horizontal-action)));
+  padding-inline-end: var(--_felt-c-button-PaddingInlineEnd, var(--felt-density-space-interactive-horizontal-action, var(--felt-space-interactive-horizontal-action)));
+  font-size: var(--_felt-c-button-FontSize);
+  font-weight: var(--_felt-c-button-FontWeight);
+  line-height: var(--_felt-c-button-LineHeight, var(--felt-font-line-height-body));
+  color: var(--_felt-c-button-Color);
   text-align: center;
-  text-decoration: none;
-  transition:
-    background-color var(--felt-motion-duration-fade-short) var(--felt-motion-easing-default),
-    border-color var(--felt-motion-duration-fade-short) var(--felt-motion-easing-default),
-    color var(--felt-motion-duration-fade-short) var(--felt-motion-easing-default);
-  user-select: none;
-}
-
-/* Primary */
-.pf-v6-c-felt-button.pf-m-primary {
-  --pf-v6-c-felt-button--BackgroundColor: var(--felt-color-fill-interactive-brand-default);
-  /* Filled brand actions do not use a border; keep it transparent so widths stay consistent. */
-  --pf-v6-c-felt-button--BorderColor: transparent;
-  --pf-v6-c-felt-button--Color: var(--felt-color-text-on-brand);
-  --pf-v6-c-felt-button--hover--BackgroundColor: var(--felt-color-fill-interactive-brand-hover);
-  --pf-v6-c-felt-button--hover--BorderColor: transparent;
-  --pf-v6-c-felt-button--hover--Color: var(--felt-color-text-on-brand);
-  --pf-v6-c-felt-button--active--BackgroundColor: var(--felt-color-fill-interactive-brand-pressed);
-  --pf-v6-c-felt-button--active--BorderColor: transparent;
-  --pf-v6-c-felt-button--active--Color: var(--felt-color-text-on-brand);
-}
-
-/* Secondary: primary interaction outlined (not the subtle/ghost family) */
-.pf-v6-c-felt-button.pf-m-secondary {
-  --pf-v6-c-felt-button--BackgroundColor: transparent;
-  --pf-v6-c-felt-button--BorderColor: var(--felt-color-border-interactive-default);
-  --pf-v6-c-felt-button--Color: var(--felt-color-text-interactive-default);
-  --pf-v6-c-felt-button--hover--BackgroundColor: transparent;
-  --pf-v6-c-felt-button--hover--BorderColor: var(--felt-color-border-interactive-hover);
-  --pf-v6-c-felt-button--hover--Color: var(--felt-color-text-interactive-hover);
-  --pf-v6-c-felt-button--active--BackgroundColor: transparent;
-  --pf-v6-c-felt-button--active--BorderColor: var(--felt-color-border-interactive-pressed);
-  --pf-v6-c-felt-button--active--Color: var(--felt-color-text-interactive-pressed);
-}
-
-/* Tertiary: text-only action */
-.pf-v6-c-felt-button.pf-m-tertiary {
-  --pf-v6-c-felt-button--BackgroundColor: transparent;
-  --pf-v6-c-felt-button--BorderColor: transparent;
-  --pf-v6-c-felt-button--Color: var(--felt-color-text-interactive-default);
-  --pf-v6-c-felt-button--hover--BackgroundColor: var(--felt-color-fill-interactive-subtle-hover);
-  --pf-v6-c-felt-button--hover--BorderColor: transparent;
-  --pf-v6-c-felt-button--hover--Color: var(--felt-color-text-interactive-hover);
-  --pf-v6-c-felt-button--active--BackgroundColor: var(--felt-color-fill-interactive-subtle-pressed);
-  --pf-v6-c-felt-button--active--BorderColor: transparent;
-  --pf-v6-c-felt-button--active--Color: var(--felt-color-text-interactive-pressed);
-}
-
-/* Danger: destructive action */
-.pf-v6-c-felt-button.pf-m-danger {
-  --pf-v6-c-felt-button--BackgroundColor: var(--felt-color-fill-status-danger-default);
-  --pf-v6-c-felt-button--BorderColor: var(--felt-color-border-status-danger-default);
-  --pf-v6-c-felt-button--Color: var(--felt-color-text-on-interactive);
-  /* TODO(Felt): add danger fill hover/pressed tokens when they exist */
-  --pf-v6-c-felt-button--hover--BackgroundColor: var(--felt-color-fill-status-danger-default);
-  --pf-v6-c-felt-button--hover--BorderColor: var(--felt-color-border-status-danger-default);
-  --pf-v6-c-felt-button--hover--Color: var(--felt-color-text-on-interactive);
-  --pf-v6-c-felt-button--active--BackgroundColor: var(--felt-color-fill-status-danger-default);
-  --pf-v6-c-felt-button--active--BorderColor: var(--felt-color-border-status-danger-default);
-  --pf-v6-c-felt-button--active--Color: var(--felt-color-text-on-interactive);
-}
-
-.pf-v6-c-felt-button:hover:not(:disabled) {
-  background-color: var(--pf-v6-c-felt-button--hover--BackgroundColor);
-  border-color: var(--pf-v6-c-felt-button--hover--BorderColor);
-  color: var(--pf-v6-c-felt-button--hover--Color);
-}
-
-.pf-v6-c-felt-button:active:not(:disabled) {
-  background-color: var(--pf-v6-c-felt-button--active--BackgroundColor);
-  border-color: var(--pf-v6-c-felt-button--active--BorderColor);
-  color: var(--pf-v6-c-felt-button--active--Color);
-}
-
-.pf-v6-c-felt-button:focus-visible {
-  outline-color: var(--felt-color-border-interactive-focus-ring);
-  outline-offset: var(--felt-space-focus-ring-offset);
-  outline-style: solid;
-  outline-width: var(--felt-border-width-interactive-focus-ring);
-}
-
-/* Sizes
- * The token set defines a single horizontal action padding; sizes change the
- * type scale only so padding keeps following density.
- */
-.pf-v6-c-felt-button.pf-m-sm {
-  font-size: var(--felt-font-size-body-sm);
-}
-
-.pf-v6-c-felt-button.pf-m-md {
-  font-size: var(--felt-font-size-body-md);
-}
-
-.pf-v6-c-felt-button.pf-m-lg {
-  font-size: var(--felt-font-size-body-lg);
-}
-
-/* Block */
-.pf-v6-c-felt-button.pf-m-block {
-  display: flex;
-  inline-size: 100%;
-}
-
-/* Content */
-.pf-v6-c-felt-button__icon {
-  display: inline-flex;
-  flex-shrink: 0;
-}
-
-.pf-v6-c-felt-button__icon > * {
-  block-size: 1em;
-  inline-size: 1em;
-}
-
-.pf-v6-c-felt-button__text {
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+  text-decoration-line: var(--_felt-c-button-TextDecorationLine);
+  text-decoration-style: var(--_felt-c-button-TextDecorationStyle);
+  text-decoration-color: var(--_felt-c-button-TextDecorationColor);
+  text-underline-offset: var(--_felt-c-button-TextUnderlineOffset);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  background: var(--_felt-c-button-BackgroundColor) var(--_felt-c-button-ClickBackground);
+  border: 0;
+  border-start-start-radius: var(--_felt-c-button-BorderStartStartRadius, var(--_felt-c-button-BorderRadius));
+  border-start-end-radius: var(--_felt-c-button-BorderStartEndRadius, var(--_felt-c-button-BorderRadius));
+  border-end-start-radius: var(--_felt-c-button-BorderEndStartRadius, var(--_felt-c-button-BorderRadius));
+  border-end-end-radius: var(--_felt-c-button-BorderEndEndRadius, var(--_felt-c-button-BorderRadius));
+  scale: var(--_felt-c-button-ScaleX) var(--_felt-c-button-ScaleY);
+  transition-delay: var(--_felt-c-button-TransitionDelay, 0s);
+  transition-timing-function: var(--_felt-c-button-TransitionTimingFunction, var(--felt-motion-easing-accelerate));
+  transition-duration: var(--_felt-c-button-TransitionDuration, var(--felt-motion-duration-fade-default));
+  transition-property: var(--_felt-c-button-TransitionProperty);
+}
+.felt-c-button::after {
+  position: absolute;
+  inset: var(--_felt-c-button-after-BorderOffset, 0);
+  pointer-events: none;
+  content: "";
+  border: var(--_felt-c-button-BorderWidth) solid;
+  border-color: var(--_felt-c-button-BorderColor);
+  border-radius: inherit;
+  transition: inherit;
+}
+.felt-c-button:is(:hover, :focus-visible) {
+  color: var(--_felt-c-button-hover-Color, var(--_felt-c-button-Color));
+  text-decoration-line: var(--_felt-c-button-hover-TextDecorationLine, var(--_felt-c-button-TextDecorationLine));
+  text-decoration-style: var(--_felt-c-button-hover-TextDecorationStyle, var(--_felt-c-button-TextDecorationStyle));
+  text-decoration-color: var(--_felt-c-button-hover-TextDecorationColor, var(--_felt-c-button-TextDecorationColor));
+  text-underline-offset: var(--_felt-c-button-hover-TextUnderlineOffset, var(--_felt-c-button-TextUnderlineOffset));
+  outline-offset: var(--felt-space-focus-ring-offset);
+  background: var(--_felt-c-button-hover-BackgroundColor, var(--_felt-c-button-BackgroundColor)) var(--_felt-c-button-ClickBackground);
+  scale: var(--_felt-c-button-hover-ScaleX, var(--_felt-c-button-ScaleX)) var(--_felt-c-button-hover-ScaleY, var(--_felt-c-button-ScaleY));
+}
+.felt-c-button:is(:hover, :focus-visible)::after {
+  border-color: var(--_felt-c-button-hover-BorderColor, var(--_felt-c-button-BorderColor));
+  border-width: var(--_felt-c-button-hover-BorderWidth, var(--_felt-c-button-BorderWidth));
+}
+.felt-c-button:is(:active, .felt-m-clicked) {
+  color: var(--_felt-c-button-clicked-Color, var(--_felt-c-button-Color));
+  text-decoration-line: var(--_felt-c-button-clicked-TextDecorationLine, var(--_felt-c-button-TextDecorationLine));
+  text-decoration-style: var(--_felt-c-button-clicked-TextDecorationStyle, var(--_felt-c-button-TextDecorationStyle));
+  text-decoration-color: var(--_felt-c-button-clicked-TextDecorationColor, var(--_felt-c-button-TextDecorationColor));
+  text-underline-offset: var(--_felt-c-button-clicked-TextUnderlineOffset, var(--_felt-c-button-TextUnderlineOffset));
+  background: var(--_felt-c-button-clicked-BackgroundColor, var(--_felt-c-button-BackgroundColor)) var(--_felt-c-button-ClickBackground);
+}
+.felt-c-button:is(:active, .felt-m-clicked)::after {
+  border-color: var(--_felt-c-button-clicked-BorderColor, var(--_felt-c-button-BorderColor));
+  border-width: var(--_felt-c-button-clicked-BorderWidth, var(--_felt-c-button-BorderWidth));
+}
+.felt-c-button:active {
+  background-size: 100% 100%;
+  transition-duration: 0s;
+}
+.felt-c-button:is(:disabled, .felt-m-disabled, .felt-m-aria-disabled) {
+  color: var(--_felt-c-button-disabled-Color, var(--_felt-c-button-Color));
+  text-decoration-color: var(--_felt-c-button-disabled-TextDecorationColor, var(--_felt-c-button-TextDecorationColor));
+  background: var(--_felt-c-button-disabled-BackgroundColor, var(--_felt-c-button-BackgroundColor)) var(--_felt-c-button-ClickBackground);
+}
+.felt-c-button:is(:disabled, .felt-m-disabled, .felt-m-aria-disabled)::after {
+  border-color: var(--_felt-c-button-disabled-BorderColor, var(--_felt-c-button-BorderColor));
+}
+.felt-c-button:disabled {
+  pointer-events: none;
+}
+.felt-m-disabled {
+  pointer-events: none;
 }
 
-/* Disabled: content sits on fill.disabled, so use the on-disabled pair. */
-.pf-v6-c-felt-button:disabled {
-  background-color: var(--felt-color-fill-disabled);
-  border-color: var(--felt-color-border-disabled);
-  color: var(--felt-color-text-on-disabled);
-  cursor: not-allowed;
+.felt-m-aria-disabled {
+  cursor: default;
 }
 
-.pf-v6-c-felt-button:disabled .pf-v6-c-felt-button__icon {
-  color: var(--felt-color-icon-on-disabled);
+.felt-c-button--no-padding {
+  min-width: var(--_felt-c-button-no-padding-MinWidth, auto);
+}
+.felt-c-button--inline {
+  text-align: start;
+  white-space: normal;
+  outline-offset: 0.125rem;
+}
+.felt-c-button--block {
+  width: var(--_felt-c-button-block-Width, 100%);
+  transition-duration: var(--_felt-c-button-block-progress-TransitionDuration, var(--_felt-c-button-TransitionDuration, var(--felt-motion-duration-fade-default)));
+  transition-property: var(--_felt-c-button-block-progress-TransitionProperty, var(--_felt-c-button-TransitionProperty), padding);
+}
+.felt-c-button--block .felt-c-button__progress {
+  align-self: center;
+}
+.felt-m-in-progress > :not(.felt-c-button__progress) {
+  opacity: var(--_felt-c-button_child-in-progress-Opacity, 1);
+}
+
+.felt-c-button--favorite .felt-c-button__icon {
+  display: grid;
+  transition-timing-function: var(--_felt-c-button_icon-favorite-TransitionTimingFunction, var(--felt-motion-easing-default));
+  transition-duration: var(--_felt-c-button_icon-favorite-TransitionDuration, var(--felt-motion-duration-sm));
+  transition-property: color;
+}
+.felt-m-favorited .felt-c-button__icon {
+  animation-name: felt-c-button-icon-favorited;
+  animation-duration: var(--_felt-c-button_icon-favorited-AnimationDuration, var(--felt-motion-duration-md));
+  animation-timing-function: var(--_felt-c-button_icon-favorited-AnimationTimingFunction, var(--felt-motion-easing-default));
+}
+
+.felt-m-notify .felt-c-button__icon {
+  animation-name: felt-c-button-icon-notify;
+  animation-duration: var(--_felt-c-button_icon-notify-AnimationDuration, var(--felt-motion-duration-3xl));
+  animation-timing-function: var(--_felt-c-button_icon-notify-AnimationTimingFunction, var(--felt-motion-easing-default));
+}
+
+.felt-c-button--hamburger-icon path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: d var(--_felt-c-button_hamburger-TransitionDuration) var(--_felt-c-button_hamburger-TransitionTimingFunction, var(--felt-motion-easing-decelerate));
+}
+.felt-c-button--hamburger-icon--top {
+  d: var(--_felt-c-button_hamburger-top-Path);
+}
+.felt-c-button--hamburger-icon--middle {
+  d: var(--_felt-c-button_hamburger-middle-Path);
+}
+.felt-c-button--hamburger-icon--arrow {
+  d: var(--_felt-c-button_hamburger-arrow-Path);
+}
+.felt-c-button--hamburger-icon--bottom {
+  d: var(--_felt-c-button_hamburger-bottom-Path);
+}
+.felt-c-button--docked {
+  justify-content: var(--_felt-c-button-docked-JustifyContent, flex-start);
+  width: 100%;
+}
+.felt-c-button--docked .felt-c-button__icon {
+  min-width: 1lh;
+}
+.felt-c-button__icon {
+  margin-inline-start: var(--_felt-c-button_icon-MarginInlineStart, 0);
+  margin-inline-end: var(--_felt-c-button_icon-MarginInlineEnd, 0);
+  color: var(--_felt-c-button_icon-Color);
+  rotate: var(--_felt-c-button_icon-Rotate);
+  scale: var(--_felt-c-button_icon-ScaleX) var(--_felt-c-button_icon-ScaleY);
+  transition-delay: var(--_felt-c-button_icon-TransitionDelay, 0s);
+  transition-timing-function: var(--_felt-c-button_icon-TransitionTimingFunction);
+  transition-duration: var(--_felt-c-button_icon-TransitionDuration);
+  transition-property: var(--_felt-c-button_icon-TransitionProperty);
+}
+.felt-c-button__icon-favorite, .felt-c-button__icon-favorited {
+  grid-area: 1/1/1/1;
+  transition-duration: var(--_felt-c-button_icon-favorite-TransitionDuration, var(--felt-motion-duration-sm));
+  transition-property: opacity;
+}
+.felt-c-button__icon-favorite {
+  opacity: var(--_felt-c-button_icon-favorite-Opacity, 1);
+}
+.felt-c-button__icon-favorited {
+  opacity: var(--_felt-c-button_icon-favorited-Opacity, 0);
+}
+.felt-c-button:is(:hover, :focus-visible) .felt-c-button__icon {
+  color: var(--_felt-c-button_icon-hover-Color, var(--felt-color-icon-primary));
+  rotate: var(--_felt-c-button_icon-hover-Rotate, var(--_felt-c-button_icon-Rotate));
+  scale: var(--_felt-c-button_icon-hover-ScaleX, var(--_felt-c-button_icon-ScaleX)) var(--_felt-c-button_icon-hover-ScaleY, var(--_felt-c-button_icon-ScaleY));
+}
+.felt-c-button:is(:active, .felt-m-clicked) .felt-c-button__icon {
+  color: var(--_felt-c-button_icon-clicked-Color, var(--felt-color-icon-primary));
+}
+.felt-c-button:is(:disabled, .felt-m-disabled, .felt-m-aria-disabled) .felt-c-button__icon {
+  color: var(--_felt-c-button_icon-disabled-Color);
+}
+.felt-c-button__progress {
+  position: var(--_felt-c-button_progress-Position, absolute);
+  inset-block-start: var(--_felt-c-button_progress-InsetBlockStart, 50%);
+  inset-inline-start: var(--_felt-c-button_progress-InsetInlineStart, var(--felt-density-space-interactive-horizontal-control, var(--felt-space-interactive-horizontal-control)));
+  line-height: 1;
+  color: var(--_felt-c-button_progress-Color);
+  transform: translate(var(--_felt-c-button_progress-TranslateX, 0), var(--_felt-c-button_progress-TranslateY, -50%));
+}
+.felt-c-button__progress .pf-v6-c-spinner {
+  --pf-v6-c-spinner--Color: currentcolor;
+}
+.felt-c-button__text {
+  text-decoration: inherit;
+}
+.felt-c-button__count {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (min-width: 62rem) {
+  .felt-c-button--docked {
+    --_felt-c-button-docked-JustifyContent: center;
+  }
+  .felt-c-button--docked .felt-c-button__text {
+    display: none;
+  }
+}
+:is(.pf-v6-c-page__dock, .pf-v6-c-compass__dock).pf-m-expanded .felt-c-button--docked {
+  --_felt-c-button-docked-JustifyContent: flex-start;
+  width: 100%;
+}
+
+:is(.pf-v6-c-page__dock, .pf-v6-c-compass__dock).pf-m-expanded .felt-c-button--docked .felt-c-button__text {
+  display: revert;
+}
+
+@keyframes felt-c-button-icon-notify {
+  33% {
+    transform: rotate(30deg);
+  }
+  66% {
+    transform: rotate(-60deg);
+  }
+}
+@keyframes felt-c-button-icon-favorited {
+  50% {
+    scale: 1.5;
+  }
 }

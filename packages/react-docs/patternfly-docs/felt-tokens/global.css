@@ -105,8 +105,15 @@
 
 @layer primitive.duration {
   :root {
+    --felt-duration-0: 0ms;
+    --felt-duration-5: 50ms;
     --felt-duration-10: 100ms;
     --felt-duration-20: 200ms;
+    --felt-duration-30: 300.00001ms;
+    --felt-duration-40: 400.00001ms;
+    --felt-duration-50: 500ms;
+    --felt-duration-60: 600.00002ms;
+    --felt-duration-100: 7000ms;
   }
 }
 
@@ -230,31 +237,62 @@
   }
 }
 
+@layer semantic.motion {
+  :root {
+    --felt-motion-delay-none: var(--felt-duration-0);
+    --felt-motion-delay-short: var(--felt-duration-5);
+    --felt-motion-delay-default: var(--felt-duration-10);
+    --felt-motion-delay-long: var(--felt-duration-100);
+    --felt-motion-duration-xs: var(--felt-duration-5);
+    --felt-motion-duration-sm: var(--felt-duration-10);
+    --felt-motion-duration-md: var(--felt-duration-20);
+    --felt-motion-duration-lg: var(--felt-duration-30);
+    --felt-motion-duration-xl: var(--felt-duration-40);
+    --felt-motion-duration-2xl: var(--felt-duration-50);
+    --felt-motion-duration-3xl: var(--felt-duration-60);
+    --felt-motion-duration-fade-short: var(--felt-motion-duration-sm);
+    --felt-motion-duration-fade-default: var(--felt-motion-duration-md);
+    --felt-motion-duration-fade-long: var(--felt-motion-duration-lg);
+    --felt-motion-duration-icon-short: var(--felt-motion-duration-xs);
+    --felt-motion-duration-icon-default: var(--felt-motion-duration-sm);
+    --felt-motion-duration-icon-long: var(--felt-motion-duration-md);
+    --felt-motion-duration-slide-in-short: var(--felt-motion-duration-lg);
+    --felt-motion-duration-slide-in-default: var(--felt-motion-duration-xl);
+    --felt-motion-duration-slide-in-long: var(--felt-motion-duration-2xl);
+    --felt-motion-duration-slide-out-short: var(--felt-motion-duration-lg);
+    --felt-motion-duration-slide-out-default: var(--felt-motion-duration-xl);
+    --felt-motion-duration-slide-out-long: var(--felt-motion-duration-2xl);
+    --felt-motion-easing-accelerate: var(--felt-easing-10);
+    --felt-motion-easing-decelerate: var(--felt-easing-30);
+    --felt-motion-easing-default: var(--felt-easing-20);
+  }
+}
+
 @layer semantic.border-radius {
   :root {
+    --felt-border-radius-xs: var(--felt-border-radius-10);
+    --felt-border-radius-sm: var(--felt-border-radius-20);
+    --felt-border-radius-md: var(--felt-border-radius-30);
+    --felt-border-radius-lg: var(--felt-border-radius-40);
     --felt-border-radius-interactive-action: var(--felt-border-radius-100);
     --felt-border-radius-interactive-control: var(--felt-border-radius-100);
     --felt-border-radius-interactive-form-element: var(--felt-border-radius-20);
-    --felt-border-radius-lg: var(--felt-border-radius-40);
-    --felt-border-radius-md: var(--felt-border-radius-30);
     --felt-border-radius-pill: var(--felt-border-radius-100);
     --felt-border-radius-sharp: var(--felt-border-radius-0);
-    --felt-border-radius-sm: var(--felt-border-radius-20);
-    --felt-border-radius-xs: var(--felt-border-radius-10);
   }
 }
 
 @layer semantic.border-width {
   :root {
     --felt-border-width-interactive-default: var(--felt-border-width-thin);
-    --felt-border-width-interactive-focus-ring: var(--felt-border-width-thicker);
     --felt-border-width-interactive-hover: var(--felt-border-width-thick);
+    --felt-border-width-interactive-focus-ring: var(--felt-border-width-thicker);
     --felt-border-width-interactive-pressed: var(--felt-border-width-thick);
     --felt-border-width-interactive-selected: var(--felt-border-width-thick);
+    --felt-border-width-thin: var(--felt-border-width-10);
     --felt-border-width-thick: var(--felt-border-width-20);
     --felt-border-width-thicker: var(--felt-border-width-30);
     --felt-border-width-thickest: var(--felt-border-width-40);
-    --felt-border-width-thin: var(--felt-border-width-10);
   }
 }
 
@@ -281,31 +319,36 @@
 
 @layer semantic.font-size {
   :root {
-    --felt-font-size-body-lg: var(--felt-glyph-size-40);
-    --felt-font-size-body-md: var(--felt-glyph-size-30);
     --felt-font-size-body-sm: var(--felt-glyph-size-20);
-    --felt-font-size-heading-lg: var(--felt-glyph-size-60);
-    --felt-font-size-heading-md: var(--felt-glyph-size-50);
-    --felt-font-size-heading-sm: var(--felt-glyph-size-40);
-    --felt-font-size-heading-xl: var(--felt-glyph-size-70);
+    --felt-font-size-body-md: var(--felt-glyph-size-30);
+    --felt-font-size-body-lg: var(--felt-glyph-size-40);
     --felt-font-size-heading-xs: var(--felt-glyph-size-30);
+    --felt-font-size-heading-sm: var(--felt-glyph-size-40);
+    --felt-font-size-heading-md: var(--felt-glyph-size-50);
+    --felt-font-size-heading-lg: var(--felt-glyph-size-60);
+    --felt-font-size-heading-xl: var(--felt-glyph-size-70);
   }
 }
 
 @layer semantic.font-weight {
   :root {
-    --felt-font-weight-body-bold: var(--felt-font-weight-30);
     --felt-font-weight-body-default: var(--felt-font-weight-10);
     --felt-font-weight-body-medium: var(--felt-font-weight-20);
-    --felt-font-weight-heading-bold: var(--felt-font-weight-50);
+    --felt-font-weight-body-bold: var(--felt-font-weight-30);
     --felt-font-weight-heading-default: var(--felt-font-weight-30);
+    --felt-font-weight-heading-bold: var(--felt-font-weight-50);
   }
 }
 
 @layer semantic.icon-size {
   :root {
-    --felt-icon-size-2xl: var(--felt-glyph-size-60);
     --felt-icon-size-2xs: var(--felt-glyph-size-5);
+    --felt-icon-size-xs: var(--felt-glyph-size-10);
+    --felt-icon-size-sm: var(--felt-glyph-size-20);
+    --felt-icon-size-md: var(--felt-glyph-size-30);
+    --felt-icon-size-lg: var(--felt-glyph-size-40);
+    --felt-icon-size-xl: var(--felt-glyph-size-50);
+    --felt-icon-size-2xl: var(--felt-glyph-size-60);
     --felt-icon-size-3xl: var(--felt-glyph-size-70);
     --felt-icon-size-4xl: var(--felt-glyph-size-80);
     --felt-icon-size-5xl: var(--felt-glyph-size-90);
@@ -313,85 +356,49 @@
     --felt-icon-size-7xl: var(--felt-glyph-size-110);
     --felt-icon-size-8xl: var(--felt-glyph-size-120);
     --felt-icon-size-9xl: var(--felt-glyph-size-130);
-    --felt-icon-size-lg: var(--felt-glyph-size-40);
-    --felt-icon-size-md: var(--felt-glyph-size-30);
-    --felt-icon-size-sm: var(--felt-glyph-size-20);
-    --felt-icon-size-xl: var(--felt-glyph-size-50);
-    --felt-icon-size-xs: var(--felt-glyph-size-10);
   }
 }
 
 @layer semantic.layout-z-index {
   :root {
-    --felt-layout-z-index-md: var(--felt-layout-z-index-20);
     --felt-layout-z-index-sm: var(--felt-layout-z-index-10);
+    --felt-layout-z-index-md: var(--felt-layout-z-index-20);
   }
 }
 
-@layer semantic.space-fixed {
+@layer semantic.space {
   :root {
-    --felt-space-fixed-lg: var(--felt-space-50);
-    --felt-space-fixed-md: var(--felt-space-40);
-    --felt-space-fixed-sm: var(--felt-space-30);
-    --felt-space-fixed-xl: var(--felt-space-60);
-    --felt-space-fixed-xs: var(--felt-space-20);
-    --felt-space-fixed-xxl: var(--felt-space-70);
-    --felt-space-fixed-xxs: var(--felt-space-10);
-  }
-}
-
-@layer semantic.space-fluid {
-  :root {
-    --felt-space-fluid-lg: var(--felt-space-50);
-    --felt-space-fluid-md: var(--felt-space-40);
-    --felt-space-fluid-sm: var(--felt-space-30);
-    --felt-space-fluid-xl: var(--felt-space-60);
-    --felt-space-fluid-xs: var(--felt-space-20);
-    --felt-space-fluid-xxl: var(--felt-space-70);
-    --felt-space-fluid-xxs: var(--felt-space-15);
-  }
-}
-
-@layer semantic.space-focus-ring {
-  :root {
+    --felt-space-xxs: var(--felt-space-15);
+    --felt-space-xs: var(--felt-space-20);
+    --felt-space-sm: var(--felt-space-30);
+    --felt-space-md: var(--felt-space-40);
+    --felt-space-lg: var(--felt-space-50);
+    --felt-space-xl: var(--felt-space-60);
+    --felt-space-xxl: var(--felt-space-70);
+    --felt-space-3xl: var(--felt-space-80);
+    --felt-space-4xl: var(--felt-space-90);
     --felt-space-focus-ring-inset: var(--felt-space-15);
     --felt-space-focus-ring-offset: var(--felt-space-15);
-  }
-}
-
-@layer semantic.space-gap {
-  :root {
+    --felt-space-gap-control-to-control: var(--felt-space-20);
+    --felt-space-gap-group-horizontal: var(--felt-space-40);
+    --felt-space-gap-group-vertical: var(--felt-space-30);
+    --felt-space-gap-group-to-group-horizontal: var(--felt-space-70);
+    --felt-space-gap-group-to-group-vertical: var(--felt-space-50);
     --felt-space-gap-interactive-to-interactive: var(--felt-space-40);
+    --felt-space-gap-interactive-to-interactive-subtle: var(--felt-space-20);
     --felt-space-gap-text-to-element: var(--felt-space-25);
-  }
-}
-
-@layer semantic.space-interactive {
-  :root {
-    --felt-space-interactive-horizontal-action: var(--felt-space-fluid-lg);
-    --felt-space-interactive-horizontal-control: var(--felt-space-fluid-md);
-    --felt-space-interactive-horizontal-subtle: var(--felt-space-fluid-sm);
-    --felt-space-interactive-vertical: var(--felt-space-fluid-sm);
+    --felt-space-interactive-horizontal-action: var(--felt-space-lg);
+    --felt-space-interactive-horizontal-control: var(--felt-space-md);
+    --felt-space-interactive-horizontal-subtle: var(--felt-space-sm);
+    --felt-space-interactive-vertical: var(--felt-space-sm);
   }
 }
 
 @layer semantic.text-decoration-link {
   :root {
     --felt-text-decoration-link-line: underline;
-    --felt-text-decoration-link-offset: var(--felt-space-fluid-xs);
+    --felt-text-decoration-link-offset: var(--felt-space-xs);
     --felt-text-decoration-link-style: dashed;
-  }
-}
-
-@layer semantic.motion {
-  :root {
-    --felt-motion-duration-fade-default: var(--felt-motion-duration-md);
-    --felt-motion-duration-fade-short: var(--felt-motion-duration-sm);
-    --felt-motion-duration-md: var(--felt-duration-20);
-    --felt-motion-duration-sm: var(--felt-duration-10);
-    --felt-motion-easing-accelerate: var(--felt-easing-10);
-    --felt-motion-easing-decelerate: var(--felt-easing-30);
-    --felt-motion-easing-default: var(--felt-easing-20);
   }
 }
 
@@ -411,18 +418,58 @@
     --felt-color-border-interactive-control-pressed-on-light: var(--felt-color-border-interactive-pressed);
     --felt-color-border-interactive-control-selected-on-light: var(--felt-color-border-interactive-selected);
     --felt-color-border-interactive-default-on-light: var(--felt-color-interactive-primary);
-    --felt-color-border-interactive-focus-ring-on-light: var(--felt-color-interactive-primary);
     --felt-color-border-interactive-hover-on-light: var(--felt-color-blue-60);
+    --felt-color-border-interactive-focus-ring-on-light: var(--felt-color-interactive-primary);
     --felt-color-border-interactive-pressed-on-light: var(--felt-color-blue-70);
     --felt-color-border-interactive-selected-on-light: var(--felt-color-blue-70);
     --felt-color-border-interactive-subtle-default-on-light: var(--felt-color-border-default);
     --felt-color-border-interactive-subtle-hover-on-light: var(--felt-color-interactive-secondary);
     --felt-color-border-interactive-subtle-pressed-on-light: var(--felt-color-interactive-secondary);
     --felt-color-border-interactive-subtle-selected-on-light: var(--felt-color-interactive-primary);
+    --felt-color-border-nonstatus-blue-default-on-light: var(--felt-color-blue-30);
+    --felt-color-border-nonstatus-blue-hover-on-light: var(--felt-color-blue-40);
+    --felt-color-border-nonstatus-blue-pressed-on-light: var(--felt-color-blue-40);
+    --felt-color-border-nonstatus-gray-default-on-light: var(--felt-color-gray-30);
+    --felt-color-border-nonstatus-gray-hover-on-light: var(--felt-color-gray-40);
+    --felt-color-border-nonstatus-gray-pressed-on-light: var(--felt-color-gray-40);
+    --felt-color-border-nonstatus-green-default-on-light: var(--felt-color-green-30);
+    --felt-color-border-nonstatus-green-hover-on-light: var(--felt-color-green-40);
+    --felt-color-border-nonstatus-green-pressed-on-light: var(--felt-color-green-40);
+    --felt-color-border-nonstatus-orange-default-on-light: var(--felt-color-orange-30);
+    --felt-color-border-nonstatus-orange-hover-on-light: var(--felt-color-orange-40);
+    --felt-color-border-nonstatus-orange-pressed-on-light: var(--felt-color-orange-40);
+    --felt-color-border-nonstatus-purple-default-on-light: var(--felt-color-purple-30);
+    --felt-color-border-nonstatus-purple-hover-on-light: var(--felt-color-purple-40);
+    --felt-color-border-nonstatus-purple-pressed-on-light: var(--felt-color-purple-40);
+    --felt-color-border-nonstatus-red-default-on-light: var(--felt-color-red-30);
+    --felt-color-border-nonstatus-red-hover-on-light: var(--felt-color-red-40);
+    --felt-color-border-nonstatus-red-pressed-on-light: var(--felt-color-red-40);
+    --felt-color-border-nonstatus-teal-default-on-light: var(--felt-color-teal-30);
+    --felt-color-border-nonstatus-teal-hover-on-light: var(--felt-color-teal-40);
+    --felt-color-border-nonstatus-teal-pressed-on-light: var(--felt-color-teal-40);
+    --felt-color-border-nonstatus-yellow-default-on-light: var(--felt-color-yellow-30);
+    --felt-color-border-nonstatus-yellow-hover-on-light: var(--felt-color-yellow-40);
+    --felt-color-border-nonstatus-yellow-pressed-on-light: var(--felt-color-yellow-40);
+    --felt-color-border-status-custom-default-on-light: var(--felt-color-status-custom);
+    --felt-color-border-status-custom-hover-on-light: var(--felt-color-teal-60);
+    --felt-color-border-status-custom-pressed-on-light: var(--felt-color-teal-70);
+    --felt-color-border-status-custom-selected-on-light: var(--felt-color-teal-70);
     --felt-color-border-status-danger-default-on-light: var(--felt-color-status-danger);
+    --felt-color-border-status-danger-hover-on-light: var(--felt-color-red-orange-70);
+    --felt-color-border-status-danger-pressed-on-light: var(--felt-color-red-orange-80);
+    --felt-color-border-status-danger-selected-on-light: var(--felt-color-red-orange-80);
     --felt-color-border-status-info-default-on-light: var(--felt-color-status-info);
+    --felt-color-border-status-info-hover-on-light: var(--felt-color-purple-60);
+    --felt-color-border-status-info-pressed-on-light: var(--felt-color-purple-70);
+    --felt-color-border-status-info-selected-on-light: var(--felt-color-purple-70);
     --felt-color-border-status-success-default-on-light: var(--felt-color-status-success);
+    --felt-color-border-status-success-hover-on-light: var(--felt-color-green-70);
+    --felt-color-border-status-success-pressed-on-light: var(--felt-color-green-80);
+    --felt-color-border-status-success-selected-on-light: var(--felt-color-green-80);
     --felt-color-border-status-warning-default-on-light: var(--felt-color-status-warning);
+    --felt-color-border-status-warning-hover-on-light: var(--felt-color-yellow-50);
+    --felt-color-border-status-warning-pressed-on-light: var(--felt-color-yellow-60);
+    --felt-color-border-status-warning-selected-on-light: var(--felt-color-yellow-60);
     --felt-color-border-subtle-on-light: var(--felt-color-gray-20);
     --felt-color-brand-primary-on-light: var(--felt-color-red-50);
     --felt-color-brand-secondary-on-light: var(--felt-color-gray-95);
@@ -430,57 +477,117 @@
     --felt-color-canvas-secondary-on-light: var(--felt-color-gray-10);
     --felt-color-fill-disabled-on-light: var(--felt-color-gray-30);
     --felt-color-fill-interactive-brand-default-on-light: var(--felt-color-brand-primary);
-    --felt-color-fill-interactive-brand-focus-on-light: var(--felt-color-red-60);
     --felt-color-fill-interactive-brand-hover-on-light: var(--felt-color-red-60);
+    --felt-color-fill-interactive-brand-focus-on-light: var(--felt-color-red-60);
     --felt-color-fill-interactive-brand-pressed-on-light: var(--felt-color-red-60);
     --felt-color-fill-interactive-brand-selected-on-light: var(--felt-color-brand-primary);
     --felt-color-fill-interactive-control-default-on-light: var(--felt-color-white);
     --felt-color-fill-interactive-control-read-only-on-light: var(--felt-color-gray-10);
     --felt-color-fill-interactive-default-on-light: var(--felt-color-interactive-primary);
-    --felt-color-fill-interactive-focus-on-light: var(--felt-color-blue-60);
     --felt-color-fill-interactive-hover-on-light: var(--felt-color-blue-60);
+    --felt-color-fill-interactive-focus-on-light: var(--felt-color-blue-60);
     --felt-color-fill-interactive-pressed-on-light: var(--felt-color-blue-70);
     --felt-color-fill-interactive-selected-on-light: var(--felt-color-blue-70);
     --felt-color-fill-interactive-subtle-default-on-light: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-0) * 1%), transparent);
     --felt-color-fill-interactive-subtle-hover-on-light: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-25) * 1%), transparent);
     --felt-color-fill-interactive-subtle-pressed-on-light: color-mix(in srgb, var(--felt-color-interactive-secondary) calc(var(--felt-opacity-25) * 1%), transparent);
     --felt-color-fill-interactive-subtle-selected-on-light: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-25) * 1%), transparent);
+    --felt-color-fill-nonstatus-blue-default-on-light: var(--felt-color-blue-20);
+    --felt-color-fill-nonstatus-blue-hover-on-light: var(--felt-color-blue-30);
+    --felt-color-fill-nonstatus-blue-pressed-on-light: var(--felt-color-blue-30);
+    --felt-color-fill-nonstatus-gray-default-on-light: var(--felt-color-gray-20);
+    --felt-color-fill-nonstatus-gray-hover-on-light: var(--felt-color-gray-30);
+    --felt-color-fill-nonstatus-gray-pressed-on-light: var(--felt-color-gray-30);
+    --felt-color-fill-nonstatus-green-default-on-light: var(--felt-color-green-20);
+    --felt-color-fill-nonstatus-green-hover-on-light: var(--felt-color-green-30);
+    --felt-color-fill-nonstatus-green-pressed-on-light: var(--felt-color-green-30);
+    --felt-color-fill-nonstatus-orange-default-on-light: var(--felt-color-orange-20);
+    --felt-color-fill-nonstatus-orange-hover-on-light: var(--felt-color-orange-30);
+    --felt-color-fill-nonstatus-orange-pressed-on-light: var(--felt-color-orange-30);
+    --felt-color-fill-nonstatus-purple-default-on-light: var(--felt-color-purple-20);
+    --felt-color-fill-nonstatus-purple-hover-on-light: var(--felt-color-purple-30);
+    --felt-color-fill-nonstatus-purple-pressed-on-light: var(--felt-color-purple-30);
+    --felt-color-fill-nonstatus-red-default-on-light: var(--felt-color-red-20);
+    --felt-color-fill-nonstatus-red-hover-on-light: var(--felt-color-red-30);
+    --felt-color-fill-nonstatus-red-pressed-on-light: var(--felt-color-red-30);
+    --felt-color-fill-nonstatus-teal-default-on-light: var(--felt-color-teal-20);
+    --felt-color-fill-nonstatus-teal-hover-on-light: var(--felt-color-teal-30);
+    --felt-color-fill-nonstatus-teal-pressed-on-light: var(--felt-color-teal-30);
+    --felt-color-fill-nonstatus-yellow-default-on-light: var(--felt-color-yellow-20);
+    --felt-color-fill-nonstatus-yellow-hover-on-light: var(--felt-color-yellow-30);
+    --felt-color-fill-nonstatus-yellow-pressed-on-light: var(--felt-color-yellow-30);
+    --felt-color-fill-status-custom-default-on-light: var(--felt-color-status-custom);
+    --felt-color-fill-status-custom-hover-on-light: var(--felt-color-teal-70);
+    --felt-color-fill-status-custom-pressed-on-light: var(--felt-color-teal-80);
+    --felt-color-fill-status-custom-selected-on-light: var(--felt-color-teal-80);
     --felt-color-fill-status-danger-default-on-light: var(--felt-color-status-danger);
+    --felt-color-fill-status-danger-hover-on-light: var(--felt-color-red-orange-70);
+    --felt-color-fill-status-danger-pressed-on-light: var(--felt-color-red-orange-80);
+    --felt-color-fill-status-danger-selected-on-light: var(--felt-color-red-orange-80);
     --felt-color-fill-status-info-default-on-light: var(--felt-color-status-info);
+    --felt-color-fill-status-info-hover-on-light: var(--felt-color-purple-60);
+    --felt-color-fill-status-info-pressed-on-light: var(--felt-color-purple-70);
+    --felt-color-fill-status-info-selected-on-light: var(--felt-color-purple-70);
     --felt-color-fill-status-success-default-on-light: var(--felt-color-status-success);
+    --felt-color-fill-status-success-hover-on-light: var(--felt-color-green-70);
+    --felt-color-fill-status-success-pressed-on-light: var(--felt-color-green-80);
+    --felt-color-fill-status-success-selected-on-light: var(--felt-color-green-80);
     --felt-color-fill-status-warning-default-on-light: var(--felt-color-status-warning);
+    --felt-color-fill-status-warning-hover-on-light: var(--felt-color-yellow-50);
+    --felt-color-fill-status-warning-pressed-on-light: var(--felt-color-yellow-60);
+    --felt-color-fill-status-warning-selected-on-light: var(--felt-color-yellow-60);
     --felt-color-icon-brand-on-light: var(--felt-color-brand-primary);
     --felt-color-icon-disabled-on-light: var(--felt-color-gray-40);
+    --felt-color-icon-favorite-default-on-light: var(--felt-color-yellow-50);
+    --felt-color-icon-favorite-hover-on-light: var(--felt-color-yellow-60);
+    --felt-color-icon-favorite-pressed-on-light: var(--felt-color-yellow-60);
     --felt-color-icon-interactive-default-on-light: var(--felt-color-interactive-primary);
-    --felt-color-icon-interactive-focus-on-light: var(--felt-color-blue-60);
     --felt-color-icon-interactive-hover-on-light: var(--felt-color-blue-60);
+    --felt-color-icon-interactive-focus-on-light: var(--felt-color-blue-60);
     --felt-color-icon-interactive-pressed-on-light: var(--felt-color-blue-70);
     --felt-color-icon-interactive-selected-on-light: var(--felt-color-blue-70);
     --felt-color-icon-interactive-subtle-default-on-light: var(--felt-color-icon-secondary);
-    --felt-color-icon-interactive-subtle-focus-on-light: var(--felt-color-icon-primary);
     --felt-color-icon-interactive-subtle-hover-on-light: var(--felt-color-icon-primary);
+    --felt-color-icon-interactive-subtle-focus-on-light: var(--felt-color-icon-primary);
     --felt-color-icon-interactive-subtle-pressed-on-light: var(--felt-color-blue-70);
     --felt-color-icon-interactive-subtle-selected-on-light: var(--felt-color-icon-primary);
-    --felt-color-icon-inverse-on-light: var(--felt-color-white);
+    --felt-color-icon-nonstatus-on-blue-on-light: var(--felt-color-text-primary);
+    --felt-color-icon-nonstatus-on-gray-on-light: var(--felt-color-text-primary);
+    --felt-color-icon-nonstatus-on-green-on-light: var(--felt-color-text-primary);
+    --felt-color-icon-nonstatus-on-orange-on-light: var(--felt-color-text-primary);
+    --felt-color-icon-nonstatus-on-purple-on-light: var(--felt-color-text-primary);
+    --felt-color-icon-nonstatus-on-red-on-light: var(--felt-color-text-primary);
+    --felt-color-icon-nonstatus-on-teal-on-light: var(--felt-color-text-primary);
+    --felt-color-icon-nonstatus-on-yellow-on-light: var(--felt-color-text-primary);
     --felt-color-icon-on-brand-on-light: var(--felt-color-white);
     --felt-color-icon-on-disabled-on-light: var(--felt-color-gray-50);
-    --felt-color-icon-on-interactive-on-light: var(--felt-color-icon-inverse);
+    --felt-color-icon-on-interactive-on-light: var(--felt-color-icon-on-inverse);
+    --felt-color-icon-on-inverse-on-light: var(--felt-color-white);
     --felt-color-icon-primary-on-light: var(--felt-color-gray-95);
     --felt-color-icon-secondary-on-light: var(--felt-color-gray-60);
+    --felt-color-icon-status-custom-default-on-light: var(--felt-color-status-custom);
     --felt-color-icon-status-danger-default-on-light: var(--felt-color-status-danger);
     --felt-color-icon-status-info-default-on-light: var(--felt-color-status-info);
+    --felt-color-icon-status-on-custom-on-light: var(--felt-color-white);
+    --felt-color-icon-status-on-danger-on-light: var(--felt-color-white);
+    --felt-color-icon-status-on-info-on-light: var(--felt-color-white);
+    --felt-color-icon-status-on-success-on-light: var(--felt-color-white);
+    --felt-color-icon-status-on-warning-on-light: var(--felt-color-gray-95);
     --felt-color-icon-status-success-default-on-light: var(--felt-color-status-success);
     --felt-color-icon-status-warning-default-on-light: var(--felt-color-status-warning);
     --felt-color-interactive-primary-on-light: var(--felt-color-blue-50);
     --felt-color-interactive-secondary-on-light: var(--felt-color-blue-40);
     --felt-color-shadow-md-on-light: color-mix(in srgb, var(--felt-color-gray-95) calc(var(--felt-opacity-15) * 1%), transparent);
-    --felt-color-status-caution-on-light: var(--felt-color-orange-50);
+    --felt-color-status-custom-on-light: var(--felt-color-teal-60);
     --felt-color-status-danger-on-light: var(--felt-color-red-orange-60);
     --felt-color-status-info-on-light: var(--felt-color-purple-50);
     --felt-color-status-success-on-light: var(--felt-color-green-60);
     --felt-color-status-warning-on-light: var(--felt-color-yellow-40);
-    --felt-color-surface-floating-on-light: var(--felt-color-white);
+    --felt-color-surface-floating-primary-on-light: var(--felt-color-white);
+    --felt-color-surface-floating-secondary-on-light: var(--felt-color-gray-10);
     --felt-color-surface-glass-on-light: var(--felt-color-surface-primary);
+    --felt-color-surface-inverse-on-light: var(--felt-color-gray-90);
+    --felt-color-surface-on-secondary-on-light: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-25) * 1%), transparent);
     --felt-color-surface-primary-on-light: var(--felt-color-white);
     --felt-color-surface-secondary-on-light: var(--felt-color-gray-10);
     --felt-color-text-brand-on-light: var(--felt-color-brand-primary);
@@ -488,27 +595,40 @@
     --felt-color-text-interactive-control-placeholder-on-light: var(--felt-color-text-secondary);
     --felt-color-text-interactive-control-required-on-light: var(--felt-color-red-orange-70);
     --felt-color-text-interactive-default-on-light: var(--felt-color-interactive-primary);
-    --felt-color-text-interactive-focus-on-light: var(--felt-color-blue-60);
     --felt-color-text-interactive-hover-on-light: var(--felt-color-blue-60);
+    --felt-color-text-interactive-focus-on-light: var(--felt-color-blue-60);
     --felt-color-text-interactive-link-default-on-light: var(--felt-color-blue-50);
-    --felt-color-text-interactive-link-focus-on-light: var(--felt-color-blue-60);
     --felt-color-text-interactive-link-hover-on-light: var(--felt-color-blue-60);
+    --felt-color-text-interactive-link-focus-on-light: var(--felt-color-blue-60);
     --felt-color-text-interactive-pressed-on-light: var(--felt-color-blue-70);
     --felt-color-text-interactive-selected-on-light: var(--felt-color-blue-70);
     --felt-color-text-interactive-subtle-default-on-light: var(--felt-color-text-secondary);
     --felt-color-text-interactive-subtle-hover-on-light: var(--felt-color-text-primary);
     --felt-color-text-interactive-subtle-pressed-on-light: var(--felt-color-text-primary);
     --felt-color-text-interactive-subtle-selected-on-light: var(--felt-color-text-primary);
-    --felt-color-text-inverse-on-light: var(--felt-color-white);
+    --felt-color-text-nonstatus-on-blue-on-light: var(--felt-color-text-primary);
+    --felt-color-text-nonstatus-on-gray-on-light: var(--felt-color-text-primary);
+    --felt-color-text-nonstatus-on-green-on-light: var(--felt-color-text-primary);
+    --felt-color-text-nonstatus-on-orange-on-light: var(--felt-color-text-primary);
+    --felt-color-text-nonstatus-on-purple-on-light: var(--felt-color-text-primary);
+    --felt-color-text-nonstatus-on-red-on-light: var(--felt-color-text-primary);
+    --felt-color-text-nonstatus-on-teal-on-light: var(--felt-color-text-primary);
+    --felt-color-text-nonstatus-on-yellow-on-light: var(--felt-color-text-primary);
     --felt-color-text-on-brand-on-light: var(--felt-color-white);
     --felt-color-text-on-disabled-on-light: var(--felt-color-gray-50);
-    --felt-color-text-on-interactive-on-light: var(--felt-color-text-inverse);
+    --felt-color-text-on-interactive-on-light: var(--felt-color-text-on-inverse);
+    --felt-color-text-on-inverse-on-light: var(--felt-color-white);
     --felt-color-text-primary-on-light: var(--felt-color-gray-95);
     --felt-color-text-secondary-on-light: var(--felt-color-gray-60);
     --felt-color-text-status-danger-default-on-light: var(--felt-color-status-danger);
     --felt-color-text-status-danger-hover-on-light: var(--felt-color-red-orange-70);
     --felt-color-text-status-danger-pressed-on-light: var(--felt-color-red-orange-70);
     --felt-color-text-status-danger-selected-on-light: var(--felt-color-red-orange-70);
+    --felt-color-text-status-on-caution-on-light: var(--felt-color-white);
+    --felt-color-text-status-on-danger-on-light: var(--felt-color-white);
+    --felt-color-text-status-on-info-on-light: var(--felt-color-white);
+    --felt-color-text-status-on-success-on-light: var(--felt-color-white);
+    --felt-color-text-status-on-warning-on-light: var(--felt-color-gray-95);
     --felt-color-text-decoration-default-on-light: var(--felt-color-gray-45);
     --felt-color-text-decoration-focus-on-light: var(--felt-color-text-interactive-link-hover);
     --felt-color-text-decoration-hover-on-light: var(--felt-color-text-interactive-link-hover);
@@ -531,18 +651,58 @@
     --felt-color-border-interactive-control-pressed-on-dark: var(--felt-color-border-interactive-pressed);
     --felt-color-border-interactive-control-selected-on-dark: var(--felt-color-border-interactive-selected);
     --felt-color-border-interactive-default-on-dark: var(--felt-color-interactive-primary);
-    --felt-color-border-interactive-focus-ring-on-dark: var(--felt-color-interactive-primary);
     --felt-color-border-interactive-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-border-interactive-focus-ring-on-dark: var(--felt-color-interactive-primary);
     --felt-color-border-interactive-pressed-on-dark: var(--felt-color-blue-10);
     --felt-color-border-interactive-selected-on-dark: var(--felt-color-blue-10);
     --felt-color-border-interactive-subtle-default-on-dark: var(--felt-color-border-default);
     --felt-color-border-interactive-subtle-hover-on-dark: var(--felt-color-interactive-secondary);
     --felt-color-border-interactive-subtle-pressed-on-dark: var(--felt-color-interactive-secondary);
     --felt-color-border-interactive-subtle-selected-on-dark: var(--felt-color-interactive-primary);
+    --felt-color-border-nonstatus-blue-default-on-dark: var(--felt-color-blue-30);
+    --felt-color-border-nonstatus-blue-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-border-nonstatus-blue-pressed-on-dark: var(--felt-color-blue-20);
+    --felt-color-border-nonstatus-gray-default-on-dark: var(--felt-color-gray-50);
+    --felt-color-border-nonstatus-gray-hover-on-dark: var(--felt-color-gray-40);
+    --felt-color-border-nonstatus-gray-pressed-on-dark: var(--felt-color-gray-40);
+    --felt-color-border-nonstatus-green-default-on-dark: var(--felt-color-green-30);
+    --felt-color-border-nonstatus-green-hover-on-dark: var(--felt-color-green-20);
+    --felt-color-border-nonstatus-green-pressed-on-dark: var(--felt-color-green-20);
+    --felt-color-border-nonstatus-orange-default-on-dark: var(--felt-color-orange-30);
+    --felt-color-border-nonstatus-orange-hover-on-dark: var(--felt-color-orange-20);
+    --felt-color-border-nonstatus-orange-pressed-on-dark: var(--felt-color-orange-20);
+    --felt-color-border-nonstatus-purple-default-on-dark: var(--felt-color-purple-30);
+    --felt-color-border-nonstatus-purple-hover-on-dark: var(--felt-color-purple-20);
+    --felt-color-border-nonstatus-purple-pressed-on-dark: var(--felt-color-purple-20);
+    --felt-color-border-nonstatus-red-default-on-dark: var(--felt-color-red-30);
+    --felt-color-border-nonstatus-red-hover-on-dark: var(--felt-color-red-20);
+    --felt-color-border-nonstatus-red-pressed-on-dark: var(--felt-color-red-20);
+    --felt-color-border-nonstatus-teal-default-on-dark: var(--felt-color-teal-30);
+    --felt-color-border-nonstatus-teal-hover-on-dark: var(--felt-color-teal-20);
+    --felt-color-border-nonstatus-teal-pressed-on-dark: var(--felt-color-teal-20);
+    --felt-color-border-nonstatus-yellow-default-on-dark: var(--felt-color-yellow-30);
+    --felt-color-border-nonstatus-yellow-hover-on-dark: var(--felt-color-yellow-20);
+    --felt-color-border-nonstatus-yellow-pressed-on-dark: var(--felt-color-yellow-20);
+    --felt-color-border-status-custom-default-on-dark: var(--felt-color-status-custom);
+    --felt-color-border-status-custom-hover-on-dark: var(--felt-color-teal-30);
+    --felt-color-border-status-custom-pressed-on-dark: var(--felt-color-teal-20);
+    --felt-color-border-status-custom-selected-on-dark: var(--felt-color-teal-20);
     --felt-color-border-status-danger-default-on-dark: var(--felt-color-status-danger);
+    --felt-color-border-status-danger-hover-on-dark: var(--felt-color-red-orange-40);
+    --felt-color-border-status-danger-pressed-on-dark: var(--felt-color-red-orange-30);
+    --felt-color-border-status-danger-selected-on-dark: var(--felt-color-red-orange-30);
     --felt-color-border-status-info-default-on-dark: var(--felt-color-status-info);
+    --felt-color-border-status-info-hover-on-dark: var(--felt-color-purple-20);
+    --felt-color-border-status-info-pressed-on-dark: var(--felt-color-purple-10);
+    --felt-color-border-status-info-selected-on-dark: var(--felt-color-purple-10);
     --felt-color-border-status-success-default-on-dark: var(--felt-color-status-success);
+    --felt-color-border-status-success-hover-on-dark: var(--felt-color-green-30);
+    --felt-color-border-status-success-pressed-on-dark: var(--felt-color-green-20);
+    --felt-color-border-status-success-selected-on-dark: var(--felt-color-green-20);
     --felt-color-border-status-warning-default-on-dark: var(--felt-color-status-warning);
+    --felt-color-border-status-warning-hover-on-dark: var(--felt-color-yellow-20);
+    --felt-color-border-status-warning-pressed-on-dark: var(--felt-color-yellow-10);
+    --felt-color-border-status-warning-selected-on-dark: var(--felt-color-yellow-10);
     --felt-color-border-subtle-on-dark: var(--felt-color-gray-70);
     --felt-color-brand-primary-on-dark: var(--felt-color-red-50);
     --felt-color-brand-secondary-on-dark: var(--felt-color-white);
@@ -550,57 +710,117 @@
     --felt-color-canvas-secondary-on-dark: var(--felt-color-gray-95);
     --felt-color-fill-disabled-on-dark: var(--felt-color-gray-40);
     --felt-color-fill-interactive-brand-default-on-dark: var(--felt-color-brand-primary);
-    --felt-color-fill-interactive-brand-focus-on-dark: var(--felt-color-red-60);
     --felt-color-fill-interactive-brand-hover-on-dark: var(--felt-color-red-60);
+    --felt-color-fill-interactive-brand-focus-on-dark: var(--felt-color-red-60);
     --felt-color-fill-interactive-brand-pressed-on-dark: var(--felt-color-red-60);
     --felt-color-fill-interactive-brand-selected-on-dark: var(--felt-color-brand-primary);
     --felt-color-fill-interactive-control-default-on-dark: var(--felt-color-gray-70);
     --felt-color-fill-interactive-control-read-only-on-dark: var(--felt-color-gray-80);
     --felt-color-fill-interactive-default-on-dark: var(--felt-color-interactive-primary);
-    --felt-color-fill-interactive-focus-on-dark: var(--felt-color-blue-20);
     --felt-color-fill-interactive-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-fill-interactive-focus-on-dark: var(--felt-color-blue-20);
     --felt-color-fill-interactive-pressed-on-dark: var(--felt-color-blue-10);
     --felt-color-fill-interactive-selected-on-dark: var(--felt-color-blue-10);
     --felt-color-fill-interactive-subtle-default-on-dark: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-0) * 1%), transparent);
     --felt-color-fill-interactive-subtle-hover-on-dark: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-15) * 1%), transparent);
     --felt-color-fill-interactive-subtle-pressed-on-dark: color-mix(in srgb, var(--felt-color-interactive-secondary) calc(var(--felt-opacity-15) * 1%), transparent);
     --felt-color-fill-interactive-subtle-selected-on-dark: color-mix(in srgb, var(--felt-color-gray-30) calc(var(--felt-opacity-15) * 1%), transparent);
+    --felt-color-fill-nonstatus-blue-default-on-dark: var(--felt-color-blue-30);
+    --felt-color-fill-nonstatus-blue-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-fill-nonstatus-blue-pressed-on-dark: var(--felt-color-blue-20);
+    --felt-color-fill-nonstatus-gray-default-on-dark: var(--felt-color-gray-60);
+    --felt-color-fill-nonstatus-gray-hover-on-dark: var(--felt-color-gray-50);
+    --felt-color-fill-nonstatus-gray-pressed-on-dark: var(--felt-color-gray-50);
+    --felt-color-fill-nonstatus-green-default-on-dark: var(--felt-color-green-30);
+    --felt-color-fill-nonstatus-green-hover-on-dark: var(--felt-color-green-20);
+    --felt-color-fill-nonstatus-green-pressed-on-dark: var(--felt-color-green-20);
+    --felt-color-fill-nonstatus-orange-default-on-dark: var(--felt-color-orange-30);
+    --felt-color-fill-nonstatus-orange-hover-on-dark: var(--felt-color-orange-20);
+    --felt-color-fill-nonstatus-orange-pressed-on-dark: var(--felt-color-orange-20);
+    --felt-color-fill-nonstatus-purple-default-on-dark: var(--felt-color-purple-30);
+    --felt-color-fill-nonstatus-purple-hover-on-dark: var(--felt-color-purple-20);
+    --felt-color-fill-nonstatus-purple-pressed-on-dark: var(--felt-color-purple-20);
+    --felt-color-fill-nonstatus-red-default-on-dark: var(--felt-color-red-30);
+    --felt-color-fill-nonstatus-red-hover-on-dark: var(--felt-color-red-20);
+    --felt-color-fill-nonstatus-red-pressed-on-dark: var(--felt-color-red-20);
+    --felt-color-fill-nonstatus-teal-default-on-dark: var(--felt-color-teal-30);
+    --felt-color-fill-nonstatus-teal-hover-on-dark: var(--felt-color-teal-20);
+    --felt-color-fill-nonstatus-teal-pressed-on-dark: var(--felt-color-teal-20);
+    --felt-color-fill-nonstatus-yellow-default-on-dark: var(--felt-color-yellow-30);
+    --felt-color-fill-nonstatus-yellow-hover-on-dark: var(--felt-color-yellow-20);
+    --felt-color-fill-nonstatus-yellow-pressed-on-dark: var(--felt-color-yellow-20);
+    --felt-color-fill-status-custom-default-on-dark: var(--felt-color-status-custom);
+    --felt-color-fill-status-custom-hover-on-dark: var(--felt-color-teal-30);
+    --felt-color-fill-status-custom-pressed-on-dark: var(--felt-color-teal-20);
+    --felt-color-fill-status-custom-selected-on-dark: var(--felt-color-teal-20);
     --felt-color-fill-status-danger-default-on-dark: var(--felt-color-status-danger);
+    --felt-color-fill-status-danger-hover-on-dark: var(--felt-color-red-orange-40);
+    --felt-color-fill-status-danger-pressed-on-dark: var(--felt-color-red-orange-30);
+    --felt-color-fill-status-danger-selected-on-dark: var(--felt-color-red-orange-30);
     --felt-color-fill-status-info-default-on-dark: var(--felt-color-status-info);
+    --felt-color-fill-status-info-hover-on-dark: var(--felt-color-purple-20);
+    --felt-color-fill-status-info-pressed-on-dark: var(--felt-color-purple-10);
+    --felt-color-fill-status-info-selected-on-dark: var(--felt-color-purple-10);
     --felt-color-fill-status-success-default-on-dark: var(--felt-color-status-success);
+    --felt-color-fill-status-success-hover-on-dark: var(--felt-color-green-30);
+    --felt-color-fill-status-success-pressed-on-dark: var(--felt-color-green-20);
+    --felt-color-fill-status-success-selected-on-dark: var(--felt-color-green-20);
     --felt-color-fill-status-warning-default-on-dark: var(--felt-color-status-warning);
+    --felt-color-fill-status-warning-hover-on-dark: var(--felt-color-yellow-20);
+    --felt-color-fill-status-warning-pressed-on-dark: var(--felt-color-yellow-10);
+    --felt-color-fill-status-warning-selected-on-dark: var(--felt-color-yellow-10);
     --felt-color-icon-brand-on-dark: var(--felt-color-brand-primary);
     --felt-color-icon-disabled-on-dark: var(--felt-color-gray-50);
+    --felt-color-icon-favorite-default-on-dark: var(--felt-color-yellow-30);
+    --felt-color-icon-favorite-hover-on-dark: var(--felt-color-yellow-20);
+    --felt-color-icon-favorite-pressed-on-dark: var(--felt-color-yellow-20);
     --felt-color-icon-interactive-default-on-dark: var(--felt-color-interactive-primary);
-    --felt-color-icon-interactive-focus-on-dark: var(--felt-color-blue-20);
     --felt-color-icon-interactive-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-icon-interactive-focus-on-dark: var(--felt-color-blue-20);
     --felt-color-icon-interactive-pressed-on-dark: var(--felt-color-blue-10);
     --felt-color-icon-interactive-selected-on-dark: var(--felt-color-blue-10);
     --felt-color-icon-interactive-subtle-default-on-dark: var(--felt-color-icon-secondary);
-    --felt-color-icon-interactive-subtle-focus-on-dark: var(--felt-color-icon-primary);
     --felt-color-icon-interactive-subtle-hover-on-dark: var(--felt-color-icon-primary);
+    --felt-color-icon-interactive-subtle-focus-on-dark: var(--felt-color-icon-primary);
     --felt-color-icon-interactive-subtle-pressed-on-dark: var(--felt-color-blue-10);
     --felt-color-icon-interactive-subtle-selected-on-dark: var(--felt-color-icon-primary);
-    --felt-color-icon-inverse-on-dark: var(--felt-color-gray-95);
+    --felt-color-icon-nonstatus-on-blue-on-dark: var(--felt-color-icon-on-inverse);
+    --felt-color-icon-nonstatus-on-gray-on-dark: var(--felt-color-icon-on-inverse);
+    --felt-color-icon-nonstatus-on-green-on-dark: var(--felt-color-icon-on-inverse);
+    --felt-color-icon-nonstatus-on-orange-on-dark: var(--felt-color-icon-on-inverse);
+    --felt-color-icon-nonstatus-on-purple-on-dark: var(--felt-color-icon-on-inverse);
+    --felt-color-icon-nonstatus-on-red-on-dark: var(--felt-color-icon-on-inverse);
+    --felt-color-icon-nonstatus-on-teal-on-dark: var(--felt-color-icon-on-inverse);
+    --felt-color-icon-nonstatus-on-yellow-on-dark: var(--felt-color-icon-on-inverse);
     --felt-color-icon-on-brand-on-dark: var(--felt-color-white);
     --felt-color-icon-on-disabled-on-dark: var(--felt-color-gray-70);
-    --felt-color-icon-on-interactive-on-dark: var(--felt-color-icon-inverse);
+    --felt-color-icon-on-interactive-on-dark: var(--felt-color-icon-on-inverse);
+    --felt-color-icon-on-inverse-on-dark: var(--felt-color-gray-95);
     --felt-color-icon-primary-on-dark: var(--felt-color-white);
     --felt-color-icon-secondary-on-dark: var(--felt-color-gray-30);
+    --felt-color-icon-status-custom-default-on-dark: var(--felt-color-status-custom);
     --felt-color-icon-status-danger-default-on-dark: var(--felt-color-status-danger);
     --felt-color-icon-status-info-default-on-dark: var(--felt-color-status-info);
+    --felt-color-icon-status-on-custom-on-dark: var(--felt-color-gray-95);
+    --felt-color-icon-status-on-danger-on-dark: var(--felt-color-gray-95);
+    --felt-color-icon-status-on-info-on-dark: var(--felt-color-gray-95);
+    --felt-color-icon-status-on-success-on-dark: var(--felt-color-gray-95);
+    --felt-color-icon-status-on-warning-on-dark: var(--felt-color-gray-95);
     --felt-color-icon-status-success-default-on-dark: var(--felt-color-status-success);
     --felt-color-icon-status-warning-default-on-dark: var(--felt-color-status-warning);
     --felt-color-interactive-primary-on-dark: var(--felt-color-blue-30);
     --felt-color-interactive-secondary-on-dark: var(--felt-color-blue-40);
     --felt-color-shadow-md-on-dark: color-mix(in srgb, var(--felt-color-gray-95) calc(var(--felt-opacity-40) * 1%), transparent);
-    --felt-color-status-caution-on-dark: var(--felt-color-orange-40);
+    --felt-color-status-custom-on-dark: var(--felt-color-teal-40);
     --felt-color-status-danger-on-dark: var(--felt-color-red-orange-50);
     --felt-color-status-info-on-dark: var(--felt-color-purple-30);
     --felt-color-status-success-on-dark: var(--felt-color-green-40);
     --felt-color-status-warning-on-dark: var(--felt-color-yellow-30);
-    --felt-color-surface-floating-on-dark: var(--felt-color-gray-70);
+    --felt-color-surface-floating-primary-on-dark: var(--felt-color-gray-70);
+    --felt-color-surface-floating-secondary-on-dark: var(--felt-color-gray-80);
     --felt-color-surface-glass-on-dark: var(--felt-color-surface-primary);
+    --felt-color-surface-inverse-on-dark: var(--felt-color-white);
+    --felt-color-surface-on-secondary-on-dark: color-mix(in srgb, var(--felt-color-gray-60) calc(var(--felt-opacity-25) * 1%), transparent);
     --felt-color-surface-primary-on-dark: var(--felt-color-gray-90);
     --felt-color-surface-secondary-on-dark: var(--felt-color-gray-80);
     --felt-color-text-brand-on-dark: var(--felt-color-brand-primary);
@@ -608,27 +828,40 @@
     --felt-color-text-interactive-control-placeholder-on-dark: var(--felt-color-brand-secondary);
     --felt-color-text-interactive-control-required-on-dark: var(--felt-color-red-orange-50);
     --felt-color-text-interactive-default-on-dark: var(--felt-color-interactive-primary);
-    --felt-color-text-interactive-focus-on-dark: var(--felt-color-blue-20);
     --felt-color-text-interactive-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-text-interactive-focus-on-dark: var(--felt-color-blue-20);
     --felt-color-text-interactive-link-default-on-dark: var(--felt-color-blue-30);
-    --felt-color-text-interactive-link-focus-on-dark: var(--felt-color-blue-20);
     --felt-color-text-interactive-link-hover-on-dark: var(--felt-color-blue-20);
+    --felt-color-text-interactive-link-focus-on-dark: var(--felt-color-blue-20);
     --felt-color-text-interactive-pressed-on-dark: var(--felt-color-blue-10);
     --felt-color-text-interactive-selected-on-dark: var(--felt-color-blue-10);
     --felt-color-text-interactive-subtle-default-on-dark: var(--felt-color-text-secondary);
     --felt-color-text-interactive-subtle-hover-on-dark: var(--felt-color-text-primary);
     --felt-color-text-interactive-subtle-pressed-on-dark: var(--felt-color-text-primary);
     --felt-color-text-interactive-subtle-selected-on-dark: var(--felt-color-text-primary);
-    --felt-color-text-inverse-on-dark: var(--felt-color-gray-95);
+    --felt-color-text-nonstatus-on-blue-on-dark: var(--felt-color-text-on-inverse);
+    --felt-color-text-nonstatus-on-gray-on-dark: var(--felt-color-text-on-inverse);
+    --felt-color-text-nonstatus-on-green-on-dark: var(--felt-color-text-on-inverse);
+    --felt-color-text-nonstatus-on-orange-on-dark: var(--felt-color-text-on-inverse);
+    --felt-color-text-nonstatus-on-purple-on-dark: var(--felt-color-text-on-inverse);
+    --felt-color-text-nonstatus-on-red-on-dark: var(--felt-color-text-on-inverse);
+    --felt-color-text-nonstatus-on-teal-on-dark: var(--felt-color-text-on-inverse);
+    --felt-color-text-nonstatus-on-yellow-on-dark: var(--felt-color-text-on-inverse);
     --felt-color-text-on-brand-on-dark: var(--felt-color-white);
     --felt-color-text-on-disabled-on-dark: var(--felt-color-gray-70);
-    --felt-color-text-on-interactive-on-dark: var(--felt-color-text-inverse);
+    --felt-color-text-on-interactive-on-dark: var(--felt-color-text-on-inverse);
+    --felt-color-text-on-inverse-on-dark: var(--felt-color-gray-95);
     --felt-color-text-primary-on-dark: var(--felt-color-white);
     --felt-color-text-secondary-on-dark: var(--felt-color-gray-30);
     --felt-color-text-status-danger-default-on-dark: var(--felt-color-red-orange-40);
     --felt-color-text-status-danger-hover-on-dark: var(--felt-color-red-orange-30);
     --felt-color-text-status-danger-pressed-on-dark: var(--felt-color-red-orange-30);
     --felt-color-text-status-danger-selected-on-dark: var(--felt-color-red-orange-30);
+    --felt-color-text-status-on-caution-on-dark: var(--felt-color-gray-95);
+    --felt-color-text-status-on-danger-on-dark: var(--felt-color-gray-95);
+    --felt-color-text-status-on-info-on-dark: var(--felt-color-gray-95);
+    --felt-color-text-status-on-success-on-dark: var(--felt-color-gray-95);
+    --felt-color-text-status-on-warning-on-dark: var(--felt-color-gray-95);
     --felt-color-text-decoration-default-on-dark: var(--felt-color-gray-40);
     --felt-color-text-decoration-focus-on-dark: var(--felt-color-text-interactive-link-hover);
     --felt-color-text-decoration-hover-on-dark: var(--felt-color-text-interactive-link-hover);
@@ -651,18 +884,58 @@
     --felt-color-border-interactive-control-pressed: light-dark(var(--felt-color-border-interactive-control-pressed-on-light), var(--felt-color-border-interactive-control-pressed-on-dark));
     --felt-color-border-interactive-control-selected: light-dark(var(--felt-color-border-interactive-control-selected-on-light), var(--felt-color-border-interactive-control-selected-on-dark));
     --felt-color-border-interactive-default: light-dark(var(--felt-color-border-interactive-default-on-light), var(--felt-color-border-interactive-default-on-dark));
-    --felt-color-border-interactive-focus-ring: light-dark(var(--felt-color-border-interactive-focus-ring-on-light), var(--felt-color-border-interactive-focus-ring-on-dark));
     --felt-color-border-interactive-hover: light-dark(var(--felt-color-border-interactive-hover-on-light), var(--felt-color-border-interactive-hover-on-dark));
+    --felt-color-border-interactive-focus-ring: light-dark(var(--felt-color-border-interactive-focus-ring-on-light), var(--felt-color-border-interactive-focus-ring-on-dark));
     --felt-color-border-interactive-pressed: light-dark(var(--felt-color-border-interactive-pressed-on-light), var(--felt-color-border-interactive-pressed-on-dark));
     --felt-color-border-interactive-selected: light-dark(var(--felt-color-border-interactive-selected-on-light), var(--felt-color-border-interactive-selected-on-dark));
     --felt-color-border-interactive-subtle-default: light-dark(var(--felt-color-border-interactive-subtle-default-on-light), var(--felt-color-border-interactive-subtle-default-on-dark));
     --felt-color-border-interactive-subtle-hover: light-dark(var(--felt-color-border-interactive-subtle-hover-on-light), var(--felt-color-border-interactive-subtle-hover-on-dark));
     --felt-color-border-interactive-subtle-pressed: light-dark(var(--felt-color-border-interactive-subtle-pressed-on-light), var(--felt-color-border-interactive-subtle-pressed-on-dark));
     --felt-color-border-interactive-subtle-selected: light-dark(var(--felt-color-border-interactive-subtle-selected-on-light), var(--felt-color-border-interactive-subtle-selected-on-dark));
+    --felt-color-border-nonstatus-blue-default: light-dark(var(--felt-color-border-nonstatus-blue-default-on-light), var(--felt-color-border-nonstatus-blue-default-on-dark));
+    --felt-color-border-nonstatus-blue-hover: light-dark(var(--felt-color-border-nonstatus-blue-hover-on-light), var(--felt-color-border-nonstatus-blue-hover-on-dark));
+    --felt-color-border-nonstatus-blue-pressed: light-dark(var(--felt-color-border-nonstatus-blue-pressed-on-light), var(--felt-color-border-nonstatus-blue-pressed-on-dark));
+    --felt-color-border-nonstatus-gray-default: light-dark(var(--felt-color-border-nonstatus-gray-default-on-light), var(--felt-color-border-nonstatus-gray-default-on-dark));
+    --felt-color-border-nonstatus-gray-hover: light-dark(var(--felt-color-border-nonstatus-gray-hover-on-light), var(--felt-color-border-nonstatus-gray-hover-on-dark));
+    --felt-color-border-nonstatus-gray-pressed: light-dark(var(--felt-color-border-nonstatus-gray-pressed-on-light), var(--felt-color-border-nonstatus-gray-pressed-on-dark));
+    --felt-color-border-nonstatus-green-default: light-dark(var(--felt-color-border-nonstatus-green-default-on-light), var(--felt-color-border-nonstatus-green-default-on-dark));
+    --felt-color-border-nonstatus-green-hover: light-dark(var(--felt-color-border-nonstatus-green-hover-on-light), var(--felt-color-border-nonstatus-green-hover-on-dark));
+    --felt-color-border-nonstatus-green-pressed: light-dark(var(--felt-color-border-nonstatus-green-pressed-on-light), var(--felt-color-border-nonstatus-green-pressed-on-dark));
+    --felt-color-border-nonstatus-orange-default: light-dark(var(--felt-color-border-nonstatus-orange-default-on-light), var(--felt-color-border-nonstatus-orange-default-on-dark));
+    --felt-color-border-nonstatus-orange-hover: light-dark(var(--felt-color-border-nonstatus-orange-hover-on-light), var(--felt-color-border-nonstatus-orange-hover-on-dark));
+    --felt-color-border-nonstatus-orange-pressed: light-dark(var(--felt-color-border-nonstatus-orange-pressed-on-light), var(--felt-color-border-nonstatus-orange-pressed-on-dark));
+    --felt-color-border-nonstatus-purple-default: light-dark(var(--felt-color-border-nonstatus-purple-default-on-light), var(--felt-color-border-nonstatus-purple-default-on-dark));
+    --felt-color-border-nonstatus-purple-hover: light-dark(var(--felt-color-border-nonstatus-purple-hover-on-light), var(--felt-color-border-nonstatus-purple-hover-on-dark));
+    --felt-color-border-nonstatus-purple-pressed: light-dark(var(--felt-color-border-nonstatus-purple-pressed-on-light), var(--felt-color-border-nonstatus-purple-pressed-on-dark));
+    --felt-color-border-nonstatus-red-default: light-dark(var(--felt-color-border-nonstatus-red-default-on-light), var(--felt-color-border-nonstatus-red-default-on-dark));
+    --felt-color-border-nonstatus-red-hover: light-dark(var(--felt-color-border-nonstatus-red-hover-on-light), var(--felt-color-border-nonstatus-red-hover-on-dark));
+    --felt-color-border-nonstatus-red-pressed: light-dark(var(--felt-color-border-nonstatus-red-pressed-on-light), var(--felt-color-border-nonstatus-red-pressed-on-dark));
+    --felt-color-border-nonstatus-teal-default: light-dark(var(--felt-color-border-nonstatus-teal-default-on-light), var(--felt-color-border-nonstatus-teal-default-on-dark));
+    --felt-color-border-nonstatus-teal-hover: light-dark(var(--felt-color-border-nonstatus-teal-hover-on-light), var(--felt-color-border-nonstatus-teal-hover-on-dark));
+    --felt-color-border-nonstatus-teal-pressed: light-dark(var(--felt-color-border-nonstatus-teal-pressed-on-light), var(--felt-color-border-nonstatus-teal-pressed-on-dark));
+    --felt-color-border-nonstatus-yellow-default: light-dark(var(--felt-color-border-nonstatus-yellow-default-on-light), var(--felt-color-border-nonstatus-yellow-default-on-dark));
+    --felt-color-border-nonstatus-yellow-hover: light-dark(var(--felt-color-border-nonstatus-yellow-hover-on-light), var(--felt-color-border-nonstatus-yellow-hover-on-dark));
+    --felt-color-border-nonstatus-yellow-pressed: light-dark(var(--felt-color-border-nonstatus-yellow-pressed-on-light), var(--felt-color-border-nonstatus-yellow-pressed-on-dark));
+    --felt-color-border-status-custom-default: light-dark(var(--felt-color-border-status-custom-default-on-light), var(--felt-color-border-status-custom-default-on-dark));
+    --felt-color-border-status-custom-hover: light-dark(var(--felt-color-border-status-custom-hover-on-light), var(--felt-color-border-status-custom-hover-on-dark));
+    --felt-color-border-status-custom-pressed: light-dark(var(--felt-color-border-status-custom-pressed-on-light), var(--felt-color-border-status-custom-pressed-on-dark));
+    --felt-color-border-status-custom-selected: light-dark(var(--felt-color-border-status-custom-selected-on-light), var(--felt-color-border-status-custom-selected-on-dark));
     --felt-color-border-status-danger-default: light-dark(var(--felt-color-border-status-danger-default-on-light), var(--felt-color-border-status-danger-default-on-dark));
+    --felt-color-border-status-danger-hover: light-dark(var(--felt-color-border-status-danger-hover-on-light), var(--felt-color-border-status-danger-hover-on-dark));
+    --felt-color-border-status-danger-pressed: light-dark(var(--felt-color-border-status-danger-pressed-on-light), var(--felt-color-border-status-danger-pressed-on-dark));
+    --felt-color-border-status-danger-selected: light-dark(var(--felt-color-border-status-danger-selected-on-light), var(--felt-color-border-status-danger-selected-on-dark));
     --felt-color-border-status-info-default: light-dark(var(--felt-color-border-status-info-default-on-light), var(--felt-color-border-status-info-default-on-dark));
+    --felt-color-border-status-info-hover: light-dark(var(--felt-color-border-status-info-hover-on-light), var(--felt-color-border-status-info-hover-on-dark));
+    --felt-color-border-status-info-pressed: light-dark(var(--felt-color-border-status-info-pressed-on-light), var(--felt-color-border-status-info-pressed-on-dark));
+    --felt-color-border-status-info-selected: light-dark(var(--felt-color-border-status-info-selected-on-light), var(--felt-color-border-status-info-selected-on-dark));
     --felt-color-border-status-success-default: light-dark(var(--felt-color-border-status-success-default-on-light), var(--felt-color-border-status-success-default-on-dark));
+    --felt-color-border-status-success-hover: light-dark(var(--felt-color-border-status-success-hover-on-light), var(--felt-color-border-status-success-hover-on-dark));
+    --felt-color-border-status-success-pressed: light-dark(var(--felt-color-border-status-success-pressed-on-light), var(--felt-color-border-status-success-pressed-on-dark));
+    --felt-color-border-status-success-selected: light-dark(var(--felt-color-border-status-success-selected-on-light), var(--felt-color-border-status-success-selected-on-dark));
     --felt-color-border-status-warning-default: light-dark(var(--felt-color-border-status-warning-default-on-light), var(--felt-color-border-status-warning-default-on-dark));
+    --felt-color-border-status-warning-hover: light-dark(var(--felt-color-border-status-warning-hover-on-light), var(--felt-color-border-status-warning-hover-on-dark));
+    --felt-color-border-status-warning-pressed: light-dark(var(--felt-color-border-status-warning-pressed-on-light), var(--felt-color-border-status-warning-pressed-on-dark));
+    --felt-color-border-status-warning-selected: light-dark(var(--felt-color-border-status-warning-selected-on-light), var(--felt-color-border-status-warning-selected-on-dark));
     --felt-color-border-subtle: light-dark(var(--felt-color-border-subtle-on-light), var(--felt-color-border-subtle-on-dark));
     --felt-color-brand-primary: light-dark(var(--felt-color-brand-primary-on-light), var(--felt-color-brand-primary-on-dark));
     --felt-color-brand-secondary: light-dark(var(--felt-color-brand-secondary-on-light), var(--felt-color-brand-secondary-on-dark));
@@ -670,57 +943,117 @@
     --felt-color-canvas-secondary: light-dark(var(--felt-color-canvas-secondary-on-light), var(--felt-color-canvas-secondary-on-dark));
     --felt-color-fill-disabled: light-dark(var(--felt-color-fill-disabled-on-light), var(--felt-color-fill-disabled-on-dark));
     --felt-color-fill-interactive-brand-default: light-dark(var(--felt-color-fill-interactive-brand-default-on-light), var(--felt-color-fill-interactive-brand-default-on-dark));
-    --felt-color-fill-interactive-brand-focus: light-dark(var(--felt-color-fill-interactive-brand-focus-on-light), var(--felt-color-fill-interactive-brand-focus-on-dark));
     --felt-color-fill-interactive-brand-hover: light-dark(var(--felt-color-fill-interactive-brand-hover-on-light), var(--felt-color-fill-interactive-brand-hover-on-dark));
+    --felt-color-fill-interactive-brand-focus: light-dark(var(--felt-color-fill-interactive-brand-focus-on-light), var(--felt-color-fill-interactive-brand-focus-on-dark));
     --felt-color-fill-interactive-brand-pressed: light-dark(var(--felt-color-fill-interactive-brand-pressed-on-light), var(--felt-color-fill-interactive-brand-pressed-on-dark));
     --felt-color-fill-interactive-brand-selected: light-dark(var(--felt-color-fill-interactive-brand-selected-on-light), var(--felt-color-fill-interactive-brand-selected-on-dark));
     --felt-color-fill-interactive-control-default: light-dark(var(--felt-color-fill-interactive-control-default-on-light), var(--felt-color-fill-interactive-control-default-on-dark));
     --felt-color-fill-interactive-control-read-only: light-dark(var(--felt-color-fill-interactive-control-read-only-on-light), var(--felt-color-fill-interactive-control-read-only-on-dark));
     --felt-color-fill-interactive-default: light-dark(var(--felt-color-fill-interactive-default-on-light), var(--felt-color-fill-interactive-default-on-dark));
-    --felt-color-fill-interactive-focus: light-dark(var(--felt-color-fill-interactive-focus-on-light), var(--felt-color-fill-interactive-focus-on-dark));
     --felt-color-fill-interactive-hover: light-dark(var(--felt-color-fill-interactive-hover-on-light), var(--felt-color-fill-interactive-hover-on-dark));
+    --felt-color-fill-interactive-focus: light-dark(var(--felt-color-fill-interactive-focus-on-light), var(--felt-color-fill-interactive-focus-on-dark));
     --felt-color-fill-interactive-pressed: light-dark(var(--felt-color-fill-interactive-pressed-on-light), var(--felt-color-fill-interactive-pressed-on-dark));
     --felt-color-fill-interactive-selected: light-dark(var(--felt-color-fill-interactive-selected-on-light), var(--felt-color-fill-interactive-selected-on-dark));
     --felt-color-fill-interactive-subtle-default: light-dark(var(--felt-color-fill-interactive-subtle-default-on-light), var(--felt-color-fill-interactive-subtle-default-on-dark));
     --felt-color-fill-interactive-subtle-hover: light-dark(var(--felt-color-fill-interactive-subtle-hover-on-light), var(--felt-color-fill-interactive-subtle-hover-on-dark));
     --felt-color-fill-interactive-subtle-pressed: light-dark(var(--felt-color-fill-interactive-subtle-pressed-on-light), var(--felt-color-fill-interactive-subtle-pressed-on-dark));
     --felt-color-fill-interactive-subtle-selected: light-dark(var(--felt-color-fill-interactive-subtle-selected-on-light), var(--felt-color-fill-interactive-subtle-selected-on-dark));
+    --felt-color-fill-nonstatus-blue-default: light-dark(var(--felt-color-fill-nonstatus-blue-default-on-light), var(--felt-color-fill-nonstatus-blue-default-on-dark));
+    --felt-color-fill-nonstatus-blue-hover: light-dark(var(--felt-color-fill-nonstatus-blue-hover-on-light), var(--felt-color-fill-nonstatus-blue-hover-on-dark));
+    --felt-color-fill-nonstatus-blue-pressed: light-dark(var(--felt-color-fill-nonstatus-blue-pressed-on-light), var(--felt-color-fill-nonstatus-blue-pressed-on-dark));
+    --felt-color-fill-nonstatus-gray-default: light-dark(var(--felt-color-fill-nonstatus-gray-default-on-light), var(--felt-color-fill-nonstatus-gray-default-on-dark));
+    --felt-color-fill-nonstatus-gray-hover: light-dark(var(--felt-color-fill-nonstatus-gray-hover-on-light), var(--felt-color-fill-nonstatus-gray-hover-on-dark));
+    --felt-color-fill-nonstatus-gray-pressed: light-dark(var(--felt-color-fill-nonstatus-gray-pressed-on-light), var(--felt-color-fill-nonstatus-gray-pressed-on-dark));
+    --felt-color-fill-nonstatus-green-default: light-dark(var(--felt-color-fill-nonstatus-green-default-on-light), var(--felt-color-fill-nonstatus-green-default-on-dark));
+    --felt-color-fill-nonstatus-green-hover: light-dark(var(--felt-color-fill-nonstatus-green-hover-on-light), var(--felt-color-fill-nonstatus-green-hover-on-dark));
+    --felt-color-fill-nonstatus-green-pressed: light-dark(var(--felt-color-fill-nonstatus-green-pressed-on-light), var(--felt-color-fill-nonstatus-green-pressed-on-dark));
+    --felt-color-fill-nonstatus-orange-default: light-dark(var(--felt-color-fill-nonstatus-orange-default-on-light), var(--felt-color-fill-nonstatus-orange-default-on-dark));
+    --felt-color-fill-nonstatus-orange-hover: light-dark(var(--felt-color-fill-nonstatus-orange-hover-on-light), var(--felt-color-fill-nonstatus-orange-hover-on-dark));
+    --felt-color-fill-nonstatus-orange-pressed: light-dark(var(--felt-color-fill-nonstatus-orange-pressed-on-light), var(--felt-color-fill-nonstatus-orange-pressed-on-dark));
+    --felt-color-fill-nonstatus-purple-default: light-dark(var(--felt-color-fill-nonstatus-purple-default-on-light), var(--felt-color-fill-nonstatus-purple-default-on-dark));
+    --felt-color-fill-nonstatus-purple-hover: light-dark(var(--felt-color-fill-nonstatus-purple-hover-on-light), var(--felt-color-fill-nonstatus-purple-hover-on-dark));
+    --felt-color-fill-nonstatus-purple-pressed: light-dark(var(--felt-color-fill-nonstatus-purple-pressed-on-light), var(--felt-color-fill-nonstatus-purple-pressed-on-dark));
+    --felt-color-fill-nonstatus-red-default: light-dark(var(--felt-color-fill-nonstatus-red-default-on-light), var(--felt-color-fill-nonstatus-red-default-on-dark));
+    --felt-color-fill-nonstatus-red-hover: light-dark(var(--felt-color-fill-nonstatus-red-hover-on-light), var(--felt-color-fill-nonstatus-red-hover-on-dark));
+    --felt-color-fill-nonstatus-red-pressed: light-dark(var(--felt-color-fill-nonstatus-red-pressed-on-light), var(--felt-color-fill-nonstatus-red-pressed-on-dark));
+    --felt-color-fill-nonstatus-teal-default: light-dark(var(--felt-color-fill-nonstatus-teal-default-on-light), var(--felt-color-fill-nonstatus-teal-default-on-dark));
+    --felt-color-fill-nonstatus-teal-hover: light-dark(var(--felt-color-fill-nonstatus-teal-hover-on-light), var(--felt-color-fill-nonstatus-teal-hover-on-dark));
+    --felt-color-fill-nonstatus-teal-pressed: light-dark(var(--felt-color-fill-nonstatus-teal-pressed-on-light), var(--felt-color-fill-nonstatus-teal-pressed-on-dark));
+    --felt-color-fill-nonstatus-yellow-default: light-dark(var(--felt-color-fill-nonstatus-yellow-default-on-light), var(--felt-color-fill-nonstatus-yellow-default-on-dark));
+    --felt-color-fill-nonstatus-yellow-hover: light-dark(var(--felt-color-fill-nonstatus-yellow-hover-on-light), var(--felt-color-fill-nonstatus-yellow-hover-on-dark));
+    --felt-color-fill-nonstatus-yellow-pressed: light-dark(var(--felt-color-fill-nonstatus-yellow-pressed-on-light), var(--felt-color-fill-nonstatus-yellow-pressed-on-dark));
+    --felt-color-fill-status-custom-default: light-dark(var(--felt-color-fill-status-custom-default-on-light), var(--felt-color-fill-status-custom-default-on-dark));
+    --felt-color-fill-status-custom-hover: light-dark(var(--felt-color-fill-status-custom-hover-on-light), var(--felt-color-fill-status-custom-hover-on-dark));
+    --felt-color-fill-status-custom-pressed: light-dark(var(--felt-color-fill-status-custom-pressed-on-light), var(--felt-color-fill-status-custom-pressed-on-dark));
+    --felt-color-fill-status-custom-selected: light-dark(var(--felt-color-fill-status-custom-selected-on-light), var(--felt-color-fill-status-custom-selected-on-dark));
     --felt-color-fill-status-danger-default: light-dark(var(--felt-color-fill-status-danger-default-on-light), var(--felt-color-fill-status-danger-default-on-dark));
+    --felt-color-fill-status-danger-hover: light-dark(var(--felt-color-fill-status-danger-hover-on-light), var(--felt-color-fill-status-danger-hover-on-dark));
+    --felt-color-fill-status-danger-pressed: light-dark(var(--felt-color-fill-status-danger-pressed-on-light), var(--felt-color-fill-status-danger-pressed-on-dark));
+    --felt-color-fill-status-danger-selected: light-dark(var(--felt-color-fill-status-danger-selected-on-light), var(--felt-color-fill-status-danger-selected-on-dark));
     --felt-color-fill-status-info-default: light-dark(var(--felt-color-fill-status-info-default-on-light), var(--felt-color-fill-status-info-default-on-dark));
+    --felt-color-fill-status-info-hover: light-dark(var(--felt-color-fill-status-info-hover-on-light), var(--felt-color-fill-status-info-hover-on-dark));
+    --felt-color-fill-status-info-pressed: light-dark(var(--felt-color-fill-status-info-pressed-on-light), var(--felt-color-fill-status-info-pressed-on-dark));
+    --felt-color-fill-status-info-selected: light-dark(var(--felt-color-fill-status-info-selected-on-light), var(--felt-color-fill-status-info-selected-on-dark));
     --felt-color-fill-status-success-default: light-dark(var(--felt-color-fill-status-success-default-on-light), var(--felt-color-fill-status-success-default-on-dark));
+    --felt-color-fill-status-success-hover: light-dark(var(--felt-color-fill-status-success-hover-on-light), var(--felt-color-fill-status-success-hover-on-dark));
+    --felt-color-fill-status-success-pressed: light-dark(var(--felt-color-fill-status-success-pressed-on-light), var(--felt-color-fill-status-success-pressed-on-dark));
+    --felt-color-fill-status-success-selected: light-dark(var(--felt-color-fill-status-success-selected-on-light), var(--felt-color-fill-status-success-selected-on-dark));
     --felt-color-fill-status-warning-default: light-dark(var(--felt-color-fill-status-warning-default-on-light), var(--felt-color-fill-status-warning-default-on-dark));
+    --felt-color-fill-status-warning-hover: light-dark(var(--felt-color-fill-status-warning-hover-on-light), var(--felt-color-fill-status-warning-hover-on-dark));
+    --felt-color-fill-status-warning-pressed: light-dark(var(--felt-color-fill-status-warning-pressed-on-light), var(--felt-color-fill-status-warning-pressed-on-dark));
+    --felt-color-fill-status-warning-selected: light-dark(var(--felt-color-fill-status-warning-selected-on-light), var(--felt-color-fill-status-warning-selected-on-dark));
     --felt-color-icon-brand: light-dark(var(--felt-color-icon-brand-on-light), var(--felt-color-icon-brand-on-dark));
     --felt-color-icon-disabled: light-dark(var(--felt-color-icon-disabled-on-light), var(--felt-color-icon-disabled-on-dark));
+    --felt-color-icon-favorite-default: light-dark(var(--felt-color-icon-favorite-default-on-light), var(--felt-color-icon-favorite-default-on-dark));
+    --felt-color-icon-favorite-hover: light-dark(var(--felt-color-icon-favorite-hover-on-light), var(--felt-color-icon-favorite-hover-on-dark));
+    --felt-color-icon-favorite-pressed: light-dark(var(--felt-color-icon-favorite-pressed-on-light), var(--felt-color-icon-favorite-pressed-on-dark));
     --felt-color-icon-interactive-default: light-dark(var(--felt-color-icon-interactive-default-on-light), var(--felt-color-icon-interactive-default-on-dark));
-    --felt-color-icon-interactive-focus: light-dark(var(--felt-color-icon-interactive-focus-on-light), var(--felt-color-icon-interactive-focus-on-dark));
     --felt-color-icon-interactive-hover: light-dark(var(--felt-color-icon-interactive-hover-on-light), var(--felt-color-icon-interactive-hover-on-dark));
+    --felt-color-icon-interactive-focus: light-dark(var(--felt-color-icon-interactive-focus-on-light), var(--felt-color-icon-interactive-focus-on-dark));
     --felt-color-icon-interactive-pressed: light-dark(var(--felt-color-icon-interactive-pressed-on-light), var(--felt-color-icon-interactive-pressed-on-dark));
     --felt-color-icon-interactive-selected: light-dark(var(--felt-color-icon-interactive-selected-on-light), var(--felt-color-icon-interactive-selected-on-dark));
     --felt-color-icon-interactive-subtle-default: light-dark(var(--felt-color-icon-interactive-subtle-default-on-light), var(--felt-color-icon-interactive-subtle-default-on-dark));
-    --felt-color-icon-interactive-subtle-focus: light-dark(var(--felt-color-icon-interactive-subtle-focus-on-light), var(--felt-color-icon-interactive-subtle-focus-on-dark));
     --felt-color-icon-interactive-subtle-hover: light-dark(var(--felt-color-icon-interactive-subtle-hover-on-light), var(--felt-color-icon-interactive-subtle-hover-on-dark));
+    --felt-color-icon-interactive-subtle-focus: light-dark(var(--felt-color-icon-interactive-subtle-focus-on-light), var(--felt-color-icon-interactive-subtle-focus-on-dark));
     --felt-color-icon-interactive-subtle-pressed: light-dark(var(--felt-color-icon-interactive-subtle-pressed-on-light), var(--felt-color-icon-interactive-subtle-pressed-on-dark));
     --felt-color-icon-interactive-subtle-selected: light-dark(var(--felt-color-icon-interactive-subtle-selected-on-light), var(--felt-color-icon-interactive-subtle-selected-on-dark));
-    --felt-color-icon-inverse: light-dark(var(--felt-color-icon-inverse-on-light), var(--felt-color-icon-inverse-on-dark));
+    --felt-color-icon-nonstatus-on-blue: light-dark(var(--felt-color-icon-nonstatus-on-blue-on-light), var(--felt-color-icon-nonstatus-on-blue-on-dark));
+    --felt-color-icon-nonstatus-on-gray: light-dark(var(--felt-color-icon-nonstatus-on-gray-on-light), var(--felt-color-icon-nonstatus-on-gray-on-dark));
+    --felt-color-icon-nonstatus-on-green: light-dark(var(--felt-color-icon-nonstatus-on-green-on-light), var(--felt-color-icon-nonstatus-on-green-on-dark));
+    --felt-color-icon-nonstatus-on-orange: light-dark(var(--felt-color-icon-nonstatus-on-orange-on-light), var(--felt-color-icon-nonstatus-on-orange-on-dark));
+    --felt-color-icon-nonstatus-on-purple: light-dark(var(--felt-color-icon-nonstatus-on-purple-on-light), var(--felt-color-icon-nonstatus-on-purple-on-dark));
+    --felt-color-icon-nonstatus-on-red: light-dark(var(--felt-color-icon-nonstatus-on-red-on-light), var(--felt-color-icon-nonstatus-on-red-on-dark));
+    --felt-color-icon-nonstatus-on-teal: light-dark(var(--felt-color-icon-nonstatus-on-teal-on-light), var(--felt-color-icon-nonstatus-on-teal-on-dark));
+    --felt-color-icon-nonstatus-on-yellow: light-dark(var(--felt-color-icon-nonstatus-on-yellow-on-light), var(--felt-color-icon-nonstatus-on-yellow-on-dark));
     --felt-color-icon-on-brand: light-dark(var(--felt-color-icon-on-brand-on-light), var(--felt-color-icon-on-brand-on-dark));
     --felt-color-icon-on-disabled: light-dark(var(--felt-color-icon-on-disabled-on-light), var(--felt-color-icon-on-disabled-on-dark));
     --felt-color-icon-on-interactive: light-dark(var(--felt-color-icon-on-interactive-on-light), var(--felt-color-icon-on-interactive-on-dark));
+    --felt-color-icon-on-inverse: light-dark(var(--felt-color-icon-on-inverse-on-light), var(--felt-color-icon-on-inverse-on-dark));
     --felt-color-icon-primary: light-dark(var(--felt-color-icon-primary-on-light), var(--felt-color-icon-primary-on-dark));
     --felt-color-icon-secondary: light-dark(var(--felt-color-icon-secondary-on-light), var(--felt-color-icon-secondary-on-dark));
+    --felt-color-icon-status-custom-default: light-dark(var(--felt-color-icon-status-custom-default-on-light), var(--felt-color-icon-status-custom-default-on-dark));
     --felt-color-icon-status-danger-default: light-dark(var(--felt-color-icon-status-danger-default-on-light), var(--felt-color-icon-status-danger-default-on-dark));
     --felt-color-icon-status-info-default: light-dark(var(--felt-color-icon-status-info-default-on-light), var(--felt-color-icon-status-info-default-on-dark));
+    --felt-color-icon-status-on-custom: light-dark(var(--felt-color-icon-status-on-custom-on-light), var(--felt-color-icon-status-on-custom-on-dark));
+    --felt-color-icon-status-on-danger: light-dark(var(--felt-color-icon-status-on-danger-on-light), var(--felt-color-icon-status-on-danger-on-dark));
+    --felt-color-icon-status-on-info: light-dark(var(--felt-color-icon-status-on-info-on-light), var(--felt-color-icon-status-on-info-on-dark));
+    --felt-color-icon-status-on-success: light-dark(var(--felt-color-icon-status-on-success-on-light), var(--felt-color-icon-status-on-success-on-dark));
+    --felt-color-icon-status-on-warning: light-dark(var(--felt-color-icon-status-on-warning-on-light), var(--felt-color-icon-status-on-warning-on-dark));
     --felt-color-icon-status-success-default: light-dark(var(--felt-color-icon-status-success-default-on-light), var(--felt-color-icon-status-success-default-on-dark));
     --felt-color-icon-status-warning-default: light-dark(var(--felt-color-icon-status-warning-default-on-light), var(--felt-color-icon-status-warning-default-on-dark));
     --felt-color-interactive-primary: light-dark(var(--felt-color-interactive-primary-on-light), var(--felt-color-interactive-primary-on-dark));
     --felt-color-interactive-secondary: light-dark(var(--felt-color-interactive-secondary-on-light), var(--felt-color-interactive-secondary-on-dark));
     --felt-color-shadow-md: light-dark(var(--felt-color-shadow-md-on-light), var(--felt-color-shadow-md-on-dark));
-    --felt-color-status-caution: light-dark(var(--felt-color-status-caution-on-light), var(--felt-color-status-caution-on-dark));
+    --felt-color-status-custom: light-dark(var(--felt-color-status-custom-on-light), var(--felt-color-status-custom-on-dark));
     --felt-color-status-danger: light-dark(var(--felt-color-status-danger-on-light), var(--felt-color-status-danger-on-dark));
     --felt-color-status-info: light-dark(var(--felt-color-status-info-on-light), var(--felt-color-status-info-on-dark));
     --felt-color-status-success: light-dark(var(--felt-color-status-success-on-light), var(--felt-color-status-success-on-dark));
     --felt-color-status-warning: light-dark(var(--felt-color-status-warning-on-light), var(--felt-color-status-warning-on-dark));
-    --felt-color-surface-floating: light-dark(var(--felt-color-surface-floating-on-light), var(--felt-color-surface-floating-on-dark));
+    --felt-color-surface-floating-primary: light-dark(var(--felt-color-surface-floating-primary-on-light), var(--felt-color-surface-floating-primary-on-dark));
+    --felt-color-surface-floating-secondary: light-dark(var(--felt-color-surface-floating-secondary-on-light), var(--felt-color-surface-floating-secondary-on-dark));
     --felt-color-surface-glass: light-dark(var(--felt-color-surface-glass-on-light), var(--felt-color-surface-glass-on-dark));
+    --felt-color-surface-inverse: light-dark(var(--felt-color-surface-inverse-on-light), var(--felt-color-surface-inverse-on-dark));
+    --felt-color-surface-on-secondary: light-dark(var(--felt-color-surface-on-secondary-on-light), var(--felt-color-surface-on-secondary-on-dark));
     --felt-color-surface-primary: light-dark(var(--felt-color-surface-primary-on-light), var(--felt-color-surface-primary-on-dark));
     --felt-color-surface-secondary: light-dark(var(--felt-color-surface-secondary-on-light), var(--felt-color-surface-secondary-on-dark));
     --felt-color-text-brand: light-dark(var(--felt-color-text-brand-on-light), var(--felt-color-text-brand-on-dark));
@@ -728,27 +1061,40 @@
     --felt-color-text-interactive-control-placeholder: light-dark(var(--felt-color-text-interactive-control-placeholder-on-light), var(--felt-color-text-interactive-control-placeholder-on-dark));
     --felt-color-text-interactive-control-required: light-dark(var(--felt-color-text-interactive-control-required-on-light), var(--felt-color-text-interactive-control-required-on-dark));
     --felt-color-text-interactive-default: light-dark(var(--felt-color-text-interactive-default-on-light), var(--felt-color-text-interactive-default-on-dark));
-    --felt-color-text-interactive-focus: light-dark(var(--felt-color-text-interactive-focus-on-light), var(--felt-color-text-interactive-focus-on-dark));
     --felt-color-text-interactive-hover: light-dark(var(--felt-color-text-interactive-hover-on-light), var(--felt-color-text-interactive-hover-on-dark));
+    --felt-color-text-interactive-focus: light-dark(var(--felt-color-text-interactive-focus-on-light), var(--felt-color-text-interactive-focus-on-dark));
     --felt-color-text-interactive-link-default: light-dark(var(--felt-color-text-interactive-link-default-on-light), var(--felt-color-text-interactive-link-default-on-dark));
-    --felt-color-text-interactive-link-focus: light-dark(var(--felt-color-text-interactive-link-focus-on-light), var(--felt-color-text-interactive-link-focus-on-dark));
     --felt-color-text-interactive-link-hover: light-dark(var(--felt-color-text-interactive-link-hover-on-light), var(--felt-color-text-interactive-link-hover-on-dark));
+    --felt-color-text-interactive-link-focus: light-dark(var(--felt-color-text-interactive-link-focus-on-light), var(--felt-color-text-interactive-link-focus-on-dark));
     --felt-color-text-interactive-pressed: light-dark(var(--felt-color-text-interactive-pressed-on-light), var(--felt-color-text-interactive-pressed-on-dark));
     --felt-color-text-interactive-selected: light-dark(var(--felt-color-text-interactive-selected-on-light), var(--felt-color-text-interactive-selected-on-dark));
     --felt-color-text-interactive-subtle-default: light-dark(var(--felt-color-text-interactive-subtle-default-on-light), var(--felt-color-text-interactive-subtle-default-on-dark));
     --felt-color-text-interactive-subtle-hover: light-dark(var(--felt-color-text-interactive-subtle-hover-on-light), var(--felt-color-text-interactive-subtle-hover-on-dark));
     --felt-color-text-interactive-subtle-pressed: light-dark(var(--felt-color-text-interactive-subtle-pressed-on-light), var(--felt-color-text-interactive-subtle-pressed-on-dark));
     --felt-color-text-interactive-subtle-selected: light-dark(var(--felt-color-text-interactive-subtle-selected-on-light), var(--felt-color-text-interactive-subtle-selected-on-dark));
-    --felt-color-text-inverse: light-dark(var(--felt-color-text-inverse-on-light), var(--felt-color-text-inverse-on-dark));
+    --felt-color-text-nonstatus-on-blue: light-dark(var(--felt-color-text-nonstatus-on-blue-on-light), var(--felt-color-text-nonstatus-on-blue-on-dark));
+    --felt-color-text-nonstatus-on-gray: light-dark(var(--felt-color-text-nonstatus-on-gray-on-light), var(--felt-color-text-nonstatus-on-gray-on-dark));
+    --felt-color-text-nonstatus-on-green: light-dark(var(--felt-color-text-nonstatus-on-green-on-light), var(--felt-color-text-nonstatus-on-green-on-dark));
+    --felt-color-text-nonstatus-on-orange: light-dark(var(--felt-color-text-nonstatus-on-orange-on-light), var(--felt-color-text-nonstatus-on-orange-on-dark));
+    --felt-color-text-nonstatus-on-purple: light-dark(var(--felt-color-text-nonstatus-on-purple-on-light), var(--felt-color-text-nonstatus-on-purple-on-dark));
+    --felt-color-text-nonstatus-on-red: light-dark(var(--felt-color-text-nonstatus-on-red-on-light), var(--felt-color-text-nonstatus-on-red-on-dark));
+    --felt-color-text-nonstatus-on-teal: light-dark(var(--felt-color-text-nonstatus-on-teal-on-light), var(--felt-color-text-nonstatus-on-teal-on-dark));
+    --felt-color-text-nonstatus-on-yellow: light-dark(var(--felt-color-text-nonstatus-on-yellow-on-light), var(--felt-color-text-nonstatus-on-yellow-on-dark));
     --felt-color-text-on-brand: light-dark(var(--felt-color-text-on-brand-on-light), var(--felt-color-text-on-brand-on-dark));
     --felt-color-text-on-disabled: light-dark(var(--felt-color-text-on-disabled-on-light), var(--felt-color-text-on-disabled-on-dark));
     --felt-color-text-on-interactive: light-dark(var(--felt-color-text-on-interactive-on-light), var(--felt-color-text-on-interactive-on-dark));
+    --felt-color-text-on-inverse: light-dark(var(--felt-color-text-on-inverse-on-light), var(--felt-color-text-on-inverse-on-dark));
     --felt-color-text-primary: light-dark(var(--felt-color-text-primary-on-light), var(--felt-color-text-primary-on-dark));
     --felt-color-text-secondary: light-dark(var(--felt-color-text-secondary-on-light), var(--felt-color-text-secondary-on-dark));
     --felt-color-text-status-danger-default: light-dark(var(--felt-color-text-status-danger-default-on-light), var(--felt-color-text-status-danger-default-on-dark));
     --felt-color-text-status-danger-hover: light-dark(var(--felt-color-text-status-danger-hover-on-light), var(--felt-color-text-status-danger-hover-on-dark));
     --felt-color-text-status-danger-pressed: light-dark(var(--felt-color-text-status-danger-pressed-on-light), var(--felt-color-text-status-danger-pressed-on-dark));
     --felt-color-text-status-danger-selected: light-dark(var(--felt-color-text-status-danger-selected-on-light), var(--felt-color-text-status-danger-selected-on-dark));
+    --felt-color-text-status-on-caution: light-dark(var(--felt-color-text-status-on-caution-on-light), var(--felt-color-text-status-on-caution-on-dark));
+    --felt-color-text-status-on-danger: light-dark(var(--felt-color-text-status-on-danger-on-light), var(--felt-color-text-status-on-danger-on-dark));
+    --felt-color-text-status-on-info: light-dark(var(--felt-color-text-status-on-info-on-light), var(--felt-color-text-status-on-info-on-dark));
+    --felt-color-text-status-on-success: light-dark(var(--felt-color-text-status-on-success-on-light), var(--felt-color-text-status-on-success-on-dark));
+    --felt-color-text-status-on-warning: light-dark(var(--felt-color-text-status-on-warning-on-light), var(--felt-color-text-status-on-warning-on-dark));
     --felt-color-text-decoration-default: light-dark(var(--felt-color-text-decoration-default-on-light), var(--felt-color-text-decoration-default-on-dark));
     --felt-color-text-decoration-focus: light-dark(var(--felt-color-text-decoration-focus-on-light), var(--felt-color-text-decoration-focus-on-dark));
     --felt-color-text-decoration-hover: light-dark(var(--felt-color-text-decoration-hover-on-light), var(--felt-color-text-decoration-hover-on-dark));
