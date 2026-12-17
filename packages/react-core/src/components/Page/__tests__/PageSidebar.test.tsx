@@ -12,17 +12,6 @@ test(`Renders with ${styles.pageSidebarMain} wrapper`, () => {
 
 test('supports custom sidebar header content', () => {
   render(
-    <PageSidebar>
-      <PageSidebarHeader>Sidebar title</PageSidebarHeader>
-      <PageSidebarBody>Navigation</PageSidebarBody>
-    </PageSidebar>
-  );
-
-  expect(screen.getByText('Sidebar title')).toHaveClass(styles.pageSidebarTitle);
-});
-
-test('supports custom sidebar header content', () => {
-  render(
     <PageSidebar header="Sidebar title">
       <PageSidebarBody>Navigation</PageSidebarBody>
     </PageSidebar>

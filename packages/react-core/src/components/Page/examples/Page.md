@@ -61,7 +61,7 @@ By default, the last `<PageSidebarBody>` will grow to fill the available vertica
 
 ### Sidebar header
 
-Use `<PageSidebarHeader>` to add a title within the sidebar. It should be the first element passed to the `<PageSidebar>` children.
+To set a title and header for the sidebar, use the `header` prop on `<PageSidebar>`.
 
 ```ts file="./PageWithSidebarHeader.tsx"
 

@@ -54,7 +54,7 @@ export const PageWithSidebarHeader: React.FunctionComponent = () => {
   );
 
   const sidebar = (
-    <PageSidebar header="Sidebar title">
+    <PageSidebar header="Sidebar title" isSidebarOpen={isSidebarOpen} id="sidebar-with-header">
       <PageSidebarBody>Navigation</PageSidebarBody>
     </PageSidebar>
   );
