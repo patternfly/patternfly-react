@@ -58,6 +58,14 @@ By default, the last `<PageSidebarBody>` will grow to fill the available vertica
 
 ```
 
+### Sidebar header
+
+To set a title and header for the sidebar, use the `header` prop on `<PageSidebar>`.
+
+```ts file="./PageWithSidebarHeader.tsx"
+
+```
+
 ### Horizontal navigation
 
 To add horizontal navigation to the top of a `<Page>`, add the navigation inside of a `<ToolbarItem>` in the `<Toolbar>` that is passed to the `<MastheadContent>` of the `<Masthead>`.

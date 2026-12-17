@@ -8,6 +8,8 @@ export interface PageSidebarProps extends React.HTMLProps<HTMLDivElement> {
   className?: string;
   /** Content rendered inside the page sidebar (e.g. <PageSidebarBody /> */
   children?: React.ReactNode;
+  /** Header content rendered inside the page sidebar */
+  header?: React.ReactNode;
   /**
    * If true, manages the sidebar open/close state and there is no need to pass the isSidebarOpen boolean into
    * the sidebar component or add a callback onSidebarToggle function into the Masthead component
@@ -32,6 +34,7 @@ export const PageSidebar: React.FunctionComponent<PageSidebarProps> = ({
   children,
   isSidebarOpen = true,
   id = 'page-sidebar',
+  header,
   ...props
 }: PageSidebarProps) => (
   <PageContextConsumer>
@@ -51,7 +54,14 @@ export const PageSidebar: React.FunctionComponent<PageSidebarProps> = ({
           {...props}
         >
           <PageSidebarContext.Provider value={{ isSidebarOpen: sidebarOpen }}>
-            <div className={css(styles.pageSidebarMain)}>{children}</div>
+            <div className={css(styles.pageSidebarMain)}>
+              {header && (
+                <div className={css(styles.pageSidebarHeader)}>
+                  <h2 className={css(styles.pageSidebarTitle)}>{header}</h2>
+                </div>
+              )}
+              {children}
+            </div>
           </PageSidebarContext.Provider>
         </div>
       );
