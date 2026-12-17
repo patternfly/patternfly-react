@@ -222,9 +222,7 @@ test('Renders text input as invalid when requiredDateOptions.isRequired is true 
 test('does not select a day when the open date picker becomes disabled', async () => {
   const user = userEvent.setup();
   const onChange = jest.fn();
-  const picker = (isDisabled: boolean) => (
-    <DatePicker isDisabled={isDisabled} value="2020-03-17" onChange={onChange} />
-  );
+  const picker = (isDisabled: boolean) => <DatePicker isDisabled={isDisabled} value="2020-03-17" onChange={onChange} />;
   const { rerender } = render(picker(false));
 
   await user.click(screen.getByRole('button', { name: 'Toggle date picker' }));

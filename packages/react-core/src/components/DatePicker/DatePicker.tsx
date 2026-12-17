@@ -317,6 +317,7 @@ const DatePickerBase = (
         appendTo={appendTo}
         triggerRef={triggerRef}
         {...popoverProps}
+        // This must come after `{...popoverProps}` so the internal visibility wins and isDisabled can force the calendar closed.
         isVisible={!isDisabled && (popoverProps?.isVisible ?? popoverOpen)}
       >
         <div className={styles.datePickerInput} ref={triggerRef}>
