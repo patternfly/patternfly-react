@@ -80,7 +80,6 @@ A 0 0 0 0 1, 225, 74.8
 L 225, 104.8 
 A 0 0 0 0 1, 225, 104.8 
  z"
-          index="0"
           role="presentation"
           shape-rendering="auto"
           style="fill: var(--pf-v6-chart-bullet--comparative-measure--error--Fill--Color, #b1380b); stroke: var(--pf-v6-chart-bullet--comparative-measure--error--stroke--Color, #b1380b); padding: 8px; stroke-width: 1;"
