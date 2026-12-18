@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@adobe/css-tools": "^4.5.0",
-    "@patternfly/patternfly": "6.7.0-prerelease.14",
+    "@patternfly/patternfly": "6.8.0-prerelease.2",
     "fs-extra": "^11.4.1"
   }
 }

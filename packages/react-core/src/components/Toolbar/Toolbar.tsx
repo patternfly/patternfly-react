@@ -17,10 +17,14 @@ export enum ToolbarColorVariant {
 }
 
 export interface ToolbarProps extends React.HTMLProps<HTMLDivElement>, OUIAProps {
-  /** Optional callback for clearing all filters in the toolbar */
+  /** Optional callback for clearing all filters in the toolbar. The "Clear all filters" button is only rendered when this callback is provided. */
   clearAllFilters?: () => void;
   /** Text to display in the clear all filters button */
   clearFiltersButtonText?: string;
+  /** Flag indicating the "Clear all filters" button should be rendered even when no ToolbarFilter labels are applied. The button is only rendered when clearAllFilters is also provided. */
+  showClearFiltersButton?: boolean;
+  /** Flag indicating the filter labels and the "Clear all filters" button should be rendered on the same line. */
+  isLabelGroupInline?: boolean;
   /** Custom content appended to the filter generated label group. To maintain spacing and styling, each node should be wrapped in a ToolbarItem or ToolbarGroup. This property will remove the default "Clear all filters" button. */
   customLabelGroupContent?: React.ReactNode;
   /** The breakpoint at which the listed filters in label groups are collapsed down to a summary */
@@ -186,6 +190,8 @@ class Toolbar extends Component<ToolbarProps, ToolbarState> {
       hasNoPadding,
       clearAllFilters,
       clearFiltersButtonText,
+      showClearFiltersButton: showClearFiltersButtonProp,
+      isLabelGroupInline,
       collapseListedFiltersBreakpoint,
       isExpanded: isExpandedProp,
       toggleIsExpanded,
@@ -211,7 +217,10 @@ class Toolbar extends Component<ToolbarProps, ToolbarState> {
     const isToggleManaged = this.isToggleManaged();
     const isExpanded = isToggleManaged ? isManagedToggleExpanded : isExpandedProp;
     const numberOfFilters = this.getNumberOfFilters();
-    const showClearFiltersButton = numberOfFilters > 0;
+    // The button requires a handler to be useful. When shown explicitly, it can
+    // also be rendered while no ToolbarFilter labels are applied, such as when a
+    // search input is treated as a filter.
+    const showClearFiltersButton = !!clearAllFilters && (numberOfFilters > 0 || !!showClearFiltersButtonProp);
 
     return (
       <PageContext.Consumer>
@@ -269,6 +278,7 @@ class Toolbar extends Component<ToolbarProps, ToolbarState> {
                   clearFiltersButtonText={clearFiltersButtonText}
                   numberOfFilters={numberOfFilters}
                   numberOfFiltersText={numberOfFiltersText}
+                  isLabelGroupInline={isLabelGroupInline}
                   collapseListedFiltersBreakpoint={collapseListedFiltersBreakpoint}
                   customLabelGroupContent={customLabelGroupContent}
                 />
