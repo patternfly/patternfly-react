@@ -1,6 +1,7 @@
 import { defineConfig } from 'cypress';
 
 export default defineConfig({
+  defaultBrowser: 'chrome',
   e2e: {
     specPattern: 'cypress/integration/**/*.spec.ts',
     video: false,
