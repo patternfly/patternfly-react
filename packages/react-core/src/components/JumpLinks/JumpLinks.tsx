@@ -121,7 +121,12 @@ export const JumpLinks: React.FunctionComponent<JumpLinksProps> = ({
   if (!normalizedAriaLabel && typeof label === 'string' && label.trim()) {
     normalizedAriaLabel = label;
   }
-  if (!consumerLabelledBy && !normalizedAriaLabel && !(hasUsableLabel && (alwaysShowLabel || expandable)) && !(expandable && normalizedToggleAriaLabel)) {
+  if (
+    !consumerLabelledBy &&
+    !normalizedAriaLabel &&
+    !(hasUsableLabel && (alwaysShowLabel || expandable)) &&
+    !(expandable && normalizedToggleAriaLabel)
+  ) {
     // eslint-disable-next-line no-console
     console.warn(
       'JumpLinks: for accessibility reasons, an aria-label or aria-labelledby should be specified if no label is provided'
