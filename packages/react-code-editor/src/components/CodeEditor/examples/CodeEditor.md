@@ -9,6 +9,7 @@ Note: Code editor lives in its own package at [@patternfly/react-code-editor](ht
 
 import { Fragment, useState } from 'react';
 import { CodeEditor, CodeEditorControl, Language } from '@patternfly/react-code-editor';
+import { DropzoneErrorCode } from '@patternfly/react-core';
 import RhUiSettingsFillIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-settings-fill-icon';
 import HashtagIcon from '@patternfly/react-icons/dist/esm/icons/hashtag-icon';
 import MapIcon from '@patternfly/react-icons/dist/esm/icons/map-icon';
@@ -48,6 +49,14 @@ These examples below are the shortcuts that we recommend describing in the popov
 ### With actions
 
 ```ts file="./CodeEditorWithActions.tsx"
+
+```
+
+### With upload error handling
+
+Any [props accepted by `react-dropzone`'s `Dropzone` component](https://react-dropzone.js.org/#!/Dropzone), except `multiple`, can be passed as a `dropzoneProps` object to customize file uploads, such as restricting the size and type of files allowed. Use `dropzoneProps.onDropRejected` to respond to rejected files and `onReadFailed` to respond to files that can't be read. In both cases, the existing code is kept. The following example only accepts JSON files no larger than 1 KB.
+
+```ts file="./CodeEditorUploadErrors.tsx"
 
 ```
 
