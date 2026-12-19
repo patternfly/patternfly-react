@@ -51,6 +51,14 @@ These examples below are the shortcuts that we recommend describing in the popov
 
 ```
 
+### With upload error handling
+
+Any [props accepted by `react-dropzone`'s `Dropzone` component](https://react-dropzone.js.org/#!/Dropzone), except `multiple`, can be passed as a `dropzoneProps` object to customize file uploads, such as restricting the size and type of files allowed. Use `dropzoneProps.onDropRejected` to respond to rejected files and `onReadFailed` to respond to files that can't be read. In both cases, the existing code is kept. The following example only accepts JSON files no larger than 1 KB.
+
+```ts file="./CodeEditorUploadErrors.tsx"
+
+```
+
 ### With custom control
 
 ```ts file="CodeEditorCustomControl.tsx"
