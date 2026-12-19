@@ -21,7 +21,7 @@ import RhUiUploadIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-upload-
 import RhUiDownloadIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-download-icon';
 import RhUiCodeIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-code-icon';
 import RhUiQuestionMarkCircleIcon from '@patternfly/react-icons/dist/esm/icons/rh-ui-question-mark-circle-icon';
-import Dropzone, { FileRejection } from 'react-dropzone';
+import Dropzone, { DropEvent, DropzoneOptions, FileRejection } from 'react-dropzone';
 import { CodeEditorContext } from './CodeEditorUtils';
 import { CodeEditorControl } from './CodeEditorControl';
 import { defineThemes } from './CodeEditorTheme';
@@ -135,6 +135,9 @@ export interface CodeEditorProps extends Omit<HTMLProps<HTMLDivElement>, 'onChan
   downloadButtonToolTipText?: string;
   /** Name of the file if user downloads code to local file. */
   downloadFileName?: string;
+  /** Optional extra props to customize react-dropzone. The code editor only supports uploading a single
+   * file, so `multiple` is always false. */
+  dropzoneProps?: Partial<Omit<DropzoneOptions, 'multiple'>>;
   /** Additional props to pass to the monaco editor. */
   editorProps?: EditorProps;
   /** Content to display in space of the code editor when there is no code to display. */
@@ -193,6 +196,8 @@ export interface CodeEditorProps extends Omit<HTMLProps<HTMLDivElement>, 'onChan
    * monaco editor and the monaco instance.
    */
   onEditorDidMount?: EditorDidMount;
+  /** A callback for when the FileReader API fails to read an uploaded file. The existing code is kept. */
+  onReadFailed?: (event: DropEvent, error: DOMException, fileHandle: File) => void;
   /** Refer to Monaco interface {monaco.editor.IStandaloneEditorConstructionOptions}. */
   options?: editor.IStandaloneEditorConstructionOptions;
   /** Refer to Monaco interface {monaco.editor.IEditorOverrideServices}. */
@@ -278,6 +283,7 @@ export const CodeEditor = ({
   downloadButtonAriaLabel = 'Download code',
   downloadButtonToolTipText = 'Download',
   downloadFileName = Date.now().toString(),
+  dropzoneProps = {},
   editorProps,
   emptyState = '',
   emptyStateBody = 'Drag and drop a file or upload one.',
@@ -303,6 +309,7 @@ export const CodeEditor = ({
   onCodeChange = () => {},
   onDownload = defaultOnDownload,
   onEditorDidMount = () => {},
+  onReadFailed,
   options = {},
   overrideServices = {},
   shortcutsPopoverButtonText = 'View Shortcuts',
@@ -407,30 +414,36 @@ export const CodeEditor = ({
       reader.readAsText(fileHandle);
     });
 
-  const onDropAccepted = (acceptedFiles: File[]) => {
+  const onDropAccepted = (acceptedFiles: File[], event: DropEvent) => {
     if (acceptedFiles.length > 0) {
       const fileHandle = acceptedFiles[0];
-      handleFileChange(''); // Show the filename while reading
       handleFileReadStarted();
-      readFile(fileHandle)
-        .then((data) => {
+      readFile(fileHandle).then(
+        (data) => {
           handleFileReadFinished();
           setShowEmptyState(false);
           handleFileChange(data);
-        })
-        .catch((error: DOMException) => {
-          // eslint-disable-next-line no-console
-          console.error('error', error);
+        },
+        (error: DOMException) => {
           handleFileReadFinished();
-          handleFileChange('');
-        });
+          if (onReadFailed) {
+            onReadFailed(event, error, fileHandle);
+          } else {
+            // eslint-disable-next-line no-console
+            console.error('error', error);
+          }
+        }
+      );
     }
+    dropzoneProps.onDropAccepted?.(acceptedFiles, event);
   };
 
-  const onDropRejected = (rejectedFiles: FileRejection[]) => {
-    if (rejectedFiles.length > 0) {
+  const onDropRejected = (rejectedFiles: FileRejection[], event: DropEvent) => {
+    if (dropzoneProps.onDropRejected) {
+      dropzoneProps.onDropRejected(rejectedFiles, event);
+    } else if (rejectedFiles.length > 0) {
       // eslint-disable-next-line no-console
-      console.error('There was an error accepting that dropped file'); // TODO
+      console.error('There was an error accepting that dropped file');
     }
   };
 
@@ -475,7 +488,7 @@ export const CodeEditor = ({
   }, [isHighContrastTheme, isDarkTheme]);
 
   return (
-    <Dropzone multiple={false} onDropAccepted={onDropAccepted} onDropRejected={onDropRejected}>
+    <Dropzone {...dropzoneProps} multiple={false} onDropAccepted={onDropAccepted} onDropRejected={onDropRejected}>
       {({ getRootProps, getInputProps, isDragActive, open }) => {
         const hiddenFileInput = <input {...getInputProps()} /* hidden, necessary for react-dropzone */ hidden />;
 
