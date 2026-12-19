@@ -4,6 +4,7 @@ import { formatBreakpointMods, setBreakpointCssVars, toCamel } from '../../helpe
 import { Divider } from '../Divider';
 import { PageContext } from '../Page/PageContext';
 import cssToolbarItemWidth from '@patternfly/react-tokens/dist/esm/c_toolbar__item_Width';
+import cssToolbarItemMinWidth from '@patternfly/react-tokens/dist/esm/c_toolbar__item_MinWidth';
 
 export enum ToolbarItemVariant {
   separator = 'separator',
@@ -188,6 +189,15 @@ export interface ToolbarItemProps extends React.HTMLProps<HTMLDivElement> {
     xl?: string;
     '2xl'?: string;
   };
+  /** Minimum width at various breakpoints. */
+  minWidths?: {
+    default?: string;
+    sm?: string;
+    md?: string;
+    lg?: string;
+    xl?: string;
+    '2xl'?: string;
+  };
   /** id for this data toolbar item */
   id?: string;
   /** Flag indicating if the expand-all variant is expanded or not */
@@ -209,6 +219,7 @@ export const ToolbarItem: React.FunctionComponent<ToolbarItemProps> = ({
   rowWrap,
   flexGrow,
   widths,
+  minWidths,
   align,
   alignSelf,
   alignItems,
@@ -234,6 +245,7 @@ export const ToolbarItem: React.FunctionComponent<ToolbarItemProps> = ({
   }
 
   const responsiveWidths = widths ? setBreakpointCssVars(widths, cssToolbarItemWidth.name) : {};
+  const responsiveMinWidths = minWidths ? setBreakpointCssVars(minWidths, cssToolbarItemMinWidth.name) : {};
 
   return (
     <PageContext.Consumer>
@@ -264,7 +276,7 @@ export const ToolbarItem: React.FunctionComponent<ToolbarItemProps> = ({
           {...(variant === 'label' && { 'aria-hidden': true })}
           id={id}
           role={role}
-          style={{ ...style, ...responsiveWidths }}
+          style={{ ...style, ...responsiveWidths, ...responsiveMinWidths }}
           {...props}
         >
           {children}
