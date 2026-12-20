@@ -104,12 +104,16 @@ describe('FormSelect', () => {
     global.console = { error: myMock } as any;
 
     const { asFragment } = render(
-      <FormSelect id="id" aria-label="label">
-        <FormSelectOption key={1} value={props.options[1].value} label={props.options[1].label} />
-      </FormSelect>
+      <>
+        <label htmlFor="id">Title</label>
+        <FormSelect id="id">
+          <FormSelectOption key={1} value={props.options[1].value} label={props.options[1].label} />
+        </FormSelect>
+      </>
     );
 
     expect(asFragment()).toMatchSnapshot();
+    expect(screen.getByRole('combobox', { name: 'Title' })).toHaveAttribute('id', 'id');
     expect(myMock).not.toHaveBeenCalled();
   });
 
@@ -124,7 +128,9 @@ describe('FormSelect', () => {
     );
 
     expect(asFragment()).toMatchSnapshot();
-    expect(myMock).toHaveBeenCalled();
+    expect(myMock).toHaveBeenCalledWith(
+      'FormSelect requires an id associated with a label element, an aria-label, or an aria-labelledby prop.'
+    );
   });
 
   test('invalid FormSelect input', () => {
@@ -221,7 +227,7 @@ describe('FormSelect', () => {
       );
 
       expect(consoleError).toHaveBeenCalledWith(
-        'FormSelect requires an id, aria-label, or aria-labelledby to be specified'
+        'FormSelect requires an id associated with a label element, an aria-label, or an aria-labelledby prop.'
       );
     } finally {
       consoleError.mockRestore();

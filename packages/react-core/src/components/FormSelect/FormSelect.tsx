@@ -31,8 +31,10 @@ export interface FormSelectProps
   onFocus?: (event: React.FormEvent<HTMLSelectElement>) => void;
   /** Optional callback for updating when selection changes */
   onChange?: (event: React.FormEvent<HTMLSelectElement>, value: string) => void;
-  /** Accessible label. Required unless an associated id or aria-labelledby is specified. */
+  /** Accessible label. Required unless a label element or aria-labelledby provides the accessible name. */
   'aria-label'?: string;
+  /** Space-separated ids of the elements that label the FormSelect. */
+  'aria-labelledby'?: string;
   /** Value to overwrite the randomly generated data-ouia-component-id.*/
   ouiaId?: number | string;
   /** Set the value of data-ouia-safe. Only set to true when the component is in a static state, i.e. no animations are occurring. At all other times, this value must be false. */
@@ -45,7 +47,9 @@ class FormSelect extends Component<FormSelectProps> {
     super(props);
     if (!props.id && !props['aria-label'] && !props['aria-labelledby']?.trim()) {
       // eslint-disable-next-line no-console
-      console.error('FormSelect requires an id, aria-label, or aria-labelledby to be specified');
+      console.error(
+        'FormSelect requires an id associated with a label element, an aria-label, or an aria-labelledby prop.'
+      );
     }
   }
 

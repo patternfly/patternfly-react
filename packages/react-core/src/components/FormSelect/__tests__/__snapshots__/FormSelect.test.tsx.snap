@@ -91,12 +91,16 @@ exports[`FormSelect FormSelect input with aria-label does not generate console e
 
 exports[`FormSelect FormSelect input with id does not generate console error 1`] = `
 <DocumentFragment>
+  <label
+    for="id"
+  >
+    Title
+  </label>
   <span
     class="pf-v6-c-form-control"
   >
     <select
       aria-invalid="false"
-      aria-label="label"
       data-ouia-component-id="OUIA-Generated-FormSelect-:r9:"
       data-ouia-component-type="PF6/FormSelect"
       data-ouia-safe="true"
