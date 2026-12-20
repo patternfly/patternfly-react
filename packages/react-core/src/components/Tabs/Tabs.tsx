@@ -17,7 +17,7 @@ import { TabProps } from './Tab';
 import { TabsContextProvider } from './TabsContext';
 import { OverflowTab, HorizontalOverflowPopperProps } from './OverflowTab';
 import { Button } from '../Button';
-import { getOUIAProps, OUIAProps, canUseDOM, getResizeObserver } from '../../helpers';
+import { getOUIAProps, OUIAProps, canUseDOM } from '../../helpers';
 import { SSRSafeIds } from '../../helpers/SSRSafeIds/SSRSafeIds';
 import { GenerateId } from '../../helpers/GenerateId/GenerateId';
 import linkAccentLength from '@patternfly/react-tokens/dist/esm/c_tabs_link_accent_length';
@@ -184,9 +184,10 @@ class Tabs extends Component<TabsProps, TabsState> {
   static displayName = 'Tabs';
   tabList = createRef<HTMLUListElement>();
   leftScrollButtonRef = createRef<HTMLButtonElement>();
-  private containerRef = createRef<HTMLElement>();
+  private container: HTMLElement | null = null;
   private direction = 'ltr';
-  private unobserveResize = () => {};
+  private resizeObserver?: ResizeObserver;
+  private resizeFrame?: number;
   private lastObservedWidth: number | undefined;
   constructor(props: TabsProps) {
     super(props);
@@ -414,28 +415,43 @@ class Tabs extends Component<TabsProps, TabsState> {
   };
 
   handleResize = () => {
-    if (!this.tabList.current) {
-      return;
-    }
-    this.handleScrollButtons();
-    this.setAccentStyles();
+    this.lastObservedWidth = undefined;
+    this.updateLayout();
   };
 
-  private handleContainerResize = () => {
-    if (!this.containerRef.current) {
-      return;
+  private updateLayout = () => {
+    if (this.tabList.current) {
+      this.handleScrollButtons();
+      this.setAccentStyles();
     }
-    const width = this.containerRef.current.getBoundingClientRect().width;
-    if (width === this.lastObservedWidth) {
-      return;
+  };
+
+  private setContainer = (container: HTMLElement | null) => {
+    if (this.container) {
+      this.resizeObserver?.unobserve(this.container);
+      if (this.resizeFrame !== undefined) {
+        window.cancelAnimationFrame(this.resizeFrame);
+      }
     }
-    this.lastObservedWidth = width;
-    this.handleResize();
+    this.container = container;
+    this.lastObservedWidth = undefined;
+    if (container && canUseDOM && window.ResizeObserver) {
+      this.resizeObserver = new window.ResizeObserver(([entry]) => {
+        if (!entry || entry.target !== this.container || entry.contentRect.width === this.lastObservedWidth) {
+          return;
+        }
+        this.lastObservedWidth = entry.contentRect.width;
+        if (this.resizeFrame !== undefined) {
+          window.cancelAnimationFrame(this.resizeFrame);
+        }
+        this.resizeFrame = window.requestAnimationFrame(this.updateLayout);
+      });
+      this.resizeObserver.observe(container);
+    }
   };
 
   componentDidMount() {
     if (!this.props.isVertical) {
-      this.unobserveResize = getResizeObserver(this.containerRef.current, this.handleContainerResize, true);
       if (canUseDOM) {
         window.addEventListener('resize', this.handleResize);
       }
@@ -448,7 +464,6 @@ class Tabs extends Component<TabsProps, TabsState> {
   }
 
   componentWillUnmount() {
-    this.unobserveResize();
     if (canUseDOM) {
       window.removeEventListener('resize', this.handleResize);
     }
@@ -457,6 +472,13 @@ class Tabs extends Component<TabsProps, TabsState> {
   }
 
   componentDidUpdate(prevProps: TabsProps, prevState: TabsState) {
+    if (canUseDOM && prevProps.isVertical !== this.props.isVertical) {
+      if (this.props.isVertical) {
+        window.removeEventListener('resize', this.handleResize);
+      } else {
+        window.addEventListener('resize', this.handleResize);
+      }
+    }
     this.direction = getLanguageDirection(this.tabList.current);
     const { activeKey, mountOnEnter, isOverflowHorizontal, children, defaultActiveKey } = this.props;
     const { shownKeys, overflowingTabCount, enableScrollButtons, uncontrolledActiveKey, initialActiveKey } = this.state;
@@ -630,7 +652,7 @@ class Tabs extends Component<TabsProps, TabsState> {
               }}
             >
               <Component
-                ref={this.containerRef}
+                ref={isVertical ? undefined : this.setContainer}
                 aria-label={ariaLabel}
                 className={css(
                   styles.tabs,

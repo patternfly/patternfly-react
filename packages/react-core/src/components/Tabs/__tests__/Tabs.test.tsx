@@ -1041,7 +1041,7 @@ describe('container resizing', () => {
     );
     const tabList = screen.getByRole('tablist');
     let width = 200;
-    jest.spyOn(screen.getByRole('region'), 'getBoundingClientRect').mockImplementation(() => ({ width }) as DOMRect);
+    const container = screen.getByRole('region');
     jest
       .spyOn(tabList, 'getBoundingClientRect')
       .mockImplementation(() => ({ left: 0, right: width, width }) as DOMRect);
@@ -1057,14 +1057,14 @@ describe('container resizing', () => {
 
     expect(observe).toHaveBeenCalledWith(screen.getByRole('region'));
     width = 150;
-    act(() => resize([{ target: tabList } as ResizeObserverEntry], {} as ResizeObserver));
+    act(() => resize([{ target: container, contentRect: { width } } as ResizeObserverEntry], {} as ResizeObserver));
     act(() => jest.advanceTimersByTime(200));
     act(() => jest.advanceTimersByTime(100));
     expect(screen.getByLabelText('Scroll forward')).toBeEnabled();
     expect(screen.getByRole('region')).toHaveClass('pf-m-scrollable');
 
     width = 200;
-    act(() => resize([{ target: tabList } as ResizeObserverEntry], {} as ResizeObserver));
+    act(() => resize([{ target: container, contentRect: { width } } as ResizeObserverEntry], {} as ResizeObserver));
     act(() => jest.advanceTimersByTime(200));
     expect(screen.getByRole('region')).not.toHaveClass('pf-m-scrollable');
     expect(screen.getByLabelText('Scroll forward')).toBeDisabled();
@@ -1086,20 +1086,41 @@ describe('container resizing', () => {
     const container = screen.getByRole('region');
     let width = 200;
     let height = 40;
-    jest.spyOn(container, 'getBoundingClientRect').mockImplementation(() => ({ width, height }) as DOMRect);
-    act(() => resize([{ target: container } as ResizeObserverEntry], {} as ResizeObserver));
+    jest.spyOn(container, 'getBoundingClientRect').mockReturnValue({ width: 200 } as DOMRect);
+    act(() =>
+      resize([{ target: container, contentRect: { width, height } } as ResizeObserverEntry], {} as ResizeObserver)
+    );
     act(() => jest.advanceTimersByTime(200));
     const setAccentStyles = jest.spyOn(tabsRef.current, 'setAccentStyles');
 
     height = 60;
-    act(() => resize([{ target: container } as ResizeObserverEntry], {} as ResizeObserver));
+    act(() =>
+      resize([{ target: container, contentRect: { width, height } } as ResizeObserverEntry], {} as ResizeObserver)
+    );
     act(() => jest.advanceTimersByTime(200));
     expect(setAccentStyles).not.toHaveBeenCalled();
 
     width = 150;
-    act(() => resize([{ target: container } as ResizeObserverEntry], {} as ResizeObserver));
+    act(() =>
+      resize([{ target: container, contentRect: { width, height } } as ResizeObserverEntry], {} as ResizeObserver)
+    );
     act(() => jest.advanceTimersByTime(200));
     expect(setAccentStyles).toHaveBeenCalledTimes(1);
+  });
+
+  test('observes the new container when the component changes', () => {
+    const tabs = (component: 'div' | 'nav') => (
+      <Tabs component={component} role="region">
+        <Tab eventKey={0} title="First">
+          First content
+        </Tab>
+      </Tabs>
+    );
+    const { rerender } = render(tabs('div'));
+    const original = screen.getByRole('region');
+    rerender(tabs('nav'));
+    expect(unobserve).toHaveBeenCalledWith(original);
+    expect(observe).toHaveBeenLastCalledWith(screen.getByRole('region'));
   });
 
   test('updates scroll controls and the accent on window resize when the container width stays fixed', () => {
