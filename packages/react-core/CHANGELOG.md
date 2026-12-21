@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.8.0-prerelease.3](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.8.0-prerelease.2...@patternfly/react-core@6.8.0-prerelease.3) (2026-12-21)
+
+### Bug Fixes
+
+- **DatePicker:** close the calendar when disabled ([#12718](https://github.com/patternfly/patternfly-react/issues/12718)) ([a1c3d80](https://github.com/patternfly/patternfly-react/commit/a1c3d807d78d1a7e5d4cc186f6190276ecd9122a))
+- **Toolbar:** allow for more customization ([#12754](https://github.com/patternfly/patternfly-react/issues/12754)) ([b415fce](https://github.com/patternfly/patternfly-react/commit/b415fce2fcc2deaf5342a717c88982147564badc))
+
+### Features
+
+- **Page:** add support for page sidebar header ([#12753](https://github.com/patternfly/patternfly-react/issues/12753)) ([f0e2827](https://github.com/patternfly/patternfly-react/commit/f0e2827c6825127c8b4eeaf6b980f1df41d69382))
+
 # [6.8.0-prerelease.2](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-core@6.8.0-prerelease.1...@patternfly/react-core@6.8.0-prerelease.2) (2026-12-16)
 
 ### Bug Fixes

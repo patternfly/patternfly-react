@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.8.0-prerelease.1](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-icons@6.8.0-prerelease.0...@patternfly/react-icons@6.8.0-prerelease.1) (2026-12-21)
+
+### Bug Fixes
+
+- **Toolbar:** allow for more customization ([#12754](https://github.com/patternfly/patternfly-react/issues/12754)) ([b415fce](https://github.com/patternfly/patternfly-react/commit/b415fce2fcc2deaf5342a717c88982147564badc))
+
+### Features
+
+- **Page:** add support for page sidebar header ([#12753](https://github.com/patternfly/patternfly-react/issues/12753)) ([f0e2827](https://github.com/patternfly/patternfly-react/commit/f0e2827c6825127c8b4eeaf6b980f1df41d69382))
+
 # [6.8.0-prerelease.0](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-icons@6.7.1-prerelease.1...@patternfly/react-icons@6.8.0-prerelease.0) (2026-12-16)
 
 **Note:** Version bump only for package @patternfly/react-icons

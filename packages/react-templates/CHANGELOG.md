@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.8.0-prerelease.3](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-templates@6.8.0-prerelease.2...@patternfly/react-templates@6.8.0-prerelease.3) (2026-12-21)
+
+### Bug Fixes
+
+- **templates:** prevent SimpleSelect selection while disabled ([#12712](https://github.com/patternfly/patternfly-react/issues/12712)) ([d6e5512](https://github.com/patternfly/patternfly-react/commit/d6e55127191d386369d8fa5ab57b923d3f11ffdf)), closes [#12711](https://github.com/patternfly/patternfly-react/issues/12711)
+
 # [6.8.0-prerelease.2](https://github.com/patternfly/patternfly-react/compare/@patternfly/react-templates@6.8.0-prerelease.1...@patternfly/react-templates@6.8.0-prerelease.2) (2026-12-16)
 
 **Note:** Version bump only for package @patternfly/react-templates
