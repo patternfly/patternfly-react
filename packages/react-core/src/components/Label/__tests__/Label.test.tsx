@@ -169,6 +169,22 @@ describe('Label', () => {
     expect(screen.getByRole(`button`)).toBeVisible();
   });
 
+  test('a button is rendered when isClickable is passed without onClick', () => {
+    render(<Label isClickable>Click me</Label>);
+
+    expect(screen.getByRole('button', { name: 'Click me' })).toHaveAttribute('type', 'button');
+  });
+
+  test('a button without onClick can be disabled', () => {
+    render(
+      <Label isClickable isDisabled>
+        Click me
+      </Label>
+    );
+
+    expect(screen.getByRole('button', { name: 'Click me' })).toBeDisabled();
+  });
+
   test('clickable label does not call the passed callback when it is not clicked', async () => {
     const mockCallback = jest.fn();
 
