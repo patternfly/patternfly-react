@@ -105,4 +105,43 @@ describe('ToolbarItem', () => {
       });
     });
   });
+
+  describe('ToolbarItem minWidths', () => {
+    it('should apply the default minimum width', () => {
+      render(<ToolbarItem data-testid="toolbaritem" minWidths={{ default: '150px' }} />);
+      const item = screen.getByTestId('toolbaritem');
+      expect(item).toHaveStyle('--pf-v6-c-toolbar__item--MinWidth: 150px');
+      expect(item).not.toHaveAttribute('minwidths');
+    });
+
+    it('should apply responsive minimum widths', () => {
+      render(<ToolbarItem data-testid="toolbaritem" minWidths={{ default: '150px', md: '200px', xl: '300px' }} />);
+      expect(screen.getByTestId('toolbaritem')).toHaveStyle({
+        '--pf-v6-c-toolbar__item--MinWidth': '150px',
+        '--pf-v6-c-toolbar__item--MinWidth-on-md': '200px',
+        '--pf-v6-c-toolbar__item--MinWidth-on-xl': '300px'
+      });
+    });
+
+    it('should preserve widths and inline styles alongside minWidths', () => {
+      render(
+        <ToolbarItem
+          data-testid="toolbaritem"
+          widths={{ default: '250px' }}
+          minWidths={{ default: '150px' }}
+          style={{ padding: '8px' }}
+        />
+      );
+      expect(screen.getByTestId('toolbaritem')).toHaveStyle({
+        '--pf-v6-c-toolbar__item--Width': '250px',
+        '--pf-v6-c-toolbar__item--MinWidth': '150px',
+        padding: '8px'
+      });
+    });
+
+    it('should leave the minimum width unset when minWidths is omitted', () => {
+      render(<ToolbarItem data-testid="toolbaritem" />);
+      expect(screen.getByTestId('toolbaritem').style.getPropertyValue('--pf-v6-c-toolbar__item--MinWidth')).toBe('');
+    });
+  });
 });

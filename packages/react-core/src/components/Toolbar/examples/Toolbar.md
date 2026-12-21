@@ -189,6 +189,8 @@ The toolbar content section will wrap by default, but you can set the `rowRap` p
 
 You can use the `flexGrow` prop to make toolbar items or groups expand to fill available space. The `widths` prop allows you to set custom widths at various breakpoints.
 
+Use `minWidths` on a `ToolbarItem` to limit how far it can shrink at each breakpoint. In the first example, the search input grows to fill available space and stays at least `150px` wide by default, `200px` at `md`, and `300px` at `xl`.
+
 ```ts file="./ToolbarFlexGrowAndWidths.tsx"
 
 ```

@@ -7,7 +7,7 @@ export const ToolbarFlexGrowAndWidths: React.FunctionComponent = () => {
       <ToolbarItem>
         <Button variant="secondary">Item 1</Button>
       </ToolbarItem>
-      <ToolbarItem flexGrow={{ default: 'flexGrow' }}>
+      <ToolbarItem flexGrow={{ default: 'flexGrow' }} minWidths={{ default: '150px', md: '200px', xl: '300px' }}>
         <SearchInput aria-label="Flex grow search input" />
       </ToolbarItem>
       <ToolbarItem>
@@ -69,7 +69,7 @@ export const ToolbarFlexGrowAndWidths: React.FunctionComponent = () => {
 
   return (
     <>
-      Using flexGrow on ToolbarItem
+      Using flexGrow and responsive minWidths on ToolbarItem
       <br />
       <br />
       <Toolbar id="toolbar-flex-grow-item">
