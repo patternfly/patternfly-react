@@ -267,7 +267,9 @@ test('throws error when there is no toggle aria-label or aria-label but expandab
   const warnMock = jest.fn() as any;
   global.console = { warn: warnMock } as any;
   render(
-    <JumpLinks expandable={{ default: 'expandable' }} toggleAriaLabel="">{expandableJumpLinksItems}</JumpLinks>
+    <JumpLinks expandable={{ default: 'expandable' }} toggleAriaLabel="">
+      {expandableJumpLinksItems}
+    </JumpLinks>
   );
   expect(warnMock).toHaveBeenCalled();
 });
@@ -276,7 +278,9 @@ test('does not warn when label is blank but default toggle label is used in expa
   const warnMock = jest.fn() as any;
   global.console = { warn: warnMock } as any;
   render(
-    <JumpLinks label="   " expandable={{ default: 'expandable' }}>{expandableJumpLinksItems}</JumpLinks>
+    <JumpLinks label="   " expandable={{ default: 'expandable' }}>
+      {expandableJumpLinksItems}
+    </JumpLinks>
   );
   expect(warnMock).not.toHaveBeenCalled();
 });
