@@ -4,8 +4,6 @@ import userEvent from '@testing-library/user-event';
 import { HelperText, HelperTextItem } from '../../HelperText';
 import { DatePicker } from '../DatePicker';
 
-jest.mock('../../../helpers/util.ts');
-
 test('disabled date picker', () => {
   const { asFragment } = render(<DatePicker value="2020-11-20" isDisabled aria-label="disabled date picker" />);
   expect(asFragment()).toMatchSnapshot();
