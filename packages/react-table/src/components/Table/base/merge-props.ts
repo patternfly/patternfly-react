@@ -5,41 +5,41 @@
  * https://github.com/reactabular/reactabular/tree/v8.14.0/packages/reactabular-table/src
  */
 import { cloneElement } from 'react';
-import mergeWith from 'lodash/mergeWith';
 import { css } from '@patternfly/react-styles';
 
 /**
+ * Merges prop collections left to right. Props are flat, so a shallow merge
+ * suffices, except for:
+ * - className: concatenated
+ * - style: shallowly merged
+ * - children: when both are set, the later children are nested inside the earlier element
+ * Undefined values don't override earlier ones.
+ *
  * @param {any} props - Props
  */
 export function mergeProps(...props: any) {
-  const firstProps = props[0];
-  const restProps = props.slice(1);
+  const merged: any = {};
 
-  if (!restProps.length) {
-    return mergeWith({}, firstProps);
+  for (const prop of props) {
+    if (!prop) {
+      continue;
+    }
+
+    for (const key of Object.keys(prop)) {
+      const value = prop[key];
+
+      if (key === 'className') {
+        merged.className = css(merged.className, value);
+      } else if (key === 'style') {
+        merged.style = { ...merged.style, ...value };
+      } else if (key === 'children') {
+        merged.children =
+          merged.children && value ? cloneElement(merged.children, { children: value }) : value || merged.children;
+      } else if (value !== undefined) {
+        merged[key] = value;
+      }
+    }
   }
 
-  // Avoid mutating the first prop collection
-  return mergeWith(mergeWith({}, firstProps), ...restProps, (a: any, b: any, key: any) => {
-    if (key === 'children') {
-      if (a && b) {
-        // compose the two
-        return cloneElement(a, {
-          children: b
-        });
-      }
-
-      // Children have to be merged in reverse order for Reactabular
-      // logic to work.
-      return { ...b, ...a };
-    }
-
-    if (key === 'className') {
-      // Process class names through classNames to merge properly
-      // as a string.
-      return css(a, b);
-    }
-
-    return undefined;
-  });
+  return merged;
 }
