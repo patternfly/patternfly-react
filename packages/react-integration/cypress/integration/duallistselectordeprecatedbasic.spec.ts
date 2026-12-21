@@ -72,7 +72,8 @@ describe('Dual List Selector deprecated BasicDemo Test', () => {
     cy.get('.pf-m-chosen .pf-v6-c-dual-list-selector__status-text').contains('0 of 1 items selected');
 
     cy.get('.pf-v6-c-dual-list-selector__controls-item').eq(0).click();
-    cy.get('.pf-v6-c-tooltip').should('exist');
+    cy.get('.pf-v6-c-dual-list-selector__controls-item button').eq(1).trigger('mouseenter');
+    cy.contains('.pf-v6-c-tooltip', 'Add all').should('exist');
     cy.get('.pf-v6-c-dual-list-selector__list').eq(0).find('li').should('have.length', 2);
     cy.get('.pf-v6-c-dual-list-selector__list').eq(1).find('li').should('have.length', 2);
 
@@ -82,14 +83,16 @@ describe('Dual List Selector deprecated BasicDemo Test', () => {
 
   it('Verify removing all options', () => {
     cy.get('.pf-v6-c-dual-list-selector__controls-item').eq(2).click();
-    cy.get('.pf-v6-c-tooltip').should('exist');
+    cy.get('.pf-v6-c-dual-list-selector__controls-item button').eq(1).trigger('mouseenter');
+    cy.contains('.pf-v6-c-tooltip', 'Add all').should('exist');
     cy.get('.pf-v6-c-dual-list-selector__list').eq(0).find('li').should('have.length', 4);
     cy.get('.pf-v6-c-dual-list-selector__list').eq(1).find('li').should('have.length', 0);
   });
 
   it('Verify choosing all options', () => {
     cy.get('.pf-v6-c-dual-list-selector__controls-item').eq(1).click();
-    cy.get('.pf-v6-c-tooltip').should('exist');
+    cy.get('.pf-v6-c-dual-list-selector__controls-item button').eq(2).trigger('mouseenter');
+    cy.contains('.pf-v6-c-tooltip', 'Remove all').should('exist');
     cy.get('.pf-v6-c-dual-list-selector__list').eq(0).find('li').should('have.length', 0);
     cy.get('.pf-v6-c-dual-list-selector__list').eq(1).find('li').should('have.length', 4);
 

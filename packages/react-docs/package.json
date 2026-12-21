@@ -34,7 +34,7 @@
     "@patternfly/react-templates": "workspace:^",
     "@patternfly/react-tokens": "workspace:^",
     "echarts": "^6.1.0",
-    "victory": "^37.3.6"
+    "victory": "^38.2.0"
   },
   "devDependencies": {
     "@patternfly/documentation-framework": "^6.54.7",

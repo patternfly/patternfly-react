@@ -55,7 +55,11 @@ describe('Search Input Demo Test', () => {
     cy.get('#enabled-search .pf-v6-c-input-group .pf-v6-c-input-group__item >  button').eq(0).click();
     cy.get('#enabled-search .pf-v6-c-panel').should('be.visible');
 
-    cy.get('#enabled-search .pf-v6-c-form-control > input').eq(0).type('test');
+    // The advanced-search fields are fully controlled: each keystroke round-trips through
+    // the value prop (onChange -> parent state -> useEffect -> searchValue) before the
+    // attribute map is up to date. A per-key delay keeps Cypress from typing ahead of that
+    // round-trip and reading a stale map (otherwise only the last char survives).
+    cy.get('#enabled-search .pf-v6-c-form-control > input').eq(0).type('test', { delay: 100 });
     cy.get('#enabled-search .pf-v6-c-text-input-group__text-input').should('have.value', 'username:test');
 
     cy.get('#enabled-search .pf-v6-c-text-input-group__text-input').type(' firstname:hi another test');
@@ -67,7 +71,7 @@ describe('Search Input Demo Test', () => {
     cy.get('#enabled-search .pf-v6-c-form-control > input').eq(1).should('have.value', '');
     cy.get('#enabled-search .pf-v6-c-form-control > input').eq(2).should('have.value', '');
 
-    cy.get('#enabled-search .pf-v6-c-form-control > input').eq(0).type('test');
+    cy.get('#enabled-search .pf-v6-c-form-control > input').eq(0).type('test', { delay: 100 });
     cy.get('#enabled-search .pf-v6-c-action-list button').eq(0).click({ force: true });
     cy.get('#enabled-search .pf-v6-c-form input').should('not.exist');
     cy.get('#enabled-search .pf-v6-c-text-input-group__text-input').should('have.value', 'username:test');

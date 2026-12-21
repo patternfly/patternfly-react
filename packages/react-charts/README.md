@@ -19,6 +19,9 @@ npm install victory --save
 Note that Victory is now an optional peer dependency, allowing future chart libraries to be installed without including Victory dependencies and vice versa
   - You may choose to install the single "victory" package to cover all features
   - Or, install packages based on the features used in your app (e.g., "victory-core", "victory-tooltip", etc.).
+  - Victory 38 requires React 18 or later. If your app uses React 17, install Victory 37 instead (e.g., `npm install victory@^37.3.6`); this package supports both Victory 37 and 38.
+  - All Victory packages must use aligned versions (for example, pin every package to the same 38.x release). Matching only the major version is not enough: each Victory package depends on its own copy of `victory-core`, so mismatched resolved versions (for example, `victory-core@38.2.0` with `victory-tooltip@38.3.0`) can install two separate core instances. `ChartTooltip`'s `renderInPortal` relies on shared portal context, so when that context is split it warns and renders the tooltip in place instead of above the chart data.
+  - After installing, verify that your dependency tree resolves a single, shared `victory-core` instance (for example, with `npm ls victory-core` or `yarn why victory-core`) instead of assuming that same-major versions guarantee one copy.
 
 # Usage
 
