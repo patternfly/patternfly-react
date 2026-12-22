@@ -16,7 +16,7 @@ import { TabContent } from './TabContent';
 import { TabProps } from './Tab';
 import { TabsContextProvider } from './TabsContext';
 import { OverflowTab, HorizontalOverflowPopperProps } from './OverflowTab';
-import { Button } from '../Button';
+import { FeltButton, FeltButtonVariant } from '../FeltButton';
 import { getOUIAProps, OUIAProps, canUseDOM } from '../../helpers';
 import { SSRSafeIds } from '../../helpers/SSRSafeIds/SSRSafeIds';
 import { GenerateId } from '../../helpers/GenerateId/GenerateId';
@@ -641,9 +641,9 @@ class Tabs extends Component<TabsProps, TabsState> {
                     {(randomId) => (
                       <div className={css(styles.tabsToggle)}>
                         <div className={'pf-v6-c-tabs__toggle-button'}>
-                          <Button
+                          <FeltButton
                             onClick={(event) => toggleTabs(event, !isExpandedLocal)}
-                            variant="plain"
+                            variant={FeltButtonVariant.ghost}
                             aria-label={toggleAriaLabel}
                             aria-expanded={isExpandedLocal}
                             id={`${randomId}-button`}
@@ -655,7 +655,7 @@ class Tabs extends Component<TabsProps, TabsState> {
                             }
                           >
                             {toggleText && <span id={`${randomId}-text`}>{toggleText}</span>}
-                          </Button>
+                          </FeltButton>
                         </div>
                       </div>
                     )}
@@ -663,13 +663,13 @@ class Tabs extends Component<TabsProps, TabsState> {
                 )}
                 {renderScrollButtons && (
                   <div className={css(styles.tabsScrollButton)}>
-                    <Button
+                    <FeltButton
                       aria-label={backScrollAriaLabel || leftScrollAriaLabel}
                       onClick={this.scrollBack}
                       isDisabled={disableBackScrollButton}
                       aria-hidden={disableBackScrollButton}
                       ref={this.leftScrollButtonRef}
-                      variant="plain"
+                      variant={FeltButtonVariant.ghost}
                       icon={<RhMicronsCaretLeftIcon />}
                     />
                   </div>
@@ -687,20 +687,20 @@ class Tabs extends Component<TabsProps, TabsState> {
                 </ul>
                 {renderScrollButtons && (
                   <div className={css(styles.tabsScrollButton)}>
-                    <Button
+                    <FeltButton
                       aria-label={forwardScrollAriaLabel || rightScrollAriaLabel}
                       onClick={this.scrollForward}
                       isDisabled={disableForwardScrollButton}
                       aria-hidden={disableForwardScrollButton}
-                      variant="plain"
+                      variant={FeltButtonVariant.ghost}
                       icon={<RhMicronsCaretRightIcon />}
                     />
                   </div>
                 )}
                 {onAdd !== undefined && (
                   <span className={css(styles.tabsAdd)}>
-                    <Button
-                      variant="plain"
+                    <FeltButton
+                      variant={FeltButtonVariant.ghost}
                       aria-label={addButtonAriaLabel || 'Add tab'}
                       onClick={onAdd}
                       icon={<RhUiAddIcon />}
