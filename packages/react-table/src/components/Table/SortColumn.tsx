@@ -7,6 +7,7 @@ import styles from '@rh-felt/react-styles/css/components/Table/table';
 import { TableText } from './TableText';
 import { ActionList, ActionListItem } from '@rh-felt/react-core/dist/esm/components/ActionList';
 import { Button } from '@rh-felt/react-core/dist/esm/components/Button';
+import { FeltButton, FeltButtonVariant } from '@rh-felt/react-core/dist/esm/components/FeltButton';
 import { TooltipProps } from '@rh-felt/react-core/dist/esm/components/Tooltip';
 import { FavoriteButtonProps } from './base/types';
 
@@ -56,8 +57,8 @@ export const SortColumn: React.FunctionComponent<SortColumnProps> = ({
           <Button variant="plain" isFavorite isFavorited={favorited} {...rest} />
         </ActionListItem>
         <ActionListItem>
-          <Button
-            variant="plain"
+          <FeltButton
+            variant={FeltButtonVariant.ghost}
             icon={
               <span className={css(styles.tableSortIndicator)}>
                 <SortedByIcon />

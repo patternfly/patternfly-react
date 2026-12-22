@@ -1,5 +1,5 @@
 import RhUiGripVerticalFillIcon from '@rh-felt/react-icons/dist/esm/icons/rh-ui-grip-vertical-fill-icon';
-import { Button } from '@rh-felt/react-core/dist/esm/components/Button';
+import { FeltButton, FeltButtonVariant } from '@rh-felt/react-core/dist/esm/components/FeltButton';
 
 export interface DraggableCellProps {
   id: string;
@@ -15,9 +15,9 @@ export const DraggableCell: React.FunctionComponent<DraggableCellProps> = ({
   id,
   ...props
 }: DraggableCellProps) => (
-  <Button
+  <FeltButton
     id={id}
-    variant="plain"
+    variant={FeltButtonVariant.ghost}
     className={className}
     type="button"
     aria-label={ariaLabel || `Draggable row draggable button`}

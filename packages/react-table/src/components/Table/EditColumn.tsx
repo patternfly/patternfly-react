@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { Button } from '@rh-felt/react-core/dist/esm/components/Button';
+import { FeltButton, FeltButtonVariant } from '@rh-felt/react-core/dist/esm/components/FeltButton';
 import RhUiEditFillIcon from '@rh-felt/react-icons/dist/esm/icons/rh-ui-edit-fill-icon';
 import RhMicronsCheckmarkIcon from '@rh-felt/react-icons/dist/esm/icons/rh-microns-checkmark-icon';
 import RhMicronsCloseIcon from '@rh-felt/react-icons/dist/esm/icons/rh-microns-close-icon';
@@ -33,30 +33,30 @@ export const EditColumn: React.FunctionComponent<EditColumnProps> = ({
   <Fragment>
     <div className={css(inlineStyles.inlineEditGroup, inlineStyles.modifiers.iconGroup, 'pf-m-action-group')}>
       <div className={css(inlineStyles.inlineEditAction)}>
-        <Button
+        <FeltButton
           aria-label={saveAriaLabel}
           {...props}
           onClick={(e) => onClick(e, 'save')}
-          variant="plain"
+          variant={FeltButtonVariant.ghost}
           icon={<RhMicronsCheckmarkIcon />}
         />
       </div>
       <div className={css(inlineStyles.inlineEditAction)}>
-        <Button
+        <FeltButton
           aria-label={cancelAriaLabel}
           {...props}
           onClick={(e) => onClick(e, 'cancel')}
-          variant="plain"
+          variant={FeltButtonVariant.ghost}
           icon={<RhMicronsCloseIcon />}
         />
       </div>
     </div>
     <div className={css(inlineStyles.inlineEditAction, inlineStyles.modifiers.enableEditable)}>
-      <Button
+      <FeltButton
         aria-label={editAriaLabel}
         {...props}
         onClick={(e) => onClick(e, 'edit')}
-        variant="plain"
+        variant={FeltButtonVariant.ghost}
         icon={<RhUiEditFillIcon />}
       />
     </div>

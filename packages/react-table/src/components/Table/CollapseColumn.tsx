@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import RhMicronsCaretDownIcon from '@rh-felt/react-icons/dist/esm/icons/rh-microns-caret-down-icon';
 import { css } from '@rh-felt/react-styles';
-import { Button } from '@rh-felt/react-core/dist/esm/components/Button';
+import { FeltButton, FeltButtonSize, FeltButtonVariant } from '@rh-felt/react-core/dist/esm/components/FeltButton';
 import styles from '@rh-felt/react-styles/css/components/Table/table';
 
 export interface CollapseColumnProps {
@@ -24,11 +24,11 @@ export const CollapseColumn: React.FunctionComponent<CollapseColumnProps> = ({
 }: CollapseColumnProps) => (
   <Fragment>
     {isOpen !== undefined && (
-      <Button
+      <FeltButton
         className={css(className, isOpen && styles.modifiers.expanded)}
-        size={variant === 'compact' ? 'sm' : undefined}
+        size={variant === 'compact' ? FeltButtonSize.small : undefined}
         {...props}
-        variant="plain"
+        variant={FeltButtonVariant.ghost}
         aria-label={props['aria-label'] || 'Details'}
         onClick={onToggle}
         aria-expanded={isOpen}

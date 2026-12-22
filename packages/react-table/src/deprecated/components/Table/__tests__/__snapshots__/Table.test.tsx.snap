@@ -162,8 +162,8 @@ exports[`Table Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r73:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r73:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -184,6 +184,27 @@ exports[`Table Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -244,8 +265,8 @@ exports[`Table Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r78:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r78:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -266,6 +287,27 @@ exports[`Table Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -326,8 +368,8 @@ exports[`Table Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r7d:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r7d:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -348,6 +390,27 @@ exports[`Table Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -408,8 +471,8 @@ exports[`Table Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r7i:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r7i:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -430,6 +493,27 @@ exports[`Table Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -490,8 +574,8 @@ exports[`Table Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r7n:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r7n:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -512,6 +596,27 @@ exports[`Table Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -572,8 +677,8 @@ exports[`Table Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r7s:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r7s:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -594,6 +699,27 @@ exports[`Table Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -654,8 +780,8 @@ exports[`Table Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r81:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r81:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -676,6 +802,27 @@ exports[`Table Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -736,8 +883,8 @@ exports[`Table Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r86:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r86:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -758,6 +905,27 @@ exports[`Table Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -818,8 +986,8 @@ exports[`Table Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r8b:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r8b:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -840,6 +1008,27 @@ exports[`Table Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -1535,15 +1724,15 @@ exports[`Table Collapsible nested table 1`] = `
             aria-expanded="false"
             aria-label="Details"
             aria-labelledby="simple-node0 expandable-toggle0"
-            class="pf-v6-c-button pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-Button-plain-:r9d:"
-            data-ouia-component-type="PF6/Button"
+            class="felt-c-button felt-c-button--ghost"
+            data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r9d:"
+            data-ouia-component-type="PF6/FeltButton"
             data-ouia-safe="true"
             id="expandable-toggle0"
             type="button"
           >
             <span
-              class="pf-v6-c-button__icon"
+              class="felt-c-button__icon"
             >
               <div
                 class="pf-v6-c-table__toggle-icon"
@@ -1626,15 +1815,15 @@ exports[`Table Collapsible nested table 1`] = `
             aria-expanded="true"
             aria-label="Details"
             aria-labelledby="simple-node1 expandable-toggle1"
-            class="pf-v6-c-button pf-m-plain pf-m-expanded"
-            data-ouia-component-id="OUIA-Generated-Button-plain-:r9f:"
-            data-ouia-component-type="PF6/Button"
+            class="felt-c-button felt-c-button--ghost pf-m-expanded"
+            data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r9f:"
+            data-ouia-component-type="PF6/FeltButton"
             data-ouia-safe="true"
             id="expandable-toggle1"
             type="button"
           >
             <span
-              class="pf-v6-c-button__icon"
+              class="felt-c-button__icon"
             >
               <div
                 class="pf-v6-c-table__toggle-icon"
@@ -1788,15 +1977,15 @@ exports[`Table Collapsible nested table 1`] = `
             aria-expanded="false"
             aria-label="Details"
             aria-labelledby="simple-node3 expandable-toggle3"
-            class="pf-v6-c-button pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-Button-plain-:r9i:"
-            data-ouia-component-type="PF6/Button"
+            class="felt-c-button felt-c-button--ghost"
+            data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r9i:"
+            data-ouia-component-type="PF6/FeltButton"
             data-ouia-safe="true"
             id="expandable-toggle3"
             type="button"
           >
             <span
-              class="pf-v6-c-button__icon"
+              class="felt-c-button__icon"
             >
               <div
                 class="pf-v6-c-table__toggle-icon"
@@ -2296,15 +2485,15 @@ exports[`Table Collapsible table 1`] = `
             aria-expanded="true"
             aria-label="Details"
             aria-labelledby="simple-node0 expandable-toggle0"
-            class="pf-v6-c-button pf-m-plain pf-m-expanded"
-            data-ouia-component-id="OUIA-Generated-Button-plain-:r8q:"
-            data-ouia-component-type="PF6/Button"
+            class="felt-c-button felt-c-button--ghost pf-m-expanded"
+            data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r8q:"
+            data-ouia-component-type="PF6/FeltButton"
             data-ouia-safe="true"
             id="expandable-toggle0"
             type="button"
           >
             <span
-              class="pf-v6-c-button__icon"
+              class="felt-c-button__icon"
             >
               <div
                 class="pf-v6-c-table__toggle-icon"
@@ -2513,15 +2702,15 @@ exports[`Table Collapsible table 1`] = `
             aria-expanded="false"
             aria-label="Details"
             aria-labelledby="simple-node3 expandable-toggle3"
-            class="pf-v6-c-button pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-Button-plain-:r8u:"
-            data-ouia-component-type="PF6/Button"
+            class="felt-c-button felt-c-button--ghost"
+            data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r8u:"
+            data-ouia-component-type="PF6/FeltButton"
             data-ouia-safe="true"
             id="expandable-toggle3"
             type="button"
           >
             <span
-              class="pf-v6-c-button__icon"
+              class="felt-c-button__icon"
             >
               <div
                 class="pf-v6-c-table__toggle-icon"
@@ -6708,8 +6897,8 @@ exports[`Table Simple Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r5f:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r5f:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -6730,6 +6919,27 @@ exports[`Table Simple Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -6790,8 +7000,8 @@ exports[`Table Simple Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r5k:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r5k:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -6812,6 +7022,27 @@ exports[`Table Simple Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -6872,8 +7103,8 @@ exports[`Table Simple Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r5p:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r5p:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -6894,6 +7125,27 @@ exports[`Table Simple Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -6954,8 +7206,8 @@ exports[`Table Simple Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r5u:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r5u:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -6976,6 +7228,27 @@ exports[`Table Simple Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -7036,8 +7309,8 @@ exports[`Table Simple Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r63:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r63:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -7058,6 +7331,27 @@ exports[`Table Simple Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -7118,8 +7412,8 @@ exports[`Table Simple Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r68:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r68:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -7140,6 +7434,27 @@ exports[`Table Simple Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -7200,8 +7515,8 @@ exports[`Table Simple Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r6d:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r6d:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -7222,6 +7537,27 @@ exports[`Table Simple Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -7282,8 +7618,8 @@ exports[`Table Simple Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r6i:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r6i:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -7304,6 +7640,27 @@ exports[`Table Simple Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -7364,8 +7721,8 @@ exports[`Table Simple Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r6n:"
+            class="pf-v6-c-menu-toggle"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r6n:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             type="button"
@@ -7386,6 +7743,27 @@ exports[`Table Simple Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -7446,8 +7824,8 @@ exports[`Table Simple Actions table 1`] = `
             aria-expanded="false"
             aria-haspopup="menu"
             aria-label="Kebab toggle"
-            class="pf-v6-c-menu-toggle pf-m-plain pf-m-disabled"
-            data-ouia-component-id="OUIA-Generated-MenuToggle-plain-:r6s:"
+            class="pf-v6-c-menu-toggle pf-m-disabled"
+            data-ouia-component-id="OUIA-Generated-MenuToggle-ghost-:r6s:"
             data-ouia-component-type="PF6/MenuToggle"
             data-ouia-safe="true"
             disabled=""
@@ -7469,6 +7847,27 @@ exports[`Table Simple Actions table 1`] = `
                   d="M12.25 5c0-2.068 1.683-3.75 3.75-3.75S19.75 2.932 19.75 5 18.067 8.75 16 8.75 12.25 7.068 12.25 5ZM16 12.25c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Zm0 11c-2.067 0-3.75 1.682-3.75 3.75s1.683 3.75 3.75 3.75 3.75-1.682 3.75-3.75-1.683-3.75-3.75-3.75Z"
                 />
               </svg>
+            </span>
+            <span
+              class="pf-v6-c-menu-toggle__controls"
+            >
+              <span
+                class="pf-v6-c-menu-toggle__toggle-icon"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="pf-v6-svg"
+                  fill="currentColor"
+                  height="1em"
+                  role="img"
+                  viewBox="0 0 20 20"
+                  width="1em"
+                >
+                  <path
+                    d="m17.65 8.76-6.674 5.72a1.496 1.496 0 0 1-.976.365c-.347 0-.694-.122-.978-.366l-6.673-5.72A1 1 0 0 1 3 7h14a1 1 0 0 1 .65 1.76Z"
+                  />
+                </svg>
+              </span>
             </span>
           </button>
         </td>
@@ -11399,14 +11798,14 @@ exports[`Table simple Editable table 1`] = `
               >
                 <button
                   aria-label="Save row edits for row 0"
-                  class="pf-v6-c-button pf-m-plain"
-                  data-ouia-component-id="OUIA-Generated-Button-plain-:r1n:"
-                  data-ouia-component-type="PF6/Button"
+                  class="felt-c-button felt-c-button--ghost"
+                  data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r1n:"
+                  data-ouia-component-type="PF6/FeltButton"
                   data-ouia-safe="true"
                   type="button"
                 >
                   <span
-                    class="pf-v6-c-button__icon"
+                    class="felt-c-button__icon"
                   >
                     <svg
                       aria-hidden="true"
@@ -11429,14 +11828,14 @@ exports[`Table simple Editable table 1`] = `
               >
                 <button
                   aria-label="Cancel row edits for row 0"
-                  class="pf-v6-c-button pf-m-plain"
-                  data-ouia-component-id="OUIA-Generated-Button-plain-:r1o:"
-                  data-ouia-component-type="PF6/Button"
+                  class="felt-c-button felt-c-button--ghost"
+                  data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r1o:"
+                  data-ouia-component-type="PF6/FeltButton"
                   data-ouia-safe="true"
                   type="button"
                 >
                   <span
-                    class="pf-v6-c-button__icon"
+                    class="felt-c-button__icon"
                   >
                     <svg
                       aria-hidden="true"
@@ -11460,14 +11859,14 @@ exports[`Table simple Editable table 1`] = `
             >
               <button
                 aria-label="Place row 0 in edit mode"
-                class="pf-v6-c-button pf-m-plain"
-                data-ouia-component-id="OUIA-Generated-Button-plain-:r1p:"
-                data-ouia-component-type="PF6/Button"
+                class="felt-c-button felt-c-button--ghost"
+                data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r1p:"
+                data-ouia-component-type="PF6/FeltButton"
                 data-ouia-safe="true"
                 type="button"
               >
                 <span
-                  class="pf-v6-c-button__icon"
+                  class="felt-c-button__icon"
                 >
                   <svg
                     aria-hidden="true"
@@ -11639,14 +12038,14 @@ exports[`Table simple Editable table 1`] = `
               >
                 <button
                   aria-label="Save row edits for row 1"
-                  class="pf-v6-c-button pf-m-plain"
-                  data-ouia-component-id="OUIA-Generated-Button-plain-:r23:"
-                  data-ouia-component-type="PF6/Button"
+                  class="felt-c-button felt-c-button--ghost"
+                  data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r23:"
+                  data-ouia-component-type="PF6/FeltButton"
                   data-ouia-safe="true"
                   type="button"
                 >
                   <span
-                    class="pf-v6-c-button__icon"
+                    class="felt-c-button__icon"
                   >
                     <svg
                       aria-hidden="true"
@@ -11669,14 +12068,14 @@ exports[`Table simple Editable table 1`] = `
               >
                 <button
                   aria-label="Cancel row edits for row 1"
-                  class="pf-v6-c-button pf-m-plain"
-                  data-ouia-component-id="OUIA-Generated-Button-plain-:r24:"
-                  data-ouia-component-type="PF6/Button"
+                  class="felt-c-button felt-c-button--ghost"
+                  data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r24:"
+                  data-ouia-component-type="PF6/FeltButton"
                   data-ouia-safe="true"
                   type="button"
                 >
                   <span
-                    class="pf-v6-c-button__icon"
+                    class="felt-c-button__icon"
                   >
                     <svg
                       aria-hidden="true"
@@ -11700,14 +12099,14 @@ exports[`Table simple Editable table 1`] = `
             >
               <button
                 aria-label="Place row 1 in edit mode"
-                class="pf-v6-c-button pf-m-plain"
-                data-ouia-component-id="OUIA-Generated-Button-plain-:r25:"
-                data-ouia-component-type="PF6/Button"
+                class="felt-c-button felt-c-button--ghost"
+                data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r25:"
+                data-ouia-component-type="PF6/FeltButton"
                 data-ouia-safe="true"
                 type="button"
               >
                 <span
-                  class="pf-v6-c-button__icon"
+                  class="felt-c-button__icon"
                 >
                   <svg
                     aria-hidden="true"
