@@ -29,14 +29,24 @@ const ButtonList = ({ icon, iconPosition, ...props }: Partial<FeltButtonProps>) 
     <FeltButton variant={FeltButtonVariant.warning} icon={icon} iconPosition={iconPosition} {...props}>
       Warning
     </FeltButton>
-    <FeltButton variant={FeltButtonVariant.ghost} aria-label="Remove" icon={<RhMicronsCloseIcon />} {...props} />
+    <FeltButton
+      variant={FeltButtonVariant.ghost}
+      aria-label="Remove aria-disabled example"
+      icon={<RhMicronsCloseIcon />}
+      {...props}
+    />
     <FeltButton variant={FeltButtonVariant.ghost} icon={<RhMicronsCloseIcon />} iconPosition={iconPosition} {...props}>
       Ghost with text
     </FeltButton>
     <FeltButton variant={FeltButtonVariant.control} icon={icon} iconPosition={iconPosition} {...props}>
       Control
     </FeltButton>
-    <FeltButton variant={FeltButtonVariant.control} aria-label="Copy input" icon={<RhUiCopyIcon />} {...props} />
+    <FeltButton
+      variant={FeltButtonVariant.control}
+      aria-label="Copy aria-disabled example input"
+      icon={<RhUiCopyIcon />}
+      {...props}
+    />
   </Flex>
 );
 
