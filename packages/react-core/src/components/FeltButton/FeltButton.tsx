@@ -3,24 +3,31 @@ import styles from '@rh-felt/react-styles/css/components/FeltButton/felt-button'
 import { css } from '@rh-felt/react-styles';
 import { useOUIAProps, OUIAProps } from '../../helpers/OUIA/ouia';
 
-export const feltButtonVariants = [
-  'primary',
-  'secondary',
-  'tertiary',
-  'danger',
-  'warning',
-  'ghost',
-  'control'
-] as const;
-export type FeltButtonVariant = (typeof feltButtonVariants)[number];
+export enum FeltButtonVariant {
+  primary = 'primary',
+  secondary = 'secondary',
+  tertiary = 'tertiary',
+  danger = 'danger',
+  warning = 'warning',
+  ghost = 'ghost',
+  control = 'control'
+}
 
-export const feltButtonSizes = ['default', 'small', 'large'] as const;
-export type FeltButtonSize = (typeof feltButtonSizes)[number];
+export enum FeltButtonSize {
+  default = 'default',
+  small = 'small',
+  large = 'large'
+}
 
 export enum FeltButtonDisplay {
   default = 'default',
   inline = 'inline',
   block = 'block'
+}
+
+export enum FeltButtonStatus {
+  danger = 'danger',
+  warning = 'warning'
 }
 
 /** Maps each variant to its felt-c-button--* class. */
@@ -32,6 +39,12 @@ const variantClasses: Record<FeltButtonVariant, string> = {
   warning: styles.buttonWarning,
   ghost: styles.buttonGhost,
   control: styles.buttonControl
+};
+
+/** Maps each status to its felt-c-button--* class. */
+const statusClasses: Record<FeltButtonStatus, string> = {
+  danger: styles.buttonDanger,
+  warning: styles.buttonWarning
 };
 
 /** Maps each non-default size to its felt-c-button--* class. */
@@ -51,6 +64,11 @@ export interface FeltButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
    * not a status layered onto another variant.
    */
   variant?: FeltButtonVariant;
+  /**
+   * Layers status colors on top of a variant, for example `variant={FeltButtonVariant.secondary}` with `status={FeltButtonStatus.danger}`
+   * for a secondary danger button.
+   */
+  status?: FeltButtonStatus;
   /** Sets the size of the button. `default` is the medium size. */
   size?: FeltButtonSize;
   /**
@@ -58,11 +76,6 @@ export interface FeltButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
    * `inline` flows with surrounding text, and `block` fills the container.
    */
   display?: FeltButtonDisplay;
-  /**
-   * Adds block styling to the button.
-   * @deprecated Use `display={FeltButtonDisplay.block}` instead.
-   */
-  isBlock?: boolean;
   /** Removes the button padding. */
   isNoPadding?: boolean;
   /** Disables the button */
@@ -85,10 +98,10 @@ export interface FeltButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
 const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
   children = null,
   className,
-  variant = 'primary',
-  size = 'default',
+  variant,
+  status,
+  size = FeltButtonSize.default,
   display = FeltButtonDisplay.default,
-  isBlock = false,
   isNoPadding = false,
   isDisabled = false,
   isAriaDisabled = false,
@@ -108,9 +121,11 @@ const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
     );
   }
 
-  const ouiaProps = useOUIAProps(FeltButton.displayName, ouiaId, ouiaSafe, variant);
-  const isBlockDisplay = isBlock || display === FeltButtonDisplay.block;
+  const isBlockDisplay = display === FeltButtonDisplay.block;
   const isInlineDisplay = display === FeltButtonDisplay.inline;
+  // An inline button is link-like on its own and carries no variant class unless one is passed.
+  const resolvedVariant = variant ?? (isInlineDisplay ? undefined : FeltButtonVariant.primary);
+  const ouiaProps = useOUIAProps(FeltButton.displayName, ouiaId, ouiaSafe, resolvedVariant);
   const isIconAtEnd = iconPosition === 'end';
   const isIconOnly = Boolean(icon) && !children;
   const preventedEvents = isAriaDisabled
@@ -135,7 +150,8 @@ const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
       {...(isAriaDisabled && { 'aria-disabled': true })}
       className={css(
         styles.button,
-        variantClasses[variant],
+        resolvedVariant && variantClasses[resolvedVariant],
+        status && statusClasses[status],
         sizeClasses[size],
         isInlineDisplay && styles.buttonInline,
         isBlockDisplay && styles.buttonBlock,

@@ -6,56 +6,92 @@ propComponents: ['FeltButton']
 ouia: true
 ---
 
-import RhUiAddCircleFillIcon from '@rh-felt/react-icons/dist/esm/icons/rh-ui-add-circle-fill-icon';
+import { useRef } from 'react';
+import RhUiAddCircleIcon from '@rh-felt/react-icons/dist/esm/icons/rh-ui-add-circle-icon';
+import RhMicronsCloseIcon from '@rh-felt/react-icons/dist/esm/icons/rh-microns-close-icon';
+import RhUiCopyIcon from '@rh-felt/react-icons/dist/esm/icons/rh-ui-copy-icon';
+import RhUiQuestionMarkCircleIcon from '@rh-felt/react-icons/dist/esm/icons/rh-ui-question-mark-circle-icon';
 
 Felt Button is the action button for the Felt design system. It is built on the Felt design tokens, so its colors, spacing, typography, radius, and motion follow the active scheme (light/dark), mode (glass/high contrast), and density.
 
 ## Examples
 
-### Variants
+### Variations
 
-Use `variant` to set the visual emphasis of the button. Available variants are `primary`, `secondary`, `tertiary`, `ghost`, and `control`; the default is `primary`. An icon-only button renders as a circle by default.
+Use `variant` to set the visual emphasis of the button. Available variants are `primary` (the default), `secondary`, `tertiary`, `danger`, `warning`, `ghost`, and `control`. Use `status` (`FeltButtonStatus.danger` or `warning`) to layer status colors onto a variant, such as a secondary danger button. A `ghost` button has no background or border. An icon-only button renders as a circle by default, so it must have an accessible name through `aria-label`. Use `icon` and `iconPosition` (`start` or `end`) to add an icon to a button with text.
 
 ```ts file="./FeltButtonVariations.tsx"
 
 ```
 
-### Danger and warning
-
-Use the `danger` and `warning` variants to communicate a destructive or cautionary action. These are variants of their own rather than a status layered onto another variant.
-
-```ts file="./FeltButtonStatuses.tsx"
-
-```
-
-### Sizes and icons
-
-Use `size` to change the button spacing and typography. Available sizes are `small`, `default` (medium), and `large`. Pass an icon through `icon` and position it with `iconPosition`.
-
-```ts file="./FeltButtonSizesAndIcons.tsx"
-
-```
-
 ### Disabled
 
-Use `isDisabled` to prevent interaction. Provide visible text or an accessible name for icon-only buttons.
+Use `isDisabled` to prevent interaction. The button is removed from the tab order.
 
 ```ts file="./FeltButtonDisabled.tsx"
 
 ```
 
-### Focusable disabled
+### Aria-disabled
 
-Use `isAriaDisabled` to disable a button while keeping it focusable, so tooltips and other focus-triggered content remain reachable.
+Use `isAriaDisabled` to disable a button while keeping it focusable, so tooltips and other focus-triggered content remain reachable. Activation events are prevented.
 
 ```ts file="./FeltButtonAriaDisabled.tsx"
 
 ```
 
-### Block
+### Small buttons
+
+Use `size={FeltButtonSize.small}` for compact buttons.
+
+```ts file="./FeltButtonSmall.tsx"
+
+```
+
+### Large buttons
+
+Use `size={FeltButtonSize.large}` for a larger button. Large is a size only. Call-to-action treatments are not part of the button and will be a separate component.
+
+```ts file="./FeltButtonLarge.tsx"
+
+```
+
+### Inline
+
+Use `display={FeltButtonDisplay.inline}` to flow a button with the text around it. An inline button has no variant class unless you pass `variant`. Inline buttons are always `<button>` elements. Anything that looks like a link should be a link.
+
+```ts file="./FeltButtonInline.tsx"
+
+```
+
+### Block level
 
 Use `display={FeltButtonDisplay.block}` to make the button fill the width of its container.
 
 ```ts file="./FeltButtonBlock.tsx"
+
+```
+
+### Types
+
+The `type` prop defaults to `button`. Set `type="submit"` or `type="reset"` for buttons that interact with a form.
+
+```ts file="./FeltButtonForm.tsx"
+
+```
+
+### Ghost with no padding
+
+Use `isNoPadding` when a ghost or icon button is placed inline with text. Adjacent no-padding buttons should always have spacing between them.
+
+```ts file="./FeltButtonNoPadding.tsx"
+
+```
+
+### Focus and tab order
+
+Buttons forward a `ref` to the underlying `<button>` for programmatic focus. Native attributes such as `tabIndex` and `aria-*` pass through.
+
+```ts file="./FeltButtonFocus.tsx"
 
 ```

@@ -9,13 +9,13 @@ core implementations stay in lockstep.
 
 ## Files
 
-| File | Purpose |
-| --- | --- |
-| `FeltButton.tsx` | Component and public prop types |
-| `index.ts` | Component export |
-| `__tests__/FeltButton.test.tsx` | Unit tests |
-| `examples/FeltButton.md` | Documentation page and example references |
-| `examples/*.tsx` | Live documentation examples |
+| File                            | Purpose                                   |
+| ------------------------------- | ----------------------------------------- |
+| `FeltButton.tsx`                | Component and public prop types           |
+| `index.ts`                      | Component export                          |
+| `__tests__/FeltButton.test.tsx` | Unit tests                                |
+| `examples/FeltButton.md`        | Documentation page and example references |
+| `examples/*.tsx`                | Live documentation examples               |
 
 Styles live in `packages/react-styles/src/css/components/FeltButton/felt-button.css`
 so the `react-styles` class-map generator ships them with the package. That file is a
@@ -62,7 +62,7 @@ import './felt-tokens/density/spacious.css';
 Modes and densities compose on top of the global tokens via attributes:
 
 ```html
-<html data-felt-scheme="dark" data-felt-mode="glass" data-felt-density="compact">
+<html data-felt-scheme="dark" data-felt-mode="glass" data-felt-density="compact"></html>
 ```
 
 ## Component API
@@ -70,8 +70,10 @@ Modes and densities compose on top of the global tokens via attributes:
 The component wires core's standalone button API:
 
 - `variant`: `primary` (default) | `secondary` | `tertiary` | `danger` | `warning`
-  | `ghost` | `control`. `danger` and `warning` are variants, not a status layered
-  onto another variant. Icon-only buttons render as a circle by default.
+  | `ghost` | `control`. `danger` and `warning` also work as variants of their own.
+  Icon-only buttons render as a circle by default.
+- `status`: `danger` | `warning` (`FeltButtonStatus`), layered onto a variant, e.g.
+  `variant={FeltButtonVariant.secondary} status={FeltButtonStatus.danger}` for secondary danger.
 - `size`: `default` (medium) | `small` | `large`
 - `display`: `default` | `inline` | `block` (`isBlock` is a deprecated alias for block)
 - `isNoPadding`, `isClicked`

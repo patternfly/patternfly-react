@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import styles from '@rh-felt/react-styles/css/components/FeltButton/felt-button';
-import { FeltButton, FeltButtonDisplay, feltButtonVariants } from '../FeltButton';
+import { FeltButton, FeltButtonDisplay, FeltButtonStatus, FeltButtonSize, FeltButtonVariant } from '../FeltButton';
 
-const variantClasses: Record<(typeof feltButtonVariants)[number], string> = {
+const variantClasses: Record<FeltButtonVariant, string> = {
   primary: styles.buttonPrimary,
   secondary: styles.buttonSecondary,
   tertiary: styles.buttonTertiary,
@@ -22,7 +22,7 @@ test('renders a primary button by default', () => {
   expect(button).toHaveAttribute('type', 'button');
 });
 
-feltButtonVariants.forEach((variant) => {
+Object.values(FeltButtonVariant).forEach((variant) => {
   test(`renders the ${variant} variant class`, () => {
     render(<FeltButton variant={variant}>{variant} button</FeltButton>);
 
@@ -31,13 +31,13 @@ feltButtonVariants.forEach((variant) => {
 });
 
 test('renders the small size class', () => {
-  render(<FeltButton size="small">Sized button</FeltButton>);
+  render(<FeltButton size={FeltButtonSize.small}>Sized button</FeltButton>);
 
   expect(screen.getByRole('button')).toHaveClass(styles.buttonSmall);
 });
 
 test('renders the large size class', () => {
-  render(<FeltButton size="large">Sized button</FeltButton>);
+  render(<FeltButton size={FeltButtonSize.large}>Sized button</FeltButton>);
 
   expect(screen.getByRole('button')).toHaveClass(styles.buttonLarge);
 });
@@ -54,12 +54,6 @@ test('renders a custom class', () => {
   render(<FeltButton className="custom-class">Button</FeltButton>);
 
   expect(screen.getByRole('button')).toHaveClass('custom-class');
-});
-
-test('renders block styling via isBlock', () => {
-  render(<FeltButton isBlock>Button</FeltButton>);
-
-  expect(screen.getByRole('button')).toHaveClass(styles.buttonBlock);
 });
 
 test('renders block styling via display', () => {
@@ -144,4 +138,23 @@ test('forwards a ref to the button element', () => {
   render(<FeltButton ref={ref}>Button</FeltButton>);
 
   expect(ref.current).toBe(screen.getByRole('button'));
+});
+
+test('renders an inline button without a variant class', () => {
+  render(<FeltButton display={FeltButtonDisplay.inline}>Inline text</FeltButton>);
+
+  const button = screen.getByRole('button', { name: 'Inline text' });
+  expect(button.tagName).toBe('BUTTON');
+  expect(button).toHaveClass(styles.button, styles.buttonInline);
+  expect(button).not.toHaveClass(styles.buttonPrimary);
+});
+
+test('layers a status on top of a variant', () => {
+  render(
+    <FeltButton variant={FeltButtonVariant.secondary} status={FeltButtonStatus.danger}>
+      Delete
+    </FeltButton>
+  );
+
+  expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass(styles.buttonSecondary, styles.buttonDanger);
 });
