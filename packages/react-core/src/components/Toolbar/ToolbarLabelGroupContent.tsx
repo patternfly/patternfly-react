@@ -3,7 +3,7 @@ import styles from '@rh-felt/react-styles/css/components/Toolbar/toolbar';
 import { css } from '@rh-felt/react-styles';
 
 import { ToolbarItem } from './ToolbarItem';
-import { Button } from '../Button';
+import { FeltButton, FeltButtonDisplay } from '../FeltButton';
 import { ToolbarGroup } from './ToolbarGroup';
 import { globalBreakpoints } from './ToolbarUtils';
 import { PickOptional } from '../../helpers/typeUtils';
@@ -103,9 +103,9 @@ class ToolbarLabelGroupContent extends Component<ToolbarLabelGroupContentProps, 
             {showNumberOfFilters && <ToolbarItem>{numberOfFiltersText(numberOfFilters)}</ToolbarItem>}
             {showDefaultClearFilter && (
               <ToolbarItem>
-                <Button variant="link" onClick={clearLabelGroups} isInline>
+                <FeltButton display={FeltButtonDisplay.inline} onClick={clearLabelGroups}>
                   {clearFiltersButtonText}
-                </Button>
+                </FeltButton>
               </ToolbarItem>
             )}
             {customLabelGroupContent && customLabelGroupContent}

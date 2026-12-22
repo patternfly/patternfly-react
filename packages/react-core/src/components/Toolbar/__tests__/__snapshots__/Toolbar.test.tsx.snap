@@ -71,14 +71,14 @@ exports[`Toolbar should render with custom label content 1`] = `
             <button
               aria-haspopup="false"
               aria-label="Show Filters"
-              class="pf-v6-c-button pf-m-plain"
-              data-ouia-component-id="OUIA-Generated-Button-plain-:r8:"
-              data-ouia-component-type="PF6/Button"
+              class="felt-c-button felt-c-button--ghost"
+              data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r8:"
+              data-ouia-component-type="PF6/FeltButton"
               data-ouia-safe="true"
               type="button"
             >
               <span
-                class="pf-v6-c-button__icon"
+                class="felt-c-button__icon"
               />
             </button>
           </div>

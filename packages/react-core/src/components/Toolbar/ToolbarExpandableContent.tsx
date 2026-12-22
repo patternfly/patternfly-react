@@ -4,7 +4,7 @@ import { css } from '@rh-felt/react-styles';
 
 import { ToolbarGroup } from './ToolbarGroup';
 import { ToolbarItem } from './ToolbarItem';
-import { Button } from '../Button';
+import { FeltButton, FeltButtonDisplay } from '../FeltButton';
 import { ToolbarContext } from './ToolbarUtils';
 import { PickOptional } from '../../helpers/typeUtils';
 
@@ -64,9 +64,9 @@ class ToolbarExpandableContent extends Component<ToolbarExpandableContentProps> 
             <ToolbarGroup ref={labelContainerRef} />
             {showClearFiltersButton && !customLabelGroupContent && (
               <ToolbarItem>
-                <Button variant="link" onClick={clearLabelGroups} isInline>
+                <FeltButton display={FeltButtonDisplay.inline} onClick={clearLabelGroups}>
                   {clearFiltersButtonText}
-                </Button>
+                </FeltButton>
               </ToolbarItem>
             )}
             {customLabelGroupContent && customLabelGroupContent}
