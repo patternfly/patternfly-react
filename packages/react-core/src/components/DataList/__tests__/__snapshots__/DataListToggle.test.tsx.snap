@@ -13,15 +13,15 @@ exports[`Renders to match snapshot 1`] = `
         aria-expanded="false"
         aria-label="Details"
         aria-labelledby=" ex-toggle2"
-        class="pf-v6-c-button pf-m-plain"
-        data-ouia-component-id="OUIA-Generated-Button-plain-:r0:"
-        data-ouia-component-type="PF6/Button"
+        class="felt-c-button felt-c-button--ghost"
+        data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r0:"
+        data-ouia-component-type="PF6/FeltButton"
         data-ouia-safe="true"
         id="ex-toggle2"
         type="button"
       >
         <span
-          class="pf-v6-c-button__icon"
+          class="felt-c-button__icon"
         >
           <div
             class="pf-v6-c-data-list__toggle-icon"
