@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { Button, ButtonProps } from '@rh-felt/react-core/dist/esm/components/Button';
+import { FeltButton, FeltButtonProps, FeltButtonVariant } from '@rh-felt/react-core/dist/esm/components/FeltButton';
 import { Tooltip } from '@rh-felt/react-core/dist/esm/components/Tooltip';
 import { CodeEditorContext } from './CodeEditorUtils';
 
@@ -7,7 +7,7 @@ import { CodeEditorContext } from './CodeEditorUtils';
  * code editor's customControl property.
  */
 
-export interface CodeEditorControlProps extends Omit<ButtonProps, 'onClick'> {
+export interface CodeEditorControlProps extends Omit<FeltButtonProps, 'onClick'> {
   /** Accessible label for the code editor control */
   'aria-label'?: string;
   /** Additional classes added to the code editor control. */
@@ -39,10 +39,10 @@ export const CodeEditorControl: React.FunctionComponent<CodeEditorControlProps> 
 
   return isVisible ? (
     <Tooltip {...tooltipProps}>
-      <Button
+      <FeltButton
         className={className}
         onClick={onCustomClick}
-        variant="plain"
+        variant={FeltButtonVariant.ghost}
         aria-label={ariaLabel}
         {...props}
         icon={icon}
