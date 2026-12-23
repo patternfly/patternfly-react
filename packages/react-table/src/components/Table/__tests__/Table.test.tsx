@@ -91,7 +91,7 @@ test('Matches snapshot without children', () => {
   expect(asFragment()).toMatchSnapshot();
 });
 
-test('Renders expandable toggle button with pf-m-small class when variant is compact', () => {
+test('Renders expandable toggle button with small class when variant is compact', () => {
   render(
     <Table variant="compact" isExpandable aria-label="Test table">
       <tbody>
@@ -110,10 +110,10 @@ test('Renders expandable toggle button with pf-m-small class when variant is com
   );
 
   const toggleButton = screen.getByRole('button', { name: 'Details' });
-  expect(toggleButton).toHaveClass('pf-m-small');
+  expect(toggleButton).toHaveClass('felt-c-button--small');
 });
 
-test('Renders expandable toggle button in Th with pf-m-small class when variant is compact', () => {
+test('Renders expandable toggle button in Th with small class when variant is compact', () => {
   render(
     <Table variant="compact" isExpandable aria-label="Test table">
       <thead>
@@ -147,7 +147,7 @@ test('Renders expandable toggle button in Th with pf-m-small class when variant 
   const toggleButtons = screen.getAllByRole('button');
   expect(toggleButtons).toHaveLength(2); // One in Th, one in Td
   toggleButtons.forEach((button) => {
-    expect(button).toHaveClass('pf-m-small');
+    expect(button).toHaveClass('felt-c-button--small');
   });
 });
 

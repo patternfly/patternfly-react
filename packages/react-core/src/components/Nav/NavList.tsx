@@ -1,7 +1,7 @@
 import { Component, createRef, Fragment } from 'react';
 import styles from '@rh-felt/react-styles/css/components/Nav/nav';
 import { css } from '@rh-felt/react-styles';
-import { Button } from '../Button';
+import { FeltButton, FeltButtonVariant } from '../FeltButton';
 import RhMicronsCaretLeftIcon from '@rh-felt/react-icons/dist/esm/icons/rh-microns-caret-left-icon';
 import RhMicronsCaretRightIcon from '@rh-felt/react-icons/dist/esm/icons/rh-microns-caret-right-icon';
 import { getLanguageDirection, isElementInView } from '../../helpers/util';
@@ -133,8 +133,8 @@ class NavList extends Component<NavListProps> {
               <Fragment>
                 {isHorizontal && (!scrollViewAtStart || !scrollViewAtEnd) && (
                   <div className={css(styles.navScrollButton)}>
-                    <Button
-                      variant="plain"
+                    <FeltButton
+                      variant={FeltButtonVariant.ghost}
                       aria-label={backScrollAriaLabel}
                       onClick={this.scrollBack}
                       isDisabled={scrollViewAtStart}
@@ -154,8 +154,8 @@ class NavList extends Component<NavListProps> {
                 </ul>
                 {isHorizontal && (!scrollViewAtStart || !scrollViewAtEnd) && (
                   <div className={css(styles.navScrollButton)}>
-                    <Button
-                      variant="plain"
+                    <FeltButton
+                      variant={FeltButtonVariant.ghost}
                       aria-label={forwardScrollAriaLabel}
                       onClick={this.scrollForward}
                       isDisabled={scrollViewAtEnd}

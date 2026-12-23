@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { css } from '@rh-felt/react-styles';
 import styles from '@rh-felt/react-styles/css/components/Tabs/tabs';
-import { Button } from '../Button';
+import { FeltButton, FeltButtonVariant } from '../FeltButton';
 import { getOUIAProps, OUIAProps } from '../../helpers';
 
 export interface TabActionProps extends Omit<React.HTMLProps<HTMLButtonElement>, 'ref' | 'type' | 'size'>, OUIAProps {
@@ -32,10 +32,10 @@ const TabActionBase: React.FunctionComponent<TabActionProps> = ({
   ...props
 }: TabActionProps) => (
   <span className={css(styles.tabsItemAction, className)}>
-    <Button
+    <FeltButton
       ref={innerRef}
       type="button"
-      variant="plain"
+      variant={FeltButtonVariant.ghost}
       aria-label={ariaLabel}
       onClick={onClick}
       isDisabled={isDisabled}

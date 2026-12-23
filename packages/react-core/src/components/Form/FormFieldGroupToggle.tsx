@@ -1,7 +1,7 @@
 import styles from '@rh-felt/react-styles/css/components/Form/form';
 import { css } from '@rh-felt/react-styles';
 import RhMicronsCaretDownIcon from '@rh-felt/react-icons/dist/esm/icons/rh-microns-caret-down-icon';
-import { Button } from '../Button';
+import { FeltButton, FeltButtonVariant } from '../FeltButton';
 
 export interface FormFieldGroupToggleProps extends React.HTMLProps<HTMLDivElement> {
   /** Additional classes added to the section */
@@ -29,8 +29,8 @@ export const FormFieldGroupToggle: React.FunctionComponent<FormFieldGroupToggleP
 }: FormFieldGroupToggleProps) => (
   <div className={css(styles.formFieldGroupToggle, className)} {...props}>
     <div className={css(styles.formFieldGroupToggleButton)}>
-      <Button
-        variant="plain"
+      <FeltButton
+        variant={FeltButtonVariant.ghost}
         aria-label={ariaLabel}
         onClick={onToggle}
         aria-expanded={isExpanded}

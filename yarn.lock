@@ -5850,9 +5850,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@patternfly/documentation-framework@npm:^6.40.0":
-  version: 6.53.1
-  resolution: "@patternfly/documentation-framework@npm:6.53.1"
+"@patternfly/documentation-framework@npm:^6.55.0":
+  version: 6.55.0
+  resolution: "@patternfly/documentation-framework@npm:6.55.0"
   dependencies:
     "@babel/core": "npm:^7.29.0"
     "@babel/preset-env": "npm:7.29.0"
@@ -5913,16 +5913,16 @@ __metadata:
     webpack-dev-server: "npm:5.2.3"
     webpack-merge: "npm:5.10.0"
   peerDependencies:
-    "@patternfly/patternfly": ^6.7.0-prerelease.3
-    "@patternfly/react-code-editor": ^6.7.0-prerelease.6
-    "@patternfly/react-core": ^6.7.0-prerelease.6
-    "@patternfly/react-icons": ^6.7.0-prerelease.3
-    "@patternfly/react-table": ^6.7.0-prerelease.7
+    "@patternfly/patternfly": ^6.7.0
+    "@patternfly/react-code-editor": ^6.7.0
+    "@patternfly/react-core": ^6.7.1-prerelease.0
+    "@patternfly/react-icons": ^6.7.0
+    "@patternfly/react-table": ^6.7.0
     react: ^17.0.0 || ^18.0.0
     react-dom: ^17.0.0 || ^18.0.0
   bin:
     pf-docs-framework: scripts/cli/cli.js
-  checksum: 10c0/276fba722956d66cbdc8ad6765ad58de559a4ea9c10cb9012f51e0510af558ec51f61d6f215a0cb4b12ed364682d4a488e64e2750d7b9555d8bf67287203c58b
+  checksum: 10c0/f8cba59c5149d22357b8a8211c1caa5ee5c76bf83f2567cbc5b3e83d1b439bd554290bc161c17e0a277c1467755beb0c4e1e3cb145d7fa51575a6e928e71d0a9
   languageName: node
   linkType: hard
 
@@ -6359,7 +6359,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@rh-felt/react-docs@workspace:packages/react-docs"
   dependencies:
-    "@patternfly/documentation-framework": "npm:^6.40.0"
+    "@patternfly/documentation-framework": "npm:^6.55.0"
     "@patternfly/patternfly": "npm:@rh-felt/styles@0.0.1-prerelease.3"
     "@patternfly/patternfly-a11y": "npm:5.2.1"
     "@patternfly/react-code-editor": "npm:@rh-felt/react-code-editor@workspace:^"

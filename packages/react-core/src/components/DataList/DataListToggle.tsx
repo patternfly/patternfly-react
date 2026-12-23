@@ -1,7 +1,7 @@
 import { css } from '@rh-felt/react-styles';
 import RhMicronsCaretDownIcon from '@rh-felt/react-icons/dist/esm/icons/rh-microns-caret-down-icon';
 import styles from '@rh-felt/react-styles/css/components/DataList/data-list';
-import { Button, ButtonProps, ButtonVariant } from '../Button';
+import { FeltButton, FeltButtonProps, FeltButtonVariant } from '../FeltButton';
 
 export interface DataListToggleProps extends React.HTMLProps<HTMLDivElement> {
   /** Additional classes added to the data list cell */
@@ -19,7 +19,7 @@ export interface DataListToggleProps extends React.HTMLProps<HTMLDivElement> {
   /** Allows users of some screen readers to shift focus to the controlled element. Should be used when the controlled contents are not adjacent to the toggle that controls them. */
   'aria-controls'?: string;
   /** Additional properties spread to the toggle button */
-  buttonProps?: ButtonProps;
+  buttonProps?: FeltButtonProps;
 }
 
 export const DataListToggle: React.FunctionComponent<DataListToggleProps> = ({
@@ -34,9 +34,9 @@ export const DataListToggle: React.FunctionComponent<DataListToggleProps> = ({
 }: DataListToggleProps) => (
   <div className={css(styles.dataListItemControl, className)} {...props}>
     <div className={css(styles.dataListToggle)}>
-      <Button
+      <FeltButton
         id={id}
-        variant={ButtonVariant.plain}
+        variant={FeltButtonVariant.ghost}
         aria-controls={ariaControls !== '' && ariaControls}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabel !== 'Details' ? null : `${rowid} ${id}`}

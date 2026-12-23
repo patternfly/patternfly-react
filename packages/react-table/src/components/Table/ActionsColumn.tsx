@@ -1,6 +1,6 @@
 import { cloneElement, forwardRef, Fragment, useState } from 'react';
 import { Dropdown, DropdownItem, DropdownList } from '@rh-felt/react-core/dist/esm/components/Dropdown';
-import { Button } from '@rh-felt/react-core/dist/esm/components/Button';
+import { FeltButton } from '@rh-felt/react-core/dist/esm/components/FeltButton';
 import { Divider } from '@rh-felt/react-core/dist/esm/components/Divider';
 import { MenuToggle } from '@rh-felt/react-core/dist/esm/components/MenuToggle';
 import { IAction, IExtraData, IRowData } from './TableTypes';
@@ -76,7 +76,7 @@ const ActionsColumnBase: React.FunctionComponent<ActionsColumnProps> = ({
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         .map(({ title, itemKey, onClick, isOutsideDropdown, ...props }, key) =>
           typeof title === 'string' ? (
-            <Button
+            <FeltButton
               onClick={(event: MouseEvent | React.MouseEvent<any, MouseEvent> | React.KeyboardEvent<Element>) =>
                 onActionClick(event, onClick)
               }
@@ -86,7 +86,7 @@ const ActionsColumnBase: React.FunctionComponent<ActionsColumnProps> = ({
               data-key={itemKey || `outside_dropdown_${key}`}
             >
               {title}
-            </Button>
+            </FeltButton>
           ) : (
             cloneElement(title as React.ReactElement<any>, { onClick, isDisabled, ...props })
           )

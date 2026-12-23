@@ -1,6 +1,6 @@
 import { forwardRef, useRef } from 'react';
 import { css } from '@rh-felt/react-styles';
-import { Button, ButtonVariant } from '../Button';
+import { FeltButton, FeltButtonVariant } from '../FeltButton';
 import { Tooltip } from '../Tooltip';
 import styles from '@rh-felt/react-styles/css/components/DualListSelector/dual-list-selector';
 
@@ -45,10 +45,10 @@ export const DualListSelectorControlBase: React.FunctionComponent<DualListSelect
   const ref = innerRef || privateRef;
   return (
     <div className={css(styles.dualListSelectorControlsItem, className)} {...props}>
-      <Button
+      <FeltButton
         isDisabled={isDisabled}
         aria-disabled={isDisabled}
-        variant={ButtonVariant.plain}
+        variant={FeltButtonVariant.ghost}
         onClick={onClick}
         aria-label={ariaLabel}
         tabIndex={-1}
@@ -56,7 +56,7 @@ export const DualListSelectorControlBase: React.FunctionComponent<DualListSelect
         icon={icon}
       >
         {children}
-      </Button>
+      </FeltButton>
       {tooltipContent && <Tooltip content={tooltipContent} position="left" triggerRef={ref} {...tooltipProps} />}
     </div>
   );

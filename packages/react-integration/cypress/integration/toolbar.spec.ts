@@ -43,9 +43,9 @@ describe('Data Toolbar Demo Test', () => {
       it('displays filter labels', () => {
         cy.get('.pf-v6-c-label-group').should('be.visible');
         cy.get('.pf-m-filters-applied-message').should('not.exist');
-        cy.get('.pf-v6-c-toolbar__item .pf-v6-c-button').should('be.visible');
+        cy.get('.pf-v6-c-toolbar__item .felt-c-button').should('be.visible');
         cy.get('.pf-v6-c-toolbar__item .pf-v6-c-label-group__close').should('be.visible');
-        cy.get('.pf-v6-c-toolbar__item .pf-v6-c-button').contains('Clear filters');
+        cy.get('.pf-v6-c-toolbar__item .felt-c-button').contains('Clear filters');
       });
     });
 
@@ -65,9 +65,9 @@ describe('Data Toolbar Demo Test', () => {
         cy.get('.pf-m-label-container .pf-m-label-group').should('not.exist');
         cy.get('.pf-v6-c-toolbar__item').should('contain.text', 'filters applied');
         cy.get('.pf-v6-c-toolbar__item').should('contain.text', 'Applied filters: ');
-        cy.get('.pf-v6-c-toolbar__item .pf-v6-c-button').should('be.visible');
+        cy.get('.pf-v6-c-toolbar__item .felt-c-button').should('be.visible');
         cy.get('.pf-v6-c-toolbar__item .pf-v6-c-label-group__close').should('not.be.visible');
-        cy.get('.pf-v6-c-toolbar__item .pf-v6-c-button').contains('Clear filters');
+        cy.get('.pf-v6-c-toolbar__item .felt-c-button').contains('Clear filters');
       });
     });
   });
@@ -86,16 +86,16 @@ describe('Data Toolbar Demo Test', () => {
       cy.get('.pf-v6-c-toolbar__expandable-content').should('have.class', 'pf-m-expanded');
       cy.get('.pf-v6-c-toolbar__expandable-content').should('be.visible');
       cy.get('.pf-m-label-container').should('be.visible');
-      cy.get('.pf-v6-c-toolbar__item .pf-v6-c-button').should('be.visible');
+      cy.get('.pf-v6-c-toolbar__item .felt-c-button').should('be.visible');
       cy.get('.pf-v6-c-toolbar__item .pf-v6-c-label-group__close').should('be.visible');
-      cy.get('.pf-v6-c-toolbar__item .pf-v6-c-button').contains('Clear filters');
+      cy.get('.pf-v6-c-toolbar__item .felt-c-button').contains('Clear filters');
       cy.get('#demo-toggle-group .pf-v6-c-toolbar__toggle button').last().click();
       cy.get('.pf-v6-c-toolbar__expandable-content').should('not.have.class', 'pf-m-expanded');
       cy.get('.pf-v6-c-toolbar__expandable-content').should('not.be.visible');
       cy.get('.pf-m-label-container').should('not.be.visible');
-      cy.get('.pf-v6-c-toolbar__item .pf-v6-c-button').should('be.visible');
+      cy.get('.pf-v6-c-toolbar__item .felt-c-button').should('be.visible');
       cy.get('.pf-v6-c-toolbar__item .pf-v6-c-label-group__close').should('not.be.visible');
-      cy.get('.pf-v6-c-toolbar__item .pf-v6-c-button').contains('Clear filters');
+      cy.get('.pf-v6-c-toolbar__item .felt-c-button').contains('Clear filters');
     });
   });
 });

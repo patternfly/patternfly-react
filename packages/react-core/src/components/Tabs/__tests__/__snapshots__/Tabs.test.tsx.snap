@@ -496,15 +496,15 @@ exports[`should render expandable vertical tabs 1`] = `
       >
         <button
           aria-labelledby="generated-id-text generated-id-button"
-          class="pf-v6-c-button pf-m-plain"
-          data-ouia-component-id="OUIA-Generated-Button-plain-:r1o:"
-          data-ouia-component-type="PF6/Button"
+          class="felt-c-button felt-c-button--ghost"
+          data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r1o:"
+          data-ouia-component-type="PF6/FeltButton"
           data-ouia-safe="true"
           id="generated-id-button"
           type="button"
         >
           <span
-            class="pf-v6-c-button__icon pf-m-start"
+            class="felt-c-button__icon felt-m-start"
           >
             <span
               class="pf-v6-c-tabs__toggle-icon"
@@ -525,7 +525,7 @@ exports[`should render expandable vertical tabs 1`] = `
             </span>
           </span>
           <span
-            class="pf-v6-c-button__text"
+            class="felt-c-button__text"
           >
             <span
               id="generated-id-text"

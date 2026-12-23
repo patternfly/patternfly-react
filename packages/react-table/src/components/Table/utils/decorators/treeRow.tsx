@@ -2,7 +2,7 @@ import { IExtra, IFormatterValueType, OnCheckChange, OnTreeRowCollapse, OnToggle
 import { css } from '@rh-felt/react-styles';
 import styles from '@rh-felt/react-styles/css/components/Table/table';
 import stylesTreeView from '@rh-felt/react-styles/css/components/Table/table-tree-view';
-import { Button } from '@rh-felt/react-core/dist/esm/components/Button';
+import { FeltButton, FeltButtonVariant } from '@rh-felt/react-core/dist/esm/components/FeltButton';
 import { Checkbox } from '@rh-felt/react-core/dist/esm/components/Checkbox';
 import RhMicronsCaretRightIcon from '@rh-felt/react-icons/dist/esm/icons/rh-microns-caret-right-icon';
 import RhUiEllipsisHorizontalFillIcon from '@rh-felt/react-icons/dist/esm/icons/rh-ui-ellipsis-horizontal-fill-icon';
@@ -46,8 +46,8 @@ export const treeRow =
           <div className={css(stylesTreeView.tableTreeViewMain)}>
             {setsize > 0 && (
               <span className={css(stylesTreeView.tableToggle)} key="table-toggle">
-                <Button
-                  variant="plain"
+                <FeltButton
+                  variant={FeltButtonVariant.ghost}
                   onClick={(event) => onCollapse && onCollapse(event, rowIndex, content as React.ReactNode, rowData)}
                   className={css(isExpanded && styles.modifiers.expanded)}
                   aria-expanded={isExpanded}
@@ -75,8 +75,8 @@ export const treeRow =
             {text}
             {!!onToggleRowDetails && (
               <span className={css(stylesTreeView.tableTreeViewDetailsToggle)} key="view-details-toggle">
-                <Button
-                  variant="plain"
+                <FeltButton
+                  variant={FeltButtonVariant.ghost}
                   aria-expanded={isDetailsExpanded}
                   aria-label={showDetailsAriaLabel || 'Show row details'}
                   onClick={(event) =>

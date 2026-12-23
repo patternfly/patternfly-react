@@ -3,7 +3,7 @@ import { css } from '@rh-felt/react-styles';
 import styles from '@rh-felt/react-styles/css/components/CodeEditor/code-editor';
 import fileUploadStyles from '@rh-felt/react-styles/css/components/FileUpload/file-upload';
 import monoFont from '@rh-felt/react-tokens/dist/esm/t_global_font_family_mono';
-import { Button, ButtonVariant } from '@rh-felt/react-core/dist/esm/components/Button';
+import { FeltButton, FeltButtonDisplay, FeltButtonVariant } from '@rh-felt/react-core/dist/esm/components/FeltButton';
 import {
   EmptyState,
   EmptyStateActions,
@@ -492,14 +492,14 @@ export const CodeEditor = ({
               {!isReadOnly && (
                 <EmptyStateFooter>
                   <EmptyStateActions>
-                    <Button variant="primary" onClick={open}>
+                    <FeltButton variant={FeltButtonVariant.primary} onClick={open}>
                       {emptyStateButton}
-                    </Button>
+                    </FeltButton>
                   </EmptyStateActions>
                   <EmptyStateActions>
-                    <Button variant="link" onClick={() => setShowEmptyState(false)}>
+                    <FeltButton display={FeltButtonDisplay.inline} onClick={() => setShowEmptyState(false)}>
                       {emptyStateLink}
-                    </Button>
+                    </FeltButton>
                   </EmptyStateActions>
                 </EmptyStateFooter>
               )}
@@ -514,9 +514,9 @@ export const CodeEditor = ({
               {!isReadOnly && (
                 <EmptyStateFooter>
                   <EmptyStateActions>
-                    <Button variant="primary" onClick={() => setShowEmptyState(false)}>
+                    <FeltButton variant={FeltButtonVariant.primary} onClick={() => setShowEmptyState(false)}>
                       {emptyStateLink}
-                    </Button>
+                    </FeltButton>
                   </EmptyStateActions>
                 </EmptyStateFooter>
               )}
@@ -566,9 +566,9 @@ export const CodeEditor = ({
             {!!shortcutsPopoverProps.bodyContent && (
               <div className={`${styles.codeEditor}__keyboard-shortcuts`}>
                 <Popover {...shortcutsPopoverProps}>
-                  <Button variant={ButtonVariant.link} icon={<RhUiQuestionMarkCircleIcon />}>
+                  <FeltButton variant={FeltButtonVariant.ghost} icon={<RhUiQuestionMarkCircleIcon />}>
                     {shortcutsPopoverButtonText}
-                  </Button>
+                  </FeltButton>
                 </Popover>
               </div>
             )}

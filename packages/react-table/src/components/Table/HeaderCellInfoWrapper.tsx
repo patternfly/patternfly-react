@@ -3,7 +3,7 @@ import { css } from '@rh-felt/react-styles';
 import styles from '@rh-felt/react-styles/css/components/Table/table';
 import { Tooltip, TooltipProps } from '@rh-felt/react-core/dist/esm/components/Tooltip';
 import { Popover, PopoverProps } from '@rh-felt/react-core/dist/esm/components/Popover';
-import { Button } from '@rh-felt/react-core/dist/esm/components/Button';
+import { FeltButton, FeltButtonVariant } from '@rh-felt/react-core/dist/esm/components/FeltButton';
 import { TableText } from './TableText';
 
 export interface ColumnHelpWrapperProps {
@@ -51,8 +51,8 @@ export const HeaderCellInfoWrapper: React.FunctionComponent<ColumnHelpWrapperPro
     <span className={css(styles.tableColumnHelpAction)}>
       {variant === 'tooltip' ? (
         <Tooltip content={info} {...tooltipProps}>
-          <Button
-            variant="plain"
+          <FeltButton
+            variant={FeltButtonVariant.ghost}
             hasNoPadding
             aria-label={ariaLabel || (typeof info === 'string' && info) || 'More info'}
             icon={<RhUiQuestionMarkCircleIcon />}
@@ -60,8 +60,8 @@ export const HeaderCellInfoWrapper: React.FunctionComponent<ColumnHelpWrapperPro
         </Tooltip>
       ) : (
         <Popover bodyContent={info} {...popoverProps}>
-          <Button
-            variant="plain"
+          <FeltButton
+            variant={FeltButtonVariant.ghost}
             hasNoPadding
             aria-label={ariaLabel || (typeof info === 'string' && info) || 'More info'}
             icon={<RhUiQuestionMarkCircleIcon />}

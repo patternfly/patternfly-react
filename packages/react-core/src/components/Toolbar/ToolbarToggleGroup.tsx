@@ -4,7 +4,7 @@ import styles from '@rh-felt/react-styles/css/components/Toolbar/toolbar';
 import { css } from '@rh-felt/react-styles';
 import { ToolbarGroupProps } from './ToolbarGroup';
 import { globalBreakpoints, ToolbarContext, ToolbarContentContext } from './ToolbarUtils';
-import { Button } from '../Button';
+import { FeltButton, FeltButtonVariant } from '../FeltButton';
 import { formatBreakpointMods, toCamel } from '../../helpers/util';
 import { ToolbarExpandableContent } from './ToolbarExpandableContent';
 import { PageContext } from '../Page/PageContext';
@@ -231,8 +231,8 @@ class ToolbarToggleGroup extends Component<ToolbarToggleGroupProps> {
 
                     const toggleButton = (
                       <div className={css(styles.toolbarToggle)}>
-                        <Button
-                          variant="plain"
+                        <FeltButton
+                          variant={FeltButtonVariant.ghost}
                           onClick={_onToggle}
                           aria-label="Show Filters"
                           {...(_isExpanded && { 'aria-expanded': true })}

@@ -1535,15 +1535,15 @@ exports[`Table Collapsible nested table 1`] = `
             aria-expanded="false"
             aria-label="Details"
             aria-labelledby="simple-node0 expandable-toggle0"
-            class="pf-v6-c-button pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-Button-plain-:r9d:"
-            data-ouia-component-type="PF6/Button"
+            class="felt-c-button felt-c-button--ghost"
+            data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r9d:"
+            data-ouia-component-type="PF6/FeltButton"
             data-ouia-safe="true"
             id="expandable-toggle0"
             type="button"
           >
             <span
-              class="pf-v6-c-button__icon"
+              class="felt-c-button__icon"
             >
               <div
                 class="pf-v6-c-table__toggle-icon"
@@ -1626,15 +1626,15 @@ exports[`Table Collapsible nested table 1`] = `
             aria-expanded="true"
             aria-label="Details"
             aria-labelledby="simple-node1 expandable-toggle1"
-            class="pf-v6-c-button pf-m-plain pf-m-expanded"
-            data-ouia-component-id="OUIA-Generated-Button-plain-:r9f:"
-            data-ouia-component-type="PF6/Button"
+            class="felt-c-button felt-c-button--ghost pf-m-expanded"
+            data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r9f:"
+            data-ouia-component-type="PF6/FeltButton"
             data-ouia-safe="true"
             id="expandable-toggle1"
             type="button"
           >
             <span
-              class="pf-v6-c-button__icon"
+              class="felt-c-button__icon"
             >
               <div
                 class="pf-v6-c-table__toggle-icon"
@@ -1788,15 +1788,15 @@ exports[`Table Collapsible nested table 1`] = `
             aria-expanded="false"
             aria-label="Details"
             aria-labelledby="simple-node3 expandable-toggle3"
-            class="pf-v6-c-button pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-Button-plain-:r9i:"
-            data-ouia-component-type="PF6/Button"
+            class="felt-c-button felt-c-button--ghost"
+            data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r9i:"
+            data-ouia-component-type="PF6/FeltButton"
             data-ouia-safe="true"
             id="expandable-toggle3"
             type="button"
           >
             <span
-              class="pf-v6-c-button__icon"
+              class="felt-c-button__icon"
             >
               <div
                 class="pf-v6-c-table__toggle-icon"
@@ -2296,15 +2296,15 @@ exports[`Table Collapsible table 1`] = `
             aria-expanded="true"
             aria-label="Details"
             aria-labelledby="simple-node0 expandable-toggle0"
-            class="pf-v6-c-button pf-m-plain pf-m-expanded"
-            data-ouia-component-id="OUIA-Generated-Button-plain-:r8q:"
-            data-ouia-component-type="PF6/Button"
+            class="felt-c-button felt-c-button--ghost pf-m-expanded"
+            data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r8q:"
+            data-ouia-component-type="PF6/FeltButton"
             data-ouia-safe="true"
             id="expandable-toggle0"
             type="button"
           >
             <span
-              class="pf-v6-c-button__icon"
+              class="felt-c-button__icon"
             >
               <div
                 class="pf-v6-c-table__toggle-icon"
@@ -2513,15 +2513,15 @@ exports[`Table Collapsible table 1`] = `
             aria-expanded="false"
             aria-label="Details"
             aria-labelledby="simple-node3 expandable-toggle3"
-            class="pf-v6-c-button pf-m-plain"
-            data-ouia-component-id="OUIA-Generated-Button-plain-:r8u:"
-            data-ouia-component-type="PF6/Button"
+            class="felt-c-button felt-c-button--ghost"
+            data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r8u:"
+            data-ouia-component-type="PF6/FeltButton"
             data-ouia-safe="true"
             id="expandable-toggle3"
             type="button"
           >
             <span
-              class="pf-v6-c-button__icon"
+              class="felt-c-button__icon"
             >
               <div
                 class="pf-v6-c-table__toggle-icon"
@@ -11399,14 +11399,14 @@ exports[`Table simple Editable table 1`] = `
               >
                 <button
                   aria-label="Save row edits for row 0"
-                  class="pf-v6-c-button pf-m-plain"
-                  data-ouia-component-id="OUIA-Generated-Button-plain-:r1n:"
-                  data-ouia-component-type="PF6/Button"
+                  class="felt-c-button felt-c-button--ghost"
+                  data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r1n:"
+                  data-ouia-component-type="PF6/FeltButton"
                   data-ouia-safe="true"
                   type="button"
                 >
                   <span
-                    class="pf-v6-c-button__icon"
+                    class="felt-c-button__icon"
                   >
                     <svg
                       aria-hidden="true"
@@ -11429,14 +11429,14 @@ exports[`Table simple Editable table 1`] = `
               >
                 <button
                   aria-label="Cancel row edits for row 0"
-                  class="pf-v6-c-button pf-m-plain"
-                  data-ouia-component-id="OUIA-Generated-Button-plain-:r1o:"
-                  data-ouia-component-type="PF6/Button"
+                  class="felt-c-button felt-c-button--ghost"
+                  data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r1o:"
+                  data-ouia-component-type="PF6/FeltButton"
                   data-ouia-safe="true"
                   type="button"
                 >
                   <span
-                    class="pf-v6-c-button__icon"
+                    class="felt-c-button__icon"
                   >
                     <svg
                       aria-hidden="true"
@@ -11460,14 +11460,14 @@ exports[`Table simple Editable table 1`] = `
             >
               <button
                 aria-label="Place row 0 in edit mode"
-                class="pf-v6-c-button pf-m-plain"
-                data-ouia-component-id="OUIA-Generated-Button-plain-:r1p:"
-                data-ouia-component-type="PF6/Button"
+                class="felt-c-button felt-c-button--ghost"
+                data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r1p:"
+                data-ouia-component-type="PF6/FeltButton"
                 data-ouia-safe="true"
                 type="button"
               >
                 <span
-                  class="pf-v6-c-button__icon"
+                  class="felt-c-button__icon"
                 >
                   <svg
                     aria-hidden="true"
@@ -11639,14 +11639,14 @@ exports[`Table simple Editable table 1`] = `
               >
                 <button
                   aria-label="Save row edits for row 1"
-                  class="pf-v6-c-button pf-m-plain"
-                  data-ouia-component-id="OUIA-Generated-Button-plain-:r23:"
-                  data-ouia-component-type="PF6/Button"
+                  class="felt-c-button felt-c-button--ghost"
+                  data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r23:"
+                  data-ouia-component-type="PF6/FeltButton"
                   data-ouia-safe="true"
                   type="button"
                 >
                   <span
-                    class="pf-v6-c-button__icon"
+                    class="felt-c-button__icon"
                   >
                     <svg
                       aria-hidden="true"
@@ -11669,14 +11669,14 @@ exports[`Table simple Editable table 1`] = `
               >
                 <button
                   aria-label="Cancel row edits for row 1"
-                  class="pf-v6-c-button pf-m-plain"
-                  data-ouia-component-id="OUIA-Generated-Button-plain-:r24:"
-                  data-ouia-component-type="PF6/Button"
+                  class="felt-c-button felt-c-button--ghost"
+                  data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r24:"
+                  data-ouia-component-type="PF6/FeltButton"
                   data-ouia-safe="true"
                   type="button"
                 >
                   <span
-                    class="pf-v6-c-button__icon"
+                    class="felt-c-button__icon"
                   >
                     <svg
                       aria-hidden="true"
@@ -11700,14 +11700,14 @@ exports[`Table simple Editable table 1`] = `
             >
               <button
                 aria-label="Place row 1 in edit mode"
-                class="pf-v6-c-button pf-m-plain"
-                data-ouia-component-id="OUIA-Generated-Button-plain-:r25:"
-                data-ouia-component-type="PF6/Button"
+                class="felt-c-button felt-c-button--ghost"
+                data-ouia-component-id="OUIA-Generated-FeltButton-ghost-:r25:"
+                data-ouia-component-type="PF6/FeltButton"
                 data-ouia-safe="true"
                 type="button"
               >
                 <span
-                  class="pf-v6-c-button__icon"
+                  class="felt-c-button__icon"
                 >
                   <svg
                     aria-hidden="true"

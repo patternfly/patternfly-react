@@ -3,6 +3,7 @@ import { SortByDirection } from './SortColumn';
 import { DropdownItemProps } from '@rh-felt/react-core/dist/esm/components/Dropdown';
 import { CustomActionsToggleProps } from './ActionsColumn';
 import { ButtonProps } from '@rh-felt/react-core/dist/esm/components/Button';
+import { FeltButtonProps } from '@rh-felt/react-core/dist/esm/components/FeltButton';
 import { TooltipProps } from '@rh-felt/react-core/dist/esm/components/Tooltip';
 
 export enum TableGridBreakpoint {
@@ -151,7 +152,7 @@ export interface ISortBy {
   defaultDirection?: 'asc' | 'desc';
 }
 
-export interface IAction extends Omit<DropdownItemProps, 'title' | 'onClick'>, Pick<ButtonProps, 'variant'> {
+export interface IAction extends Omit<DropdownItemProps, 'title' | 'onClick'>, Pick<FeltButtonProps, 'variant'> {
   /** Flag indicating an item on actions menu is a separator, rather than an action */
   isSeparator?: boolean;
   /** Key of actions menu item */
