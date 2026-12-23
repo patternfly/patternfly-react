@@ -6,7 +6,7 @@ export const FeltButtonNoPadding: React.FunctionComponent = () => (
     For when a ghost icon button is placed inline with text{' '}
     <FeltButton
       variant={FeltButtonVariant.ghost}
-      isNoPadding
+      hasNoPadding
       aria-label="More info"
       icon={<RhUiQuestionMarkCircleIcon />}
     />

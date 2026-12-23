@@ -53,7 +53,7 @@ export const HeaderCellInfoWrapper: React.FunctionComponent<ColumnHelpWrapperPro
         <Tooltip content={info} {...tooltipProps}>
           <FeltButton
             variant={FeltButtonVariant.ghost}
-            isNoPadding
+            hasNoPadding
             aria-label={ariaLabel || (typeof info === 'string' && info) || 'More info'}
             icon={<RhUiQuestionMarkCircleIcon />}
           />
@@ -62,7 +62,7 @@ export const HeaderCellInfoWrapper: React.FunctionComponent<ColumnHelpWrapperPro
         <Popover bodyContent={info} {...popoverProps}>
           <FeltButton
             variant={FeltButtonVariant.ghost}
-            isNoPadding
+            hasNoPadding
             aria-label={ariaLabel || (typeof info === 'string' && info) || 'More info'}
             icon={<RhUiQuestionMarkCircleIcon />}
           />

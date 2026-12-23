@@ -69,7 +69,7 @@ test('renders inline styling via display', () => {
 });
 
 test('renders no-padding styling', () => {
-  render(<FeltButton isNoPadding>Button</FeltButton>);
+  render(<FeltButton hasNoPadding>Button</FeltButton>);
 
   expect(screen.getByRole('button')).toHaveClass(styles.buttonNoPadding);
 });

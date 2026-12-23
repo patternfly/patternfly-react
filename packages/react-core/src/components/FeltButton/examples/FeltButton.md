@@ -82,7 +82,7 @@ The `type` prop defaults to `button`. Set `type="submit"` or `type="reset"` for 
 
 ### Ghost with no padding
 
-Use `isNoPadding` when a ghost or icon button is placed inline with text. Adjacent no-padding buttons should always have spacing between them.
+Use `hasNoPadding` when a ghost or icon button is placed inline with text. Adjacent no-padding buttons should always have spacing between them.
 
 ```ts file="./FeltButtonNoPadding.tsx"
 

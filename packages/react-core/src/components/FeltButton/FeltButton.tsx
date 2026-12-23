@@ -77,7 +77,7 @@ export interface FeltButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLBut
    */
   display?: FeltButtonDisplay;
   /** Removes the button padding. */
-  isNoPadding?: boolean;
+  hasNoPadding?: boolean;
   /** Disables the button */
   isDisabled?: boolean;
   /**
@@ -102,7 +102,7 @@ const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
   status,
   size = FeltButtonSize.default,
   display = FeltButtonDisplay.default,
-  isNoPadding = false,
+  hasNoPadding = false,
   isDisabled = false,
   isAriaDisabled = false,
   isClicked = false,
@@ -155,7 +155,7 @@ const FeltButtonBase: React.FunctionComponent<FeltButtonProps> = ({
         sizeClasses[size],
         isInlineDisplay && styles.buttonInline,
         isBlockDisplay && styles.buttonBlock,
-        isNoPadding && styles.buttonNoPadding,
+        hasNoPadding && styles.buttonNoPadding,
         isClicked && styles.modifiers.clicked,
         isAriaDisabled && styles.modifiers.ariaDisabled,
         className

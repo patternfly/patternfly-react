@@ -76,7 +76,7 @@ The component wires core's standalone button API:
   `variant={FeltButtonVariant.secondary} status={FeltButtonStatus.danger}` for secondary danger.
 - `size`: `default` (medium) | `small` | `large`
 - `display`: `default` | `inline` | `block` (`isBlock` is a deprecated alias for block)
-- `isNoPadding`, `isClicked`
+- `hasNoPadding`, `isClicked`
 - `isDisabled` sets the native `disabled` attribute; `isAriaDisabled` keeps the
   button focusable, applies `felt-m-aria-disabled`, exposes `aria-disabled`, and
   prevents activation events so tooltips still work.
