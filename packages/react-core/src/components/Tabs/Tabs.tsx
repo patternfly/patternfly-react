@@ -184,7 +184,11 @@ class Tabs extends Component<TabsProps, TabsState> {
   static displayName = 'Tabs';
   tabList = createRef<HTMLUListElement>();
   leftScrollButtonRef = createRef<HTMLButtonElement>();
+  private container: HTMLElement | null = null;
   private direction = 'ltr';
+  private resizeObserver?: ResizeObserver;
+  private resizeFrame?: number;
+  private lastObservedWidth: number | undefined;
   constructor(props: TabsProps) {
     super(props);
     const hashActiveKey = getTabHashActiveKey(props);
@@ -411,14 +415,45 @@ class Tabs extends Component<TabsProps, TabsState> {
   };
 
   handleResize = () => {
-    this.handleScrollButtons();
-    this.setAccentStyles();
+    this.lastObservedWidth = undefined;
+    this.updateLayout();
+  };
+
+  private updateLayout = () => {
+    if (this.tabList.current) {
+      this.handleScrollButtons();
+      this.setAccentStyles();
+    }
+  };
+
+  private setContainer = (container: HTMLElement | null) => {
+    if (this.container) {
+      this.resizeObserver?.unobserve(this.container);
+      if (this.resizeFrame !== undefined) {
+        window.cancelAnimationFrame(this.resizeFrame);
+      }
+    }
+    this.container = container;
+    this.lastObservedWidth = undefined;
+    if (container && canUseDOM && window.ResizeObserver) {
+      this.resizeObserver = new window.ResizeObserver(([entry]) => {
+        if (!entry || entry.target !== this.container || entry.contentRect.width === this.lastObservedWidth) {
+          return;
+        }
+        this.lastObservedWidth = entry.contentRect.width;
+        if (this.resizeFrame !== undefined) {
+          window.cancelAnimationFrame(this.resizeFrame);
+        }
+        this.resizeFrame = window.requestAnimationFrame(this.updateLayout);
+      });
+      this.resizeObserver.observe(container);
+    }
   };
 
   componentDidMount() {
     if (!this.props.isVertical) {
       if (canUseDOM) {
-        window.addEventListener('resize', this.handleResize, false);
+        window.addEventListener('resize', this.handleResize);
       }
       this.direction = getLanguageDirection(this.tabList.current);
       // call the handle resize function to check if scroll buttons should be shown
@@ -429,16 +464,21 @@ class Tabs extends Component<TabsProps, TabsState> {
   }
 
   componentWillUnmount() {
-    if (!this.props.isVertical) {
-      if (canUseDOM) {
-        window.removeEventListener('resize', this.handleResize, false);
-      }
+    if (canUseDOM) {
+      window.removeEventListener('resize', this.handleResize);
     }
     clearTimeout(this.scrollTimeout);
     this.leftScrollButtonRef.current?.removeEventListener('transitionend', this.hideScrollButtons);
   }
 
   componentDidUpdate(prevProps: TabsProps, prevState: TabsState) {
+    if (canUseDOM && prevProps.isVertical !== this.props.isVertical) {
+      if (this.props.isVertical) {
+        window.removeEventListener('resize', this.handleResize);
+      } else {
+        window.addEventListener('resize', this.handleResize);
+      }
+    }
     this.direction = getLanguageDirection(this.tabList.current);
     const { activeKey, mountOnEnter, isOverflowHorizontal, children, defaultActiveKey } = this.props;
     const { shownKeys, overflowingTabCount, enableScrollButtons, uncontrolledActiveKey, initialActiveKey } = this.state;
@@ -612,6 +652,7 @@ class Tabs extends Component<TabsProps, TabsState> {
               }}
             >
               <Component
+                ref={isVertical ? undefined : this.setContainer}
                 aria-label={ariaLabel}
                 className={css(
                   styles.tabs,
