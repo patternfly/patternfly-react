@@ -7,8 +7,6 @@ export enum FeltButtonVariant {
   primary = 'primary',
   secondary = 'secondary',
   tertiary = 'tertiary',
-  danger = 'danger',
-  warning = 'warning',
   ghost = 'ghost',
   control = 'control'
 }
@@ -35,8 +33,6 @@ const variantClasses: Record<FeltButtonVariant, string> = {
   primary: styles.buttonPrimary,
   secondary: styles.buttonSecondary,
   tertiary: styles.buttonTertiary,
-  danger: styles.buttonDanger,
-  warning: styles.buttonWarning,
   ghost: styles.buttonGhost,
   control: styles.buttonControl
 };
