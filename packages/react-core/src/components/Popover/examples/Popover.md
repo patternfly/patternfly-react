@@ -17,6 +17,8 @@ import RhUiAttentionBellFillIcon from '@patternfly/react-icons/dist/esm/icons/rh
 
 By default, the `appendTo` prop of the popover will append to the document body in order to avoid the popover content not being fully visible. Another option is to increase the z-index of the element the popover is appended to to be higher than the z-index of the element that is hiding the popover.
 
+If a popover appended to the document body adds extra banner or contentinfo landmarks, set `headerWrapperComponent="div"` and `footerWrapperComponent="div"`. The `headerComponent` prop still controls the title's heading level.
+
 ### Basic
 
 ```ts file="./PopoverBasic.tsx"

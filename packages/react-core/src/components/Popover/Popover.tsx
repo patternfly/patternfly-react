@@ -118,12 +118,16 @@ export interface PopoverProps extends OUIAProps {
    * footerContent={hide => <Button onClick={() => hide()}>Close</Button>}
    */
   footerContent?: React.ReactNode | ((hide: () => void) => React.ReactNode);
+  /** Sets the footer wrapper. Use a div to avoid an extra contentinfo landmark when portaled to document.body. */
+  footerWrapperComponent?: 'footer' | 'div';
   /** Removes fixed-width and allows width to be defined by contents. */
   hasAutoWidth?: boolean;
   /** Allows content to touch edges of popover container. */
   hasNoPadding?: boolean;
   /** Sets the heading level to use for the popover header. Defaults to h6. */
   headerComponent?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+  /** Sets the header wrapper. Use a div to avoid an extra banner landmark when portaled to document.body. */
+  headerWrapperComponent?: 'header' | 'div';
   /**
    * Simple header content to be placed within a title. If you want to close the popover after
    * an action within the header content, you can use the isVisible prop for manual control,
@@ -238,10 +242,12 @@ export const Popover: React.FunctionComponent<PopoverProps> = ({
   bodyContent,
   headerContent = null,
   headerComponent = 'h6',
+  headerWrapperComponent,
   headerIcon = null,
   alertSeverityVariant,
   alertSeverityScreenReaderText,
   footerContent = null,
+  footerWrapperComponent,
   appendTo = () => document.body,
   hideOnOutsideClick = true,
   onHide = (): void => null,
@@ -495,6 +501,7 @@ export const Popover: React.FunctionComponent<PopoverProps> = ({
             alertSeverityVariant={alertSeverityVariant}
             alertSeverityScreenReaderText={alertSeverityScreenReaderText || `${alertSeverityVariant} alert:`}
             titleHeadingLevel={headerComponent}
+            component={headerWrapperComponent}
           >
             {typeof headerContent === 'function' ? headerContent(hide) : headerContent}
           </PopoverHeader>
@@ -503,7 +510,7 @@ export const Popover: React.FunctionComponent<PopoverProps> = ({
           {typeof bodyContent === 'function' ? bodyContent(hide) : bodyContent}
         </PopoverBody>
         {footerContent && (
-          <PopoverFooter id={`popover-${uniqueId}-footer`}>
+          <PopoverFooter id={`popover-${uniqueId}-footer`} component={footerWrapperComponent}>
             {typeof footerContent === 'function' ? footerContent(hide) : footerContent}
           </PopoverFooter>
         )}

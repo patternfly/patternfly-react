@@ -23,6 +23,35 @@ test('popover renders close-button, header and body', () => {
   expect(asFragment()).toMatchSnapshot();
 });
 
+test('popover can avoid adding page landmarks when portaled to the document body', () => {
+  render(
+    <>
+      <header>Site header</header>
+      <main>
+        <Popover
+          isVisible
+          headerComponent="h2"
+          headerContent="Help"
+          headerWrapperComponent="div"
+          bodyContent="Popover description"
+          footerContent={<button type="button">Done</button>}
+          footerWrapperComponent="div"
+        >
+          <button type="button">Open help</button>
+        </Popover>
+      </main>
+      <footer>Site footer</footer>
+    </>
+  );
+
+  const dialog = screen.getByRole('dialog', { name: 'Help' });
+  expect(dialog).toHaveAccessibleDescription('Popover description');
+  expect(screen.getByRole('heading', { name: 'Help', level: 2 })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Done' })).toBeInTheDocument();
+  expect(screen.getByRole('banner')).toHaveTextContent('Site header');
+  expect(screen.getByRole('contentinfo')).toHaveTextContent('Site footer');
+});
+
 test('popover can have a custom minimum width', () => {
   const { asFragment } = render(
     <Popover

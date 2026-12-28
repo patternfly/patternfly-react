@@ -4,6 +4,8 @@ import { PopoverHeaderIcon } from './PopoverHeaderIcon';
 import { PopoverHeaderText } from './PopoverHeaderText';
 
 export interface PopoverHeaderProps extends Omit<React.HTMLProps<HTMLHeadingElement>, 'size'> {
+  /** Element used to wrap the popover header. */
+  component?: 'header' | 'div';
   /** Content of the popover header. */
   children: React.ReactNode;
   /** Indicates the header contains an icon. */
@@ -22,6 +24,7 @@ export interface PopoverHeaderProps extends Omit<React.HTMLProps<HTMLHeadingElem
 
 export const PopoverHeader: React.FunctionComponent<PopoverHeaderProps> = ({
   children,
+  component: Component = 'header',
   icon,
   className,
   titleHeadingLevel = 'h6',
@@ -30,7 +33,7 @@ export const PopoverHeader: React.FunctionComponent<PopoverHeaderProps> = ({
   alertSeverityScreenReaderText,
   ...props
 }: PopoverHeaderProps) => (
-  <header className={css(styles.popoverHeader, className)} {...props}>
+  <Component className={css(styles.popoverHeader, className)} {...props}>
     <div className={css(styles.popoverTitle)} id={id}>
       {icon && <PopoverHeaderIcon>{icon}</PopoverHeaderIcon>}
       <PopoverHeaderText headingLevel={titleHeadingLevel}>
@@ -40,6 +43,6 @@ export const PopoverHeader: React.FunctionComponent<PopoverHeaderProps> = ({
         {children}
       </PopoverHeaderText>
     </div>
-  </header>
+  </Component>
 );
 PopoverHeader.displayName = 'PopoverHeader';
