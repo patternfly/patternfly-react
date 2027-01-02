@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 
 import { Page } from '../Page';
 import { PageSidebar } from '../PageSidebar';
@@ -37,6 +37,34 @@ describe('Page', () => {
     );
 
     expect(asFragment()).toMatchSnapshot();
+  });
+
+  test('expands a controlled sidebar only on mobile without onPageResize', () => {
+    const originalMatchMedia = Object.getOwnPropertyDescriptor(window, 'matchMedia');
+    const desktop = Object.assign(new EventTarget(), { matches: false });
+    window.matchMedia = jest.fn().mockReturnValue(desktop);
+
+    try {
+      const { rerender } = render(<Page sidebar={<PageSidebar data-testid="sidebar" isSidebarOpen={false} />} />);
+      const sidebar = screen.getByTestId('sidebar');
+      expect(sidebar).toHaveClass(styles.modifiers.collapsed);
+
+      rerender(<Page sidebar={<PageSidebar data-testid="sidebar" isSidebarOpen />} />);
+      expect(sidebar).toHaveClass(styles.modifiers.expanded);
+      expect(window.matchMedia).toHaveBeenCalledWith('(min-width: 75rem)');
+
+      desktop.matches = true;
+      act(() => {
+        desktop.dispatchEvent(new Event('change'));
+      });
+      expect(sidebar).not.toHaveClass(styles.modifiers.expanded);
+    } finally {
+      if (originalMatchMedia) {
+        Object.defineProperty(window, 'matchMedia', originalMatchMedia);
+      } else {
+        Reflect.deleteProperty(window, 'matchMedia');
+      }
+    }
   });
 
   test('Check dark page against snapshot', () => {
