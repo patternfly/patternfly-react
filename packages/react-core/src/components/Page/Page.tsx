@@ -162,8 +162,30 @@ class Page extends Component<PageProps, PageState> {
   }
 
   componentDidMount() {
-    const { isManagedSidebar, onPageResize } = this.props;
+    this.observeResize();
+  }
+
+  componentDidUpdate(prevProps: PageProps) {
+    if (this.getResizeMode(prevProps) !== this.getResizeMode(this.props)) {
+      this.unobserveResize(prevProps);
+      this.observeResize();
+    }
+  }
+
+  componentWillUnmount() {
+    this.unobserveResize(this.props);
+  }
+
+  getResizeMode = ({ isManagedSidebar, onPageResize, sidebar }: PageProps) => {
     if (isManagedSidebar || onPageResize) {
+      return 'page';
+    }
+    return sidebar ? 'sidebar' : 'none';
+  };
+
+  observeResize = () => {
+    const mode = this.getResizeMode(this.props);
+    if (mode === 'page') {
       this.observer = getResizeObserver(this.pageRef.current, this.handleResize);
       const currentRef = this.mainRef.current;
       if (currentRef) {
@@ -172,20 +194,36 @@ class Page extends Component<PageProps, PageState> {
       }
       // Initial check if should be shown
       this.resize();
-    }
-  }
+    } else {
+      // Controlled sidebars only need to track the CSS breakpoint.
+      const desktop =
+        mode === 'sidebar' && canUseDOM ? window.matchMedia?.(`(min-width: ${globalBreakpointXl.value})`) : null;
+      const update = () => this.setState({ mobileView: !desktop.matches });
+      if (desktop?.addEventListener) {
+        desktop.addEventListener('change', update);
+        this.observer = () => desktop.removeEventListener('change', update);
+      } else {
+        desktop?.addListener?.(update);
+        this.observer = () => desktop?.removeListener?.(update);
+      }
 
-  componentWillUnmount() {
-    const { isManagedSidebar, onPageResize } = this.props;
-    if (isManagedSidebar || onPageResize) {
-      this.observer();
+      const mobileView = desktop?.matches === false;
+      if (mobileView !== this.state.mobileView || this.state.width !== null) {
+        this.setState({ mobileView, width: null, height: null });
+      }
+    }
+  };
+
+  unobserveResize = (props: PageProps) => {
+    this.observer();
+    if (this.getResizeMode(props) === 'page') {
       const currentRef = this.mainRef.current;
       if (currentRef) {
         currentRef.removeEventListener('mousedown', this.handleMainClick);
         currentRef.removeEventListener('touchstart', this.handleMainClick);
       }
     }
-  }
+  };
 
   getWindowWidth = () => {
     if (canUseDOM) {
@@ -200,6 +238,9 @@ class Page extends Component<PageProps, PageState> {
     this.getWindowWidth() < Number.parseInt(globalBreakpointXl.value, 10) * 16;
 
   resize = (_event?: MouseEvent | TouchEvent | React.KeyboardEvent<Element>) => {
+    if (!this.pageRef.current || this.getResizeMode(this.props) !== 'page') {
+      return;
+    }
     const { onPageResize } = this.props;
     const mobileView = this.isMobile();
     if (onPageResize) {
